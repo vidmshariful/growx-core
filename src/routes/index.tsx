@@ -6,12 +6,12 @@ export const Route = createFileRoute("/")({
       { title: "growX CRM" },
       {
         name: "description",
-        content: "growX CRM — a clean starting point for your customer relationship workspace.",
+        content: "The growX CRM website is being built here.",
       },
       { property: "og:title", content: "growX CRM" },
       {
         property: "og:description",
-        content: "growX CRM — a clean starting point for your customer relationship workspace.",
+        content: "The growX CRM website is being built here.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,9 +23,12 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-        growX CRM
-      </h1>
+      <div className="flex flex-col items-center gap-6">
+        <img src="/brand/growx-crm-logo.svg" alt="growX CRM" width={260} />
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          The website is being built here
+        </h1>
+      </div>
     </main>
   );
 }
