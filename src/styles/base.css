@@ -548,6 +548,31 @@ p {
   font-size: 15px;
   line-height: 1.35;
 }
+/* The quiet line under the parts. */
+.mega .cp-m {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 4px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.mega .cp-m b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.mega .cp-m .i {
+  color: var(--brand-2);
+}
+.mega .cp-m .i:last-child {
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+}
 .burger {
   display: none;
   width: 46px;

@@ -1421,3 +1421,112 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Referral program. */
+.mf-rf {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: auto minmax(70px, 1fr) minmax(0, 1.35fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+.mf-rf .me {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.mf-rf .me span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 12px 4px 9px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--brand-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.mf-rf .me .i {
+  width: 15px;
+  height: 15px;
+}
+.mf-rf .me .face {
+  width: 74px;
+  height: 74px;
+  border: 4px solid #fff;
+  box-shadow: var(--sh-m);
+}
+.mf-rf svg {
+  width: 100%;
+  height: 118px;
+}
+.mf-rf path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+.mf-rf ul {
+  display: grid;
+  gap: 8px;
+}
+.mf-rf li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 14px 6px 7px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: var(--sh-s);
+  font-size: 15px;
+}
+.mf-rf li b {
+  font-weight: 500;
+}
+.mf-rf li small {
+  margin-left: auto;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.mf-rf li .face {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 760px) {
+  .mf-rf {
+    grid-template-columns: auto 44px minmax(0, 1fr);
+  }
+  .mf-rf .me .face {
+    width: 58px;
+    height: 58px;
+  }
+}
+@media (max-width: 370px) {
+  .mf-rf {
+    grid-template-columns: auto 22px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .mf-rf .me .face {
+    width: 48px;
+    height: 48px;
+  }
+  .mf-rf li {
+    gap: 7px;
+    padding-right: 9px;
+    font-size: 14px;
+  }
+  .mf-rf li small {
+    font-size: 13.5px;
+  }
+  .mf-rf li .face {
+    width: 26px;
+    height: 26px;
+  }
+  .mf-rf .me span {
+    padding: 3px 8px;
+    font-size: 13px;
+  }
+  .mf-rf .me .i {
+    display: none;
+  }
+}

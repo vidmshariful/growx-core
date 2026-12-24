@@ -7,7 +7,7 @@ export const moreFeatures = {
     photo: "sky-cta",
     tag: "More features",
     title: "And the rest\nof the toolbox",
-    lead: `Twenty more things ${brand} can do. You will not need them all. You will be glad they are there.`,
+    lead: `Twenty-one more things ${brand} can do. You will not need them all. You will be glad they are there.`,
     aria: "Features on this page",
     items: [
       {
@@ -53,6 +53,7 @@ export const moreFeatures = {
     list2: [
       { href: "#extra", icon: "whatsapp-logo", text: "WhatsApp" },
       { href: "#day", icon: "user-plus", text: "Round robin" },
+      { href: "#day", icon: "handshake", text: "Referral program" },
     ],
   },
   learn: {
@@ -160,6 +161,17 @@ export const moreFeatures = {
     ],
     title10: "Tracking numbers",
     text17: "One number per ad, all ringing you.",
+    friends: {
+      photo: "face-3",
+      link: "/joanne",
+      list: [
+        { photo: "face-5", label: "Dana", note: "$1,240" },
+        { photo: "face-4", label: "Marcus", note: "$2,980" },
+        { photo: "face-9", label: "Harper", note: "$640" },
+      ],
+      title: "Referral program",
+      text: "Everyone gets a link of their own. You see who sent whom, and what to thank them with.",
+    },
   },
   quiz: {
     tag: "Quizzes and surveys",

@@ -14,6 +14,8 @@ type Menu = {
   /** One link over the whole width, above the others. */
   first?: MenuLink & { example: string };
   links: MenuLink[];
+  /** One quiet line under the others. */
+  last?: { to: string; hash?: string; icon: string; text: string; label: string };
   side: { to: string; photo: string; pos: string; text: string };
 };
 
@@ -88,7 +90,7 @@ export const menus: Menu[] = [
         tone: "mint",
         icon: "tray",
         label: "One inbox",
-        note: "Calls, texts, chat and email",
+        note: "Calls, texts, email and social",
       },
       {
         to: "calendar",
@@ -96,6 +98,13 @@ export const menus: Menu[] = [
         icon: "calendar-check",
         label: "Calendar and booking",
         note: "Customers pick the time",
+      },
+      {
+        to: "jobs",
+        tone: "butter",
+        icon: "van",
+        label: "Jobs and crews",
+        note: "Who goes where, and when",
       },
       {
         to: "pipeline",
@@ -160,15 +169,14 @@ export const menus: Menu[] = [
         label: "More features",
         note: "Courses, client portal, more",
       },
-      {
-        to: "home",
-        hash: "compare",
-        tone: "sky",
-        icon: "sliders-horizontal",
-        label: "Compare",
-        note: "Against apps and hiring",
-      },
     ],
+    last: {
+      to: "home",
+      hash: "compare",
+      icon: "sliders-horizontal",
+      text: "Still deciding?",
+      label: `Compare ${site.brand.name} with apps and with hiring`,
+    },
     side: {
       to: "platform",
       photo: "handshake",

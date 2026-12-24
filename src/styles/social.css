@@ -1,0 +1,60 @@
+/* Social messages: the logo of a channel in a chip, and a row of channels to pick from. Inbox, the Messenger and Home. */
+.so-lg {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.so-lg img {
+  width: 56%;
+  height: 56%;
+  object-fit: contain;
+}
+
+.so-nt button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 100px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.so-nt button:not([aria-pressed="true"]):hover {
+  background: #fff;
+}
+.so-nt img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+.so-nt button[aria-pressed="true"] {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: none;
+}
+.so-nt button[aria-pressed="true"] img {
+  padding: 3px;
+  margin: -3px;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: #fff;
+}
+.so-ch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.so-ch .chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .so-nt button {
+    padding: 0 14px;
+  }
+}

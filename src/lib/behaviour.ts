@@ -8,7 +8,7 @@ import {
   type ChangeEvent,
   type RefObject,
 } from "react";
-import { shown } from "./ui";
+import { shown, times } from "./ui";
 
 const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
 const KEY = "motion";
@@ -96,6 +96,42 @@ export function useSeen<T extends Element>(ref: RefObject<T | null>, share = 0.2
     return () => watch.disconnect();
   }, [ref, share]);
   return seen;
+}
+
+/**
+ * A scene that plays itself once, the first time you reach it: from 0 to the last step, one every `pace`
+ * milliseconds. A click takes over. Without motion it stands at the end.
+ */
+export function useOnce<T extends HTMLElement = HTMLDivElement>(last: number, pace: number) {
+  const ref = useRef<T>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [step, set] = useState(last);
+  const stop = () => timers.current.forEach(clearTimeout);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const watch = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watch.disconnect();
+        if (wantsStill()) return;
+        set(0);
+        timers.current = times(last, (i) => setTimeout(set, (i + 1) * pace, i + 1));
+      },
+      { threshold: 0.35 },
+    );
+    watch.observe(ref.current);
+    return () => {
+      watch.disconnect();
+      stop();
+    };
+  }, [last, pace]);
+
+  const pick = (i: number) => () => {
+    stop();
+    set(i);
+  };
+  return { ref, step, is: (i: number) => step === i, pick };
 }
 
 /** After a link, the keyboard and screen readers go on from where the page landed. */

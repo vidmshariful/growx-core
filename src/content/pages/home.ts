@@ -105,7 +105,8 @@ export const home = {
     note2: "Added to your calendar",
     status: "Booked",
     title3: "The Messenger",
-    text2: "Replies to texts and web chat in seconds, in the words you approved.",
+    text2:
+      "Replies to texts, web chat, Instagram and Facebook in seconds, in the words you approved.",
     link2: "Meet the Messenger ",
     msgs: [
       { text: "Do you take walk-ins?" },

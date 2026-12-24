@@ -1,5 +1,6 @@
 import { type ComponentType } from "react";
 import { Icon } from "@/components/Icon";
+import { AppLogo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { SiteLink } from "@/components/SiteLink";
 import { CallReportScreen } from "@/screens/call-report";
@@ -7,14 +8,17 @@ import { ContactHistoryScreen } from "@/screens/contact-history";
 import { SavedRepliesScreen } from "@/screens/saved-replies";
 import { InboxTeamScreen } from "@/screens/inbox-team";
 import { inbox as c } from "@/content/pages/inbox";
+import { comments, type Comment } from "@/content/widgets/inbox";
+import { focusHere, usePick } from "@/lib/behaviour";
 import { cx, lines } from "@/lib/ui";
 import { DemoCta } from "@/sections/DemoCta";
 import { Faq } from "@/sections/Faq";
 import { NearbyParts } from "@/sections/NearbyParts";
 import { OwnerStory } from "@/sections/OwnerStory";
 import { PartJobs } from "@/sections/PartJobs";
-import { useChannels } from "./inbox.state";
+import { useAnswer, useChannels } from "./inbox.state";
 import "@/styles/platform.css";
+import "@/styles/social.css";
 import "@/styles/pages/inbox.css";
 
 const screens: Record<string, ComponentType> = {
@@ -30,6 +34,7 @@ export function InboxPage() {
       <Hero />
       <Thread />
       <Numbers />
+      <Comments />
       <PartJobs c={c.what} screens={screens} />
       <Small />
       <OwnerStory c={c.story} paddingTop="0" />
@@ -44,7 +49,7 @@ export function InboxPage() {
 
 function Hero() {
   return (
-    <section className="hero phero ix-hero" id="top">
+    <section className="hero phero ix-hero ix-so" id="top">
       <div className="skybg">
         <Photo
           name={c.hero.photo}
@@ -119,6 +124,19 @@ function Hero() {
               </span>
               <time>{c.hero.time4}</time>
             </li>
+            {c.hero.social.map((item) => (
+              <li key={item.kind} className={item.kind}>
+                <span className="chip so-lg">
+                  <AppLogo name={item.logo} alt="" />
+                </span>
+                <span>
+                  <small>{item.note}</small>
+                  <b>{item.label}</b>
+                  <i>{item.mark}</i>
+                </span>
+                <time>{item.time}</time>
+              </li>
+            ))}
           </ul>
           <div className="bezel">
             <div className="scale">
@@ -352,6 +370,145 @@ function Numbers() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Three posts, one per channel. Answer in public, then in private, and the question becomes a visit. */
+function Comments() {
+  const { is, show, pick } = usePick();
+  return (
+    <section className="sec does" id="comments">
+      <div className="wrap">
+        <div className="two">
+          <h2>{lines(c.comments.title)}</h2>
+          <p className="lead">{c.comments.lead}</p>
+        </div>
+        <div className="picks so-nt" role="group" aria-label={c.comments.aria}>
+          {comments.map((item, i) => (
+            <button key={i} type="button" aria-pressed={is(i)} onClick={pick(i)}>
+              <AppLogo name={item.logo} alt="" />
+              {item.channel}
+            </button>
+          ))}
+        </div>
+        {comments.map((item, i) => (
+          <Post key={i} item={item} n={i} className={cx("so-cm", show(i))} />
+        ))}
+        <p className="so-fn">
+          <Icon name="info" />
+          {c.comments.note}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Post({ item, n, className }: { item: Comment; n: number; className: string | undefined }) {
+  const answer = useAnswer(Boolean(item.message));
+  return (
+    <div className={className}>
+      <figure className={cx("post", `net${n}`)}>
+        <header>
+          <span className="av">{item.letter}</span>
+          <span>
+            <b>{item.business}</b>
+            <small>{item.when}</small>
+          </span>
+          <AppLogo name={item.logo} alt={item.channel} />
+        </header>
+        <div className="im">
+          <Photo
+            name={item.photo}
+            alt={item.post}
+            sizes="(max-width: 960px) 100vw, 430px"
+            style={{ objectPosition: item.pos }}
+          />
+          {item.video && (
+            <span className="vp">
+              <Icon name="play-f" />
+            </span>
+          )}
+        </div>
+        <figcaption>{item.post}</figcaption>
+        <ul>
+          <li>
+            <Photo name={item.face} alt="" sizes="32px" className="face" />
+            <p>
+              <b>{item.who}</b>
+              {item.comment}
+            </p>
+          </li>
+          {answer.inPublic ? (
+            <li className="re in">
+              <span className="av">{item.letter}</span>
+              <p>
+                <b>{item.business}</b>
+                {item.answer}
+              </p>
+            </li>
+          ) : (
+            <li className="em">{c.comments.empty}</li>
+          )}
+        </ul>
+      </figure>
+      <div className="ib">
+        <header>
+          <Photo name={item.face} alt="" sizes="46px" className="face" />
+          <span>
+            <b>{item.who}</b>
+            <small>
+              {item.channel}
+              {c.comments.from}
+            </small>
+          </span>
+          <span className="chip so-lg">
+            <AppLogo name={item.logo} alt="" />
+          </span>
+        </header>
+        <div className="th" aria-live="polite">
+          <p className="bub">{item.comment}</p>
+          {answer.inPublic && (
+            <p className="bub me in" tabIndex={-1} ref={focusHere}>
+              <small>{c.comments.public}</small>
+              {item.answer}
+            </p>
+          )}
+          {answer.inPrivate && (
+            <>
+              <p className="bub me pv in">
+                <small>{c.comments.private}</small>
+                {item.message}
+              </p>
+              <p className="bub in">{item.reply}</p>
+            </>
+          )}
+          {answer.done && (
+            <p className="ok3 in">
+              <Icon name={item.message ? "calendar-check" : "check-circle"} />
+              {item.result}
+            </p>
+          )}
+        </div>
+        <footer>
+          {!answer.inPublic && (
+            <button type="button" className="btn b1 bs" onClick={answer.goPublic}>
+              {c.comments.button}
+            </button>
+          )}
+          {item.message && !answer.inPrivate && (
+            <button type="button" className="btn b2 bs" onClick={answer.goPrivate}>
+              {c.comments.button2}
+            </button>
+          )}
+          {answer.inPublic && answer.done && (
+            <button type="button" className="so-re" ref={focusHere} onClick={answer.reset}>
+              <Icon name="arrow-counter-clockwise" />
+              {c.comments.again}
+            </button>
+          )}
+        </footer>
+      </div>
+    </div>
   );
 }
 

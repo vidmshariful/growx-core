@@ -700,3 +700,55 @@
     padding: 9px;
   }
 }
+/* Six ways, three and three. */
+.py-6 .ln6 :is(em, i) {
+  font-style: normal;
+}
+.py-w.py-6 .w1,
+.py-w.py-6 .w5,
+.py-w.py-6 .w6 {
+  grid-column: span 2;
+}
+.py-w .w6 {
+  color: #fff;
+  min-height: 430px;
+  order: -1;
+}
+.py-w .w6 > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.py-w .w6::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand-18) 5%, transparent) 30%,
+    color-mix(in srgb, var(--brand-18) 85%, transparent)
+  );
+}
+.py-w .w6 > p {
+  color: var(--brand-95b);
+}
+.py-6 .ln6 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+.py-6 .ln6 em {
+  color: var(--peach-t);
+  font-weight: 500;
+}
+@media (max-width: 960px) {
+  .py-6.py-w .w1,
+  .py-6.py-w .w5,
+  .py-6.py-w .w6 {
+    grid-column: auto;
+  }
+}

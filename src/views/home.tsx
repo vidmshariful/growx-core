@@ -15,6 +15,7 @@ import { CallReceptionist } from "@/sections/CallReceptionist";
 import { DemoCta } from "@/sections/DemoCta";
 import { StoryModal } from "@/components/StoryModal";
 import { useDay, useStory } from "./home.state";
+import "@/styles/social.css";
 import "@/styles/pages/home.css";
 
 export function HomePage() {
@@ -415,6 +416,20 @@ function Team() {
                 </span>
               </div>
               <div className="viz msgs">
+                <div className="so-ch" aria-hidden="true">
+                  <span className="chip mint">
+                    <Icon name="chat-text" />
+                  </span>
+                  <span className="chip butter">
+                    <Icon name="chats-circle" />
+                  </span>
+                  <span className="chip so-lg">
+                    <AppLogo name="instagram" alt="" />
+                  </span>
+                  <span className="chip so-lg">
+                    <AppLogo name="facebook" alt="" />
+                  </span>
+                </div>
                 {c.team.msgs.map((item, i) => (
                   <div key={i} className={cx("bub", item.kind)}>
                     {item.text}

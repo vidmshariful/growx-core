@@ -7,14 +7,15 @@ import { WebChatScreen } from "@/screens/web-chat";
 import { FormBuilderScreen } from "@/screens/form-builder";
 import { SitePagesScreen } from "@/screens/site-pages";
 import { websites as c } from "@/content/pages/websites";
-import { usePick } from "@/lib/behaviour";
-import { cx, lines, times } from "@/lib/ui";
+import { shelf, shopWords } from "@/content/widgets/shop";
+import { focusHere, usePick } from "@/lib/behaviour";
+import { cx, lines, times, usd } from "@/lib/ui";
 import { DemoCta } from "@/sections/DemoCta";
 import { Faq } from "@/sections/Faq";
 import { NearbyParts } from "@/sections/NearbyParts";
 import { OwnerStory } from "@/sections/OwnerStory";
 import { PartJobs } from "@/sections/PartJobs";
-import { useFields } from "./websites.state";
+import { useFields, useShop } from "./websites.state";
 import "@/styles/platform.css";
 import "@/styles/pages/websites.css";
 
@@ -32,6 +33,7 @@ export function WebsitesPage() {
       <Parts />
       <Forms />
       <Ways />
+      <Shop />
       <PartJobs c={c.what} screens={screens} />
       <OwnerStory c={c.story} />
       <NearbyParts c={c.near} />
@@ -393,6 +395,182 @@ function Ways() {
 }
 
 /** What the phone next to the last button shows. */
+/** A small shop that works: fill the basket, then pay, or leave and get a text. */
+function Shop() {
+  const shop = useShop();
+  return (
+    <section className="sec" id="shop">
+      <div className="wrap">
+        <div className="two">
+          <div className="cx-hd">
+            <span className="tag">
+              <span className="chip butter">
+                <Icon name="storefront" />
+              </span>
+              {c.shop.tag}
+            </span>
+            <h2>{lines(c.shop.title)}</h2>
+          </div>
+          <p className="lead">{c.shop.lead}</p>
+        </div>
+        <div className="sh-w">
+          <div className="br">
+            <div className="tb" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>
+                <Icon name="lock-key" />
+                {c.shop.address}
+              </span>
+            </div>
+            <div className="hd">
+              <b>{c.shop.brand}</b>
+              <div className="nv" aria-hidden="true">
+                {c.shop.pages.map((item, i) => (
+                  <span key={i} className={item.kind}>
+                    {item.text}
+                  </span>
+                ))}
+              </div>
+              <span className="ct">
+                <Icon name="basket" />
+                {shop.count}
+              </span>
+            </div>
+            <ul>
+              {shelf.map((item, i) => {
+                const { inBasket, isLow, stock, more, less } = shop.item(i);
+                return (
+                  <li key={i}>
+                    <div className="im">
+                      <Photo name={item.photo} alt="" sizes="(max-width: 960px) 50vw, 210px" />
+                      <em className={cx(isLow && "lo")}>{stock}</em>
+                    </div>
+                    <h3>{item.name}</h3>
+                    <p>{item.note}</p>
+                    <div className="bt">
+                      <b>{usd(item.price)}</b>
+                      {inBasket ? (
+                        <span className="qt">
+                          <button
+                            type="button"
+                            aria-label={shopWords.less(item.name)}
+                            onClick={less}
+                          >
+                            <Icon name="minus-b" />
+                          </button>
+                          <i>{inBasket}</i>
+                          <button
+                            type="button"
+                            aria-label={shopWords.more(item.name)}
+                            onClick={more}
+                          >
+                            <Icon name="plus-b" />
+                          </button>
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="put"
+                          aria-label={shopWords.add(item.name)}
+                          onClick={more}
+                        >
+                          {c.shop.add}
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <aside aria-live="polite">
+            <Till shop={shop} />
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Beside the shelf: the basket, the order, or what happens when somebody leaves. */
+function Till({ shop }: { shop: ReturnType<typeof useShop> }) {
+  const { ordered, left } = c.shop;
+  if (shop.panel === "ordered")
+    return (
+      <div className="p1" tabIndex={-1} ref={focusHere}>
+        <span className="ck3">
+          <Icon name="check-b" />
+        </span>
+        <h3>{ordered.title}</h3>
+        <p>{shop.paid}</p>
+        <p className="gr">
+          <Photo name={ordered.photo} alt="" sizes="44px" className="face" />
+          <span>
+            <b>{ordered.label}</b>
+            <small>{ordered.note}</small>
+          </span>
+        </p>
+        <button type="button" className="btn b2 bs" onClick={shop.again}>
+          {ordered.button}
+        </button>
+      </div>
+    );
+  if (shop.panel === "left")
+    return (
+      <div className="p2" tabIndex={-1} ref={focusHere}>
+        <time>{left.time}</time>
+        <p className="bub">{shop.reminder}</p>
+        <h3>{lines(left.title)}</h3>
+        <p>{left.text}</p>
+        <button type="button" className="btn b2 bs" onClick={shop.comeBack}>
+          {left.button}
+        </button>
+      </div>
+    );
+  return (
+    <div>
+      <h3>{c.shop.basket}</h3>
+      <ul>
+        {shelf.map((item, i) => {
+          const { inBasket, line, sum } = shop.item(i);
+          if (!inBasket) return null;
+          return (
+            <li key={i}>
+              <Photo name={item.photo} alt="" sizes="46px" />
+              <span>
+                {item.name}
+                <small>{line}</small>
+              </span>
+              <b>{sum}</b>
+            </li>
+          );
+        })}
+        {!shop.count && <li className="no">{c.shop.empty}</li>}
+      </ul>
+      <p className="to">
+        <span>{c.shop.total}</span>
+        <b>{shop.total}</b>
+      </p>
+      <button
+        type="button"
+        className={cx("btn b1", !shop.count && "wait")}
+        aria-disabled={!shop.count}
+        onClick={shop.order}
+      >
+        <Icon name="lock-key" />
+        {shop.pay}
+      </button>
+      {shop.count > 0 && (
+        <button type="button" className="lv" onClick={shop.leave}>
+          {c.shop.leave}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Phone() {
   return (
     <div className="phone">

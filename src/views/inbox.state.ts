@@ -9,3 +9,20 @@ export function useChannels() {
     dim: (channel: string) => (on === "all" || on === channel ? "" : "dim"),
   };
 }
+
+/** A comment is answered under the post, in private, or both. */
+export function useAnswer(hasPrivate: boolean) {
+  const [inPublic, setPublic] = useState(false);
+  const [inPrivate, setPrivate] = useState(false);
+  return {
+    inPublic,
+    inPrivate,
+    done: hasPrivate ? inPrivate : inPublic,
+    goPublic: () => setPublic(true),
+    goPrivate: () => setPrivate(true),
+    reset: () => {
+      setPublic(false);
+      setPrivate(false);
+    },
+  };
+}

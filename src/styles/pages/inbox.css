@@ -512,3 +512,311 @@
 .ix-nu figcaption {
   text-shadow: 0 1px 10px color-mix(in srgb, var(--brand-23) 50%, transparent);
 }
+/* A comment under a post, and what becomes of it. */
+#comments .so-nt {
+  margin: 0 0 20px;
+}
+.ix-so .ix-in .a1 {
+  top: 9%;
+}
+.ix-so .ix-in .a5 {
+  left: -108px;
+  top: 36%;
+}
+.ix-so .ix-in .a2 {
+  top: 63%;
+}
+.ix-so .ix-in .a6 {
+  right: -104px;
+  top: 38%;
+}
+.ix-so .ix-in .a4 {
+  top: 72%;
+}
+.so-cm {
+  display: grid;
+  grid-template-columns: minmax(0, 462px) minmax(0, 1fr);
+  gap: 24px;
+}
+.so-cm.off0 {
+  display: none;
+}
+.so-cm .av {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 500;
+  font-size: 18px;
+  flex: none;
+}
+.so-cm .post {
+  display: block;
+  padding: 18px 18px 20px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--sh-m);
+}
+.so-cm .post header,
+.so-cm .ib header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  line-height: 1.35;
+}
+.so-cm header b {
+  display: block;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+.so-cm header small {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.so-cm .post header > img {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+}
+.so-cm .ib header .chip {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+}
+.so-cm .net0 .av {
+  background: linear-gradient(135deg, #f6c13d, #e2455e 55%, #8a3ab9);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+.so-cm .net1 .av {
+  background: var(--sky-44b);
+}
+.so-cm .net2 .av {
+  background: var(--peach-43);
+}
+.so-cm .im {
+  position: relative;
+  margin-top: 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 290px;
+}
+.so-cm .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.so-cm .vp {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+.so-cm .vp .i {
+  width: 24px;
+  height: 24px;
+}
+.so-cm figcaption {
+  margin: 13px 2px 12px;
+  font-size: 16.5px;
+  font-weight: 500;
+}
+.so-cm .post ul {
+  display: grid;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.so-cm .post li {
+  display: flex;
+  gap: 11px;
+  font-size: 15.5px;
+  line-height: 1.42;
+}
+.so-cm .post li b {
+  font-weight: 500;
+  margin-right: 6px;
+}
+.so-cm .post li .face,
+.so-cm .post li .av {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+.so-cm .post .re {
+  margin-left: 28px;
+}
+.so-cm .post .em {
+  margin-left: 28px;
+  padding: 11px 15px;
+  border-radius: 13px;
+  border: 1.5px dashed var(--brand-78);
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.so-cm .ib {
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--sh-m);
+  padding: 22px 26px 24px;
+}
+.so-cm .ib header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.so-cm .ib .face {
+  width: 46px;
+  height: 46px;
+}
+.so-cm .th {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 0;
+  min-height: 346px;
+}
+.so-cm .th .bub {
+  align-self: flex-start;
+  max-width: min(430px, 88%);
+  font-size: 16.5px;
+  line-height: 1.42;
+  padding: 11px 16px;
+  border-radius: 19px 19px 19px 6px;
+}
+.so-cm .th .me {
+  align-self: flex-end;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 19px 19px 6px 19px;
+}
+.so-cm .th .me {
+  background: var(--mint);
+  color: var(--ink);
+}
+.so-cm .th .pv {
+  background: var(--brand);
+  color: #fff;
+}
+.so-cm .th .me small {
+  display: block;
+  font-size: 13.5px;
+  opacity: 0.85;
+  margin-bottom: 1px;
+}
+.so-cm .ok3 {
+  align-self: center;
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 6px;
+  padding: 9px 18px 9px 14px;
+  border-radius: 100px;
+  background: var(--sky);
+  color: var(--sky-t);
+  font-weight: 500;
+  font-size: 15.5px;
+}
+.so-cm footer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  min-height: 65px;
+}
+.so-re {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.so-fn {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .so-cm .th .in,
+  .so-cm .post .in {
+    --rise: 12px;
+    animation: arrive 0.4s both;
+  }
+  .so-cm .th .bub.in:not(.me) {
+    animation-delay: 0.7s;
+  }
+  .so-cm .th .pv ~ .ok3.in {
+    animation-delay: 1.3s;
+  }
+}
+@media (max-width: 1430px) {
+  .ix-so .ix-in .a5 {
+    left: -22px;
+  }
+  .ix-so .ix-in .a6 {
+    right: -22px;
+  }
+}
+@media (max-width: 1180px) {
+  .ix-so .ix-in {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .so-cm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .ix-so .ix-in {
+    grid-template-columns: 1fr 1fr;
+  }
+  .so-cm .post,
+  .so-cm .ib {
+    border-radius: 24px;
+    padding: 16px;
+  }
+  .so-cm .im {
+    height: 240px;
+  }
+  .so-cm .th {
+    min-height: 300px;
+  }
+  .so-cm footer .btn {
+    flex: 1 1 100%;
+  }
+  .so-fn {
+    align-items: flex-start;
+  }
+  .so-fn .i {
+    margin-top: 3px;
+  }
+  .so-cm .th {
+    min-height: 190px;
+  }
+}
+@media (max-width: 370px) {
+  .ix-so .ix-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

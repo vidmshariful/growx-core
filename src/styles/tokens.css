@@ -156,6 +156,7 @@
   --butter-78: oklch(0.778 0.16 75);
   --butter-80: oklch(0.803 0.071 76);
   --butter-85: oklch(0.853 0.148 82);
+  --butter-86: oklch(0.857 0.026 85);
   --butter-88: oklch(0.878 0.018 68);
   --butter-89: oklch(0.886 0.066 92);
   --butter-90: oklch(0.898 0.124 88);
@@ -190,10 +191,12 @@
   --sky-41: oklch(0.414 0.051 234);
   --sky-42: oklch(0.423 0.117 252);
   --sky-44: oklch(0.443 0.045 247);
+  --sky-44b: oklch(0.441 0.188 264);
   --sky-45: oklch(0.451 0.168 262);
   --sky-48: oklch(0.48 0.045 249);
   --sky-62: oklch(0.623 0.112 241);
   --sky-76: oklch(0.758 0.086 240);
+  --sky-77: oklch(0.766 0.061 239);
   --sky-83: oklch(0.828 0.025 242);
   --sky-87b: oklch(0.872 0.038 258);
   --sky-87: oklch(0.875 0.024 244);
@@ -240,18 +243,23 @@
 
 /* Orange. The number is the lightness. */
 :root {
+  --peach-15: oklch(0.154 0.025 57);
   --peach-28: oklch(0.285 0.046 58);
+  --peach-31: oklch(0.305 0.069 50);
   --peach-41: oklch(0.409 0.083 46);
   --peach-41b: oklch(0.409 0.043 62);
   --peach-42b: oklch(0.416 0.108 43);
   --peach-42: oklch(0.417 0.115 41);
   --peach-42c: oklch(0.423 0.025 48);
   --peach-43: oklch(0.427 0.102 49);
+  --peach-44: oklch(0.441 0.056 58);
   --peach-46: oklch(0.459 0.116 47);
   --peach-49: oklch(0.488 0.144 39);
   --peach-52: oklch(0.517 0.123 36);
   --peach-55: oklch(0.553 0.174 38);
+  --peach-56: oklch(0.558 0.141 47);
   --peach-57: oklch(0.575 0.157 42);
+  --peach-67: oklch(0.672 0.153 46);
   --peach-77: oklch(0.77 0.093 43);
   --peach-78: oklch(0.782 0.079 47);
   --peach-79: oklch(0.785 0.101 47);

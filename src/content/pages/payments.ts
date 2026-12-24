@@ -88,6 +88,15 @@ export const payments = {
     mark3: "Pay $100",
     title6: "On your website",
     text9: "Sell a gift card, a class or a package from any page.",
+    shop: {
+      photo: "n-box",
+      label: "Holiday box",
+      price: "$46",
+      stock: "5 left",
+      button: "Add to basket",
+      title: "In your online shop",
+      text: "Sell what you make. The stock counts itself.",
+    },
   },
   flow: {
     title: "It goes to your bank,\nnot to us",

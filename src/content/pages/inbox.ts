@@ -6,8 +6,8 @@ export const inbox = {
   hero: {
     photo: "sky-hero",
     tag: "One inbox",
-    title: "Five ways to reach you.\nOne place to look.",
-    lead: "Calls, texts, emails, web chats and voicemails land in the same list, with the customer's whole history beside them.",
+    title: "Eight ways to reach you.\nOne place to look.",
+    lead: "Calls, texts, emails, web chats and voicemails, plus Instagram, Facebook and TikTok messages. All in one list, with the customer's whole history beside them.",
     button: "Book a demo",
     button2: "Follow one customer",
     note: "Call",
@@ -26,6 +26,24 @@ export const inbox = {
     label4: "Emily Young",
     mark4: "Re: Your visit on Wednesday",
     time4: "2:20",
+    social: [
+      {
+        kind: "a5",
+        logo: "instagram",
+        note: "Instagram",
+        label: "Priya Torres",
+        mark: "How much is this color?",
+        time: "2:52",
+      },
+      {
+        kind: "a6",
+        logo: "facebook",
+        note: "Facebook",
+        label: "Marcus Reed",
+        mark: "Do you work on Saturdays?",
+        time: "2:47",
+      },
+    ],
   },
   thread: {
     title: "Harper called once.\nYou remember all of it.",
@@ -162,6 +180,19 @@ export const inbox = {
     title4: "Stop typing it again",
     text10: "Save the answers you give every week. Two clicks, with the name already filled in.",
   },
+  comments: {
+    title: "A question under a post\nis a customer asking",
+    lead: "Comments on Facebook, Instagram and TikTok land in the same inbox. Answer where everyone can see it, or take it to a private message.",
+    aria: "Show one channel",
+    empty: "Your answer shows up here, for everyone",
+    from: ", from your post",
+    public: "Under the post",
+    private: "Private message",
+    button: "Answer under the post",
+    button2: "Send a private message",
+    again: "Start over",
+    note: `Comments come in for the posts you send from ${site.brand.name}. Private answers work where the platform allows them.`,
+  },
   story: {
     photo: "r-vet",
     pos: "50% 35%",
@@ -231,6 +262,11 @@ export const inbox = {
         icon: "envelope-simple",
         question: "Can I still use Gmail?",
         text: "Yes. Your email address connects to the inbox, so a reply from either place shows up in both.",
+      },
+      {
+        icon: "instagram-logo",
+        question: "Do Instagram and Facebook messages come in too?",
+        text: `Yes, and TikTok. You answer from the same list as your calls and texts. Comments come in for the posts you send from ${site.brand.name}.`,
       },
       {
         icon: "whatsapp-logo",

@@ -12,6 +12,7 @@ const GROUPS = [
   ".bento, .how, .story, .wall, .plans, .acc, .gd, .q3, .fx, .twop, .duo",
   ".miss, .pile, .onep, .r6, .tln, .cx-3, .cx-near, .ix-nu, .ca-wy, .ws-an, .py-w, .rp-q",
   ".mf-b, .mf-x, .ct-w, .ct-q, .ab-ru, .ab-fa, .nf-d, .ak-w, .ak-r, .ak-g",
+  ".jc-w, .so-dm, .pa-3, .rf-w",
 ].join();
 
 /** Moved by the scroll itself, or by the start of the page. */
@@ -39,6 +40,8 @@ const PLAY = [
   ".ig-d .old, .ig-d dl, .ig-t ul, .ig-st, .mf-c ol, .mf-p .gr, .mf-m .sc ul",
   // Ask AI
   ".ak-w .tk, .ak-card ul, .ak-v .cd ul, .ak-wk ol, .ak-me, .ak-at ul",
+  // Jobs and crews, social messages, referrals
+  ".jc-c .tx ul, .jc-z ul, .jc-m, .jc-v ol, .so-dm .am ul, .so-ch, .mf-rf ul",
   // First screens that start below the edge of a phone
   ".hero :is(.rg0, .prc.plans, .pi-bd, .cg-3, .rp-b, .ig-w, .mf-i, .ab-day)",
 ].join();

@@ -150,6 +150,63 @@ export const campaigns = {
       },
     ],
   },
+  paid: {
+    tag: "Paid ads",
+    title: "The busiest ad brought\nthe fewest jobs",
+    lead: "Run Facebook, Instagram, Google and LinkedIn ads from the same place as your emails. Each one is counted in jobs booked, not only in clicks.",
+    aria: "Sort the ads",
+    /** By clicks, then by jobs. */
+    sorts: [
+      { button: "By clicks", text: "Instagram looks like the winner. Look again by jobs." },
+      {
+        button: "By jobs booked",
+        text: "Google wins. Far fewer clicks than Facebook, almost twice the jobs.",
+      },
+    ],
+    terms: ["clicks", "jobs", "per job"],
+    list: [
+      { logo: "instagram", label: "Instagram", clicks: 612, jobs: 3, spent: 410 },
+      { logo: "facebook", label: "Facebook", clicks: 388, jobs: 9, spent: 380 },
+      { logo: "google-icon", label: "Google", clicks: 141, jobs: 17, spent: 520 },
+      { logo: "linkedin-icon", label: "LinkedIn", clicks: 36, jobs: 4, spent: 190 },
+    ],
+    instagram: { photo: "f-basement", label: "oakline", text: " Movie night, one floor down." },
+    facebook: {
+      photo: "f-remodel",
+      text: "We are booking spring kitchens now.",
+      label: "A new kitchen, ready by spring",
+      button: "Get a quote",
+    },
+    google: {
+      search: "kitchen remodel near me",
+      note: "Sponsored",
+      label: "Kitchen remodeling, Austin",
+      text: "See the price before we start. We come and measure first.",
+      links: ["Book a visit", "See kitchens"],
+    },
+    linkedin: {
+      photo: "o-painter",
+      text: "Your office, refitted over two weekends.",
+      note: "For property managers in Austin",
+    },
+    rules: [
+      {
+        icon: "sliders-horizontal",
+        label: "You set the daily budget",
+        text: "Raise it, lower it or stop it any day.",
+      },
+      {
+        icon: "credit-card",
+        label: "You pay the ad company directly",
+        text: "Google or Facebook bills your card. We never touch that money.",
+      },
+      {
+        icon: "user-plus",
+        label: "Every lead gets a reply",
+        text: "People who fill in an ad form land on your list and get a text.",
+      },
+    ],
+  },
   small: {
     tag: "Good manners, built in",
     title: "Stay welcome\nin the inbox",

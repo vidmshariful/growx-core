@@ -200,6 +200,64 @@ export const messenger = {
       { label: "9", text: "visits booked before the day was over" },
     ],
   },
+  social: {
+    photo: "m-texting",
+    alt: "A person reading their phone in an armchair in the evening",
+    tag: "Instagram and Facebook",
+    title: "They write at 9:47 PM.\nIt answers at 9:47 PM.",
+    text: "The Messenger looks after your Instagram and Facebook messages too, with the same answers you approved.",
+    label: "Waiting for you at 7:30",
+    list: [
+      { icon: "check-circle-f", text: "Priya booked for Saturday" },
+      { icon: "check-circle-f", text: "Omar booked for Friday" },
+      { kind: "w", icon: "hand-waving", text: "Dana asks about a refund. That one is yours." },
+    ],
+    aria: "Show one channel",
+    status: "Booked",
+    threads: [
+      {
+        logo: "instagram",
+        button: "Instagram",
+        photo: "face-2",
+        label: "Priya Torres",
+        note: "to Maison Velune, 9:47 PM",
+        list: [
+          { text: "Hi! Do you do balayage on short hair?" },
+          {
+            kind: "me",
+            text: "We do. From $160, with a quick chat first. Shall I look for a time?",
+          },
+          { text: "Yes, a Saturday if you can" },
+          { kind: "me", text: "Saturday at 11:30 is open with Camille. Should I save it?" },
+          { text: "Please do!" },
+        ],
+        title: "Saturday, 11:30 AM",
+        text: "Booked with Camille",
+      },
+      {
+        logo: "facebook",
+        button: "Facebook",
+        photo: "face-1",
+        label: "Omar Hill",
+        note: "to Northline Plumbing, 9:47 PM",
+        list: [
+          { text: "My water heater is making a knocking sound" },
+          {
+            kind: "me",
+            text: "That is often sediment in the tank. Nico can take a look on Thursday at 1:00 or Friday at 9:00.",
+          },
+          { text: "Friday. How much is a visit?" },
+          {
+            kind: "me",
+            text: "$89, and it comes off the price if we do the work. Shall I book it?",
+          },
+          { text: "Yes, thanks" },
+        ],
+        title: "Friday, 9:00 AM",
+        text: "Visit booked for Nico",
+      },
+    ],
+  },
   try: {
     tag: "Try it now",
     title: "Send it a message",
@@ -414,7 +472,7 @@ export const messenger = {
       {
         icon: "chats-circle",
         question: "Which channels does it cover?",
-        text: "Texts to your business number, the chat on your website and your email. WhatsApp is possible as a paid extra.",
+        text: "Texts to your business number, the chat on your website, your email, and your Instagram and Facebook messages. WhatsApp is possible as a paid extra.",
       },
       {
         icon: "identification-card",

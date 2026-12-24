@@ -1,6 +1,3 @@
-.cx-pl .new time {
-  color: var(--ink-2);
-}
 .crm .gx .cal [style*="--n:"] {
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 }

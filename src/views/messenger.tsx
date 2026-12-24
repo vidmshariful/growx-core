@@ -1,5 +1,6 @@
 import { type ComponentType } from "react";
 import { Icon } from "@/components/Icon";
+import { AppLogo } from "@/components/Logo";
 import { Photo } from "@/components/Photo";
 import { SiteLink } from "@/components/SiteLink";
 import { PlayToggle } from "@/components/Controls";
@@ -9,7 +10,7 @@ import { InboxTextScreen } from "@/screens/inbox-text";
 import { WebChatScreen } from "@/screens/web-chat";
 import { messenger as c } from "@/content/pages/messenger";
 import { usePick, useScenes } from "@/lib/behaviour";
-import { cx } from "@/lib/ui";
+import { cx, lines } from "@/lib/ui";
 import { CostCalculator } from "@/sections/CostCalculator";
 import { DemoCta } from "@/sections/DemoCta";
 import { Faq } from "@/sections/Faq";
@@ -20,6 +21,7 @@ import { RoleTeam } from "@/sections/RoleTeam";
 import { RoleTrades } from "@/sections/RoleTrades";
 import { clock, useReplyTime } from "./messenger.state";
 import "@/styles/roles.css";
+import "@/styles/social.css";
 import "@/styles/pages/messenger.css";
 
 const screens: Record<string, ComponentType> = {
@@ -36,6 +38,7 @@ export function MessengerPage() {
       <Why />
       <RoleJobs c={c.what} screens={screens} />
       <Day />
+      <Social />
       <Try />
       <RoleTrades c={c.trades} />
       <OwnerClip c={c.clip} />
@@ -207,6 +210,89 @@ function Day() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Late in the evening: the messages on one side, what is left for the owner in the morning on the other. */
+function Social() {
+  const { is, show, pick } = usePick();
+  return (
+    <section className="sec" id="social">
+      <div className="wrap">
+        <div className="so-dm">
+          <div className="ph">
+            <Photo
+              name={c.social.photo}
+              alt={c.social.alt}
+              sizes="(max-width: 960px) 100vw, 830px"
+              style={{ objectPosition: "0 24%" }}
+            />
+            <div className="t">
+              <span className="tag">
+                <span className="chip sky">
+                  <Icon name="chat-circle-dots" />
+                </span>
+                {c.social.tag}
+              </span>
+              <h2>{lines(c.social.title)}</h2>
+              <p>{c.social.text}</p>
+            </div>
+            <div className="am">
+              <header>
+                <Icon name="coffee" />
+                <b>{c.social.label}</b>
+              </header>
+              <ul>
+                {c.social.list.map((item, i) => (
+                  <li key={i} className={item.kind}>
+                    <Icon name={item.icon} />
+                    <span>{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="dm">
+            <div className="picks so-nt" role="group" aria-label={c.social.aria}>
+              {c.social.threads.map((item, i) => (
+                <button key={i} type="button" aria-pressed={is(i)} onClick={pick(i)}>
+                  <AppLogo name={item.logo} alt="" />
+                  {item.button}
+                </button>
+              ))}
+            </div>
+            {c.social.threads.map((item, i) => (
+              <div key={i} className={cx("sk", `k${i}`, show(i))}>
+                <header>
+                  <Photo name={item.photo} alt="" sizes="46px" className="face" />
+                  <span>
+                    <b>{item.label}</b>
+                    <small>{item.note}</small>
+                  </span>
+                </header>
+                <div className="th">
+                  {item.list.map((line, k) => (
+                    <p key={k} className={cx("bub", line.kind)}>
+                      {line.text}
+                    </p>
+                  ))}
+                </div>
+                <p className="rs">
+                  <span className="chip mint">
+                    <Icon name="calendar-check" />
+                  </span>
+                  <span>
+                    <b>{item.title}</b>
+                    <small>{item.text}</small>
+                  </span>
+                  <span className="ok">{c.social.status}</span>
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

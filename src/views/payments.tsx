@@ -205,7 +205,7 @@ function Ways() {
           <h2>{lines(c.ways.title)}</h2>
           <p className="lead">{c.ways.lead}</p>
         </div>
-        <div className="py-w">
+        <div className="py-w py-6">
           <article className="w1">
             <Photo
               name={c.ways.photo}
@@ -288,6 +288,27 @@ function Ways() {
             </div>
             <h3>{c.ways.title6}</h3>
             <p>{c.ways.text9}</p>
+          </article>
+          <article className="w6">
+            <Photo
+              name={c.ways.shop.photo}
+              alt=""
+              sizes="(max-width: 960px) 100vw, 600px"
+              style={{ objectPosition: "30% 50%" }}
+            />
+            <div className="ov">
+              <b>{c.ways.shop.label}</b>
+              <span className="ln6">
+                <i>{c.ways.shop.price}</i>
+                <em>{c.ways.shop.stock}</em>
+              </span>
+              <u>
+                <Icon name="basket" />
+                {c.ways.shop.button}
+              </u>
+            </div>
+            <h3>{c.ways.shop.title}</h3>
+            <p>{c.ways.shop.text}</p>
           </article>
         </div>
       </div>

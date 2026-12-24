@@ -1,5 +1,6 @@
 import { crowdMessages as words } from "@/content/widgets/campaigns";
-import { useTicks } from "@/lib/behaviour";
+import { useOnce, useTicks } from "@/lib/behaviour";
+import { css, cx } from "@/lib/ui";
 
 /** Forty dots stand for the whole list. Each one says which of the five filters it fits. */
 const people =
@@ -31,5 +32,31 @@ export function useCrowd() {
               : reader
                 ? words.reader
                 : words.everyone,
+  };
+}
+
+/** The same four ads, first by clicks and then by jobs, once, so the point lands by itself. */
+export function usePaid(ads: { clicks: number; jobs: number }[]) {
+  const { ref, step, is, pick } = useOnce(1, 2300);
+  const score = ads.map((ad) => (step ? ad.jobs : ad.clicks));
+  const best = Math.max(...score);
+  return {
+    ref,
+    step,
+    is,
+    pick,
+    card: (i: number) => {
+      const place = score.filter((other) => other > score[i]).length;
+      return {
+        rank: place + 1,
+        className: cx(place === 0 && "top", step ? "bj" : "bc"),
+        style: css({
+          "--i": place,
+          "--x": place % 2,
+          "--y": Math.floor(place / 2),
+          "--w": Math.max(4, (score[i] / best) * 100).toFixed(1) + "%",
+        }),
+      };
+    },
   };
 }

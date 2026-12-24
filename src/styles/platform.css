@@ -267,6 +267,11 @@
 .cx-near .cx-run .go {
   color: var(--brand-87);
 }
+.cx-hd {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
 .cx-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -515,6 +520,9 @@
   color: var(--ink);
 }
 .cx-pl .new small {
+  color: var(--ink-2);
+}
+.cx-pl .new time {
   color: var(--ink-2);
 }
 .cx-pl .op {

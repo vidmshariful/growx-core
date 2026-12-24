@@ -8,14 +8,15 @@ import { ReviewRepliesScreen } from "@/screens/review-replies";
 import { ReviewRequestsScreen } from "@/screens/review-requests";
 import { ReviewWallScreen } from "@/screens/review-wall";
 import { reviews as c } from "@/content/pages/reviews";
+import { friends } from "@/content/widgets/reviews";
 import { usePick } from "@/lib/behaviour";
-import { cx, lines, times } from "@/lib/ui";
+import { css, cx, lines, times } from "@/lib/ui";
 import { DemoCta } from "@/sections/DemoCta";
 import { Faq } from "@/sections/Faq";
 import { NearbyParts } from "@/sections/NearbyParts";
 import { OwnerStory } from "@/sections/OwnerStory";
 import { PartJobs } from "@/sections/PartJobs";
-import { useLook, useReviewFilter } from "./reviews.state";
+import { branch, useFriends, useLook, useReviewFilter } from "./reviews.state";
 import "@/styles/platform.css";
 import "@/styles/pages/reviews.css";
 
@@ -35,6 +36,7 @@ export function ReviewsPage() {
       <Small />
       <Site />
       <PartJobs c={c.what} screens={screens} />
+      <Friends />
       <OwnerStory c={c.story} />
       <NearbyParts c={c.near} />
       <Faq c={c.faq} paddingTop="clamp(64px,7vw,100px)" />
@@ -617,6 +619,110 @@ function Site() {
 }
 
 /** What the phone next to the last button shows. */
+/** Who sent whom. Pick a face to see what came through them. */
+function Friends() {
+  const { chosen, reward, isBelow, person, count, spent, earned } = useFriends();
+  return (
+    <section className="sec" id="friends">
+      <div className="wrap">
+        <div className="two">
+          <div className="cx-hd">
+            <span className="tag">
+              <span className="chip mint">
+                <Icon name="handshake" />
+              </span>
+              {c.friends.tag}
+            </span>
+            <h2>{lines(c.friends.title)}</h2>
+          </div>
+          <p className="lead">{c.friends.lead}</p>
+        </div>
+        <div className="rf-w">
+          <div className="ph">
+            <Photo
+              name={c.friends.photo}
+              alt={c.friends.alt}
+              sizes="(max-width: 1180px) 130vw, 990px"
+              style={{ objectPosition: "30% 50%" }}
+            />
+            <div className="lk">
+              <p className="bub">{c.friends.text}</p>
+              <span>
+                <Icon name="link-simple" />
+                {c.friends.link}
+              </span>
+            </div>
+          </div>
+          <div className="tr">
+            <svg viewBox="0 0 700 540" preserveAspectRatio="none" aria-hidden="true">
+              {friends.map(
+                (friend, i) =>
+                  friend.from !== undefined && (
+                    <path
+                      key={i}
+                      className={cx(isBelow(i) && !chosen.is(i) && "on")}
+                      pathLength="1"
+                      style={css({ "--k": i })}
+                      d={branch(i)}
+                    />
+                  ),
+              )}
+            </svg>
+            {friends.map((friend, i) => (
+              <button
+                key={i}
+                type="button"
+                className={cx(!i && "big", !isBelow(i) && "dim")}
+                style={{ left: `${friend.x}%`, top: `${friend.y}%` }}
+                aria-pressed={chosen.is(i)}
+                onClick={chosen.pick(i)}
+              >
+                <Photo name={friend.photo} alt="" sizes={i ? "66px" : "94px"} className="face" />
+                <b>{friend.first}</b>
+              </button>
+            ))}
+          </div>
+          <div className="pn2" aria-live="polite">
+            <div className="who">
+              <h3>{person.name}</h3>
+              <p>{person.note}</p>
+            </div>
+            <dl>
+              <div>
+                <dt>{c.friends.term}</dt>
+                <dd>{count}</dd>
+              </div>
+              <div>
+                <dt>{c.friends.term2}</dt>
+                <dd>{spent}</dd>
+              </div>
+              <div className="g">
+                <dt>{c.friends.term3}</dt>
+                <dd>{earned}</dd>
+              </div>
+            </dl>
+            <div className="rw2">
+              <small>{c.friends.aria}</small>
+              <div className="tg" role="group" aria-label={c.friends.aria}>
+                {c.friends.buttons.map((text, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-pressed={reward.is(i)}
+                    onClick={reward.pick(i)}
+                  >
+                    {text}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Phone() {
   return (
     <div className="phone">

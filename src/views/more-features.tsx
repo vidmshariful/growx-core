@@ -289,6 +289,33 @@ function Day() {
             <h3>{c.day.title2}</h3>
             <p>{c.day.text3}</p>
           </article>
+          <article className="mint w2">
+            <div className="vz">
+              <div className="mf-rf">
+                <div className="me">
+                  <Photo name={c.day.friends.photo} alt="" sizes="74px" className="face" />
+                  <span>
+                    <Icon name="link-simple" />
+                    {c.day.friends.link}
+                  </span>
+                </div>
+                <svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 60C55 60 45 20 100 20M0 60H100M0 60C55 60 45 100 100 100" />
+                </svg>
+                <ul>
+                  {c.day.friends.list.map((item, i) => (
+                    <li key={i}>
+                      <Photo name={item.photo} alt="" sizes="32px" className="face" />
+                      <b>{item.label}</b>
+                      <small>{item.note}</small>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <h3>{c.day.friends.title}</h3>
+            <p>{c.day.friends.text}</p>
+          </article>
           <article className="butter">
             <div className="vz">
               <div className="fl2">
@@ -303,7 +330,7 @@ function Day() {
             <h3>{c.day.title3}</h3>
             <p>{c.day.text6}</p>
           </article>
-          <article className="peach">
+          <article className="peach w2">
             <div className="vz">
               <div className="sg2">
                 <small>{c.day.note4}</small>
@@ -316,20 +343,22 @@ function Day() {
             <h3>{c.day.title4}</h3>
             <p>{c.day.text8}</p>
           </article>
-          <article className="sky">
+          <article className="mint">
             <div className="vz">
-              <div className="vm2">
-                <Icon name="voicemail" />
-                <span className="wave" aria-hidden="true">
-                  {times(22, (i) => (
-                    <i key={i} />
-                  ))}
-                </span>
-                <p>{c.day.text9}</p>
+              <div className="al2">
+                {c.day.items.map((item, i) => (
+                  <p key={i}>
+                    <Icon name={item.icon} />
+                    <span>
+                      <b>{item.text[0]}</b>
+                      {item.text[1]}
+                    </span>
+                  </p>
+                ))}
               </div>
             </div>
-            <h3>{c.day.title5}</h3>
-            <p>{c.day.text10}</p>
+            <h3>{c.day.title7}</h3>
+            <p>{c.day.text13}</p>
           </article>
           <article className="sky w2">
             <div className="vz">
@@ -350,22 +379,20 @@ function Day() {
             <h3>{c.day.title6}</h3>
             <p>{c.day.text12}</p>
           </article>
-          <article className="mint">
+          <article className="sky w2">
             <div className="vz">
-              <div className="al2">
-                {c.day.items.map((item, i) => (
-                  <p key={i}>
-                    <Icon name={item.icon} />
-                    <span>
-                      <b>{item.text[0]}</b>
-                      {item.text[1]}
-                    </span>
-                  </p>
-                ))}
+              <div className="vm2">
+                <Icon name="voicemail" />
+                <span className="wave" aria-hidden="true">
+                  {times(22, (i) => (
+                    <i key={i} />
+                  ))}
+                </span>
+                <p>{c.day.text9}</p>
               </div>
             </div>
-            <h3>{c.day.title7}</h3>
-            <p>{c.day.text13}</p>
+            <h3>{c.day.title5}</h3>
+            <p>{c.day.text10}</p>
           </article>
           <article className="butter">
             <div className="vz">

@@ -271,7 +271,7 @@
   color: var(--ink-2);
   font-size: 13px;
 }
-.post img {
+.viz .post img {
   width: 112px;
   height: 112px;
   object-fit: cover;

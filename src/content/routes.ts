@@ -12,6 +12,7 @@ export const routes = {
   askAi: "/platform/ask-ai",
   inbox: "/platform/inbox",
   calendar: "/platform/calendar",
+  jobs: "/platform/jobs",
   pipeline: "/platform/pipeline",
   websites: "/platform/websites",
   campaigns: "/platform/campaigns",

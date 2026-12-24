@@ -1,4 +1,4 @@
-import { type ComponentType } from "react";
+import { type ComponentType, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 import { AppLogo } from "@/components/Logo";
@@ -8,13 +8,13 @@ import { SocialPlannerScreen } from "@/screens/social-planner";
 import { EmailBuilderScreen } from "@/screens/email-builder";
 import { TextCampaignScreen } from "@/screens/text-campaign";
 import { campaigns as c } from "@/content/pages/campaigns";
-import { css, cx, lines } from "@/lib/ui";
+import { css, cx, lines, usd } from "@/lib/ui";
 import { DemoCta } from "@/sections/DemoCta";
 import { Faq } from "@/sections/Faq";
 import { NearbyParts } from "@/sections/NearbyParts";
 import { OwnerClip } from "@/sections/OwnerClip";
 import { PartJobs } from "@/sections/PartJobs";
-import { useCrowd } from "./campaigns.state";
+import { useCrowd, usePaid } from "./campaigns.state";
 import "@/styles/platform.css";
 import "@/styles/pages/campaigns.css";
 
@@ -33,6 +33,7 @@ export function CampaignsPage() {
       <Results />
       <Month />
       <Small />
+      <Paid />
       <PartJobs c={c.what} screens={screens} />
       <OwnerClip c={c.clip} />
       <NearbyParts c={c.near} />
@@ -349,6 +350,137 @@ function Small() {
 }
 
 /** What the phone next to the last button shows. */
+function Paid() {
+  const { list, instagram, facebook, google, linkedin } = c.paid;
+  const paid = usePaid(list);
+  const [clicks, jobs, perJob] = c.paid.terms;
+  const pictures: Record<string, ReactNode> = {
+    instagram: (
+      <div className="ig">
+        <Photo name={instagram.photo} alt="" sizes="(max-width: 1180px) 50vw, 300px" />
+        <p>
+          <b>{instagram.label}</b>
+          {instagram.text}
+        </p>
+      </div>
+    ),
+    facebook: (
+      <div className="fb">
+        <p>{facebook.text}</p>
+        <Photo
+          name={facebook.photo}
+          alt=""
+          sizes="(max-width: 1180px) 50vw, 300px"
+          style={{ objectPosition: "50% 40%" }}
+        />
+        <span>
+          <b>{facebook.label}</b>
+          <u>{facebook.button}</u>
+        </span>
+      </div>
+    ),
+    "google-icon": (
+      <div className="goo">
+        <span className="gq">
+          <Icon name="magnifying-glass" />
+          {google.search}
+        </span>
+        <small>{google.note}</small>
+        <b>{google.label}</b>
+        <p>{google.text}</p>
+        {google.links.map((link) => (
+          <i key={link}>{link}</i>
+        ))}
+      </div>
+    ),
+    "linkedin-icon": (
+      <div className="li">
+        <p>{linkedin.text}</p>
+        <Photo
+          name={linkedin.photo}
+          alt=""
+          sizes="(max-width: 1180px) 50vw, 300px"
+          style={{ objectPosition: "60% 40%" }}
+        />
+        <span>{linkedin.note}</span>
+      </div>
+    ),
+  };
+  return (
+    <section className="sec does" id="paid">
+      <div className="wrap" ref={paid.ref}>
+        <div className="two">
+          <div className="cx-hd">
+            <span className="tag">
+              <span className="chip peach">
+                <Icon name="megaphone" />
+              </span>
+              {c.paid.tag}
+            </span>
+            <h2>{lines(c.paid.title)}</h2>
+          </div>
+          <p className="lead">{c.paid.lead}</p>
+        </div>
+        <div className="pa-b">
+          <div className="bar">
+            <div className="tg" role="group" aria-label={c.paid.aria}>
+              {c.paid.sorts.map((item, i) => (
+                <button key={i} type="button" aria-pressed={paid.is(i)} onClick={paid.pick(i)}>
+                  {item.button}
+                </button>
+              ))}
+            </div>
+            <p aria-live="polite">{c.paid.sorts[paid.step].text}</p>
+          </div>
+          <ol>
+            {list.map((item, i) => {
+              const card = paid.card(i);
+              return (
+                <li key={i} className={card.className} style={card.style}>
+                  <header>
+                    <AppLogo name={item.logo} alt="" />
+                    <b>{item.label}</b>
+                    <span className="rk">{card.rank}</span>
+                  </header>
+                  <div className="cr">{pictures[item.logo]}</div>
+                  <dl>
+                    <div className="c">
+                      <dt>{clicks}</dt>
+                      <dd>{item.clicks}</dd>
+                    </div>
+                    <div className="j">
+                      <dt>{jobs}</dt>
+                      <dd>{item.jobs}</dd>
+                    </div>
+                    <div className="p">
+                      <dt>{perJob}</dt>
+                      <dd>{usd(item.spent / item.jobs)}</dd>
+                    </div>
+                  </dl>
+                  <span className="mt" aria-hidden="true">
+                    <i />
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        <ul className="pa-3">
+          {c.paid.rules.map((item, i) => (
+            <li key={i}>
+              <Icon name={item.icon} />
+              <span>
+                <b>{item.label}</b>
+                {item.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Phone() {
   return (
     <div className="phone">

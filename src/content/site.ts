@@ -78,6 +78,7 @@ export const site = {
     askAi: true,
     inbox: true,
     calendar: true,
+    jobs: true,
     pipeline: true,
     websites: true,
     campaigns: true,

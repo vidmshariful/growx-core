@@ -29,6 +29,7 @@ import { Route as PlatformCalendarRouteImport } from './routes/platform/calendar
 import { Route as PlatformCampaignsRouteImport } from './routes/platform/campaigns'
 import { Route as PlatformInboxRouteImport } from './routes/platform/inbox'
 import { Route as PlatformIntegrationsRouteImport } from './routes/platform/integrations'
+import { Route as PlatformJobsRouteImport } from './routes/platform/jobs'
 import { Route as PlatformMoreRouteImport } from './routes/platform/more'
 import { Route as PlatformPaymentsRouteImport } from './routes/platform/payments'
 import { Route as PlatformPipelineRouteImport } from './routes/platform/pipeline'
@@ -143,6 +144,11 @@ const PlatformIntegrationsRoute = PlatformIntegrationsRouteImport.update({
   path: '/platform/integrations',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlatformJobsRoute = PlatformJobsRouteImport.update({
+  id: '/platform/jobs',
+  path: '/platform/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlatformMoreRoute = PlatformMoreRouteImport.update({
   id: '/platform/more',
   path: '/platform/more',
@@ -229,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/platform/campaigns': typeof PlatformCampaignsRoute
   '/platform/inbox': typeof PlatformInboxRoute
   '/platform/integrations': typeof PlatformIntegrationsRoute
+  '/platform/jobs': typeof PlatformJobsRoute
   '/platform/more': typeof PlatformMoreRoute
   '/platform/payments': typeof PlatformPaymentsRoute
   '/platform/pipeline': typeof PlatformPipelineRoute
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/platform/campaigns': typeof PlatformCampaignsRoute
   '/platform/inbox': typeof PlatformInboxRoute
   '/platform/integrations': typeof PlatformIntegrationsRoute
+  '/platform/jobs': typeof PlatformJobsRoute
   '/platform/more': typeof PlatformMoreRoute
   '/platform/payments': typeof PlatformPaymentsRoute
   '/platform/pipeline': typeof PlatformPipelineRoute
@@ -300,6 +308,7 @@ export interface FileRoutesById {
   '/platform/campaigns': typeof PlatformCampaignsRoute
   '/platform/inbox': typeof PlatformInboxRoute
   '/platform/integrations': typeof PlatformIntegrationsRoute
+  '/platform/jobs': typeof PlatformJobsRoute
   '/platform/more': typeof PlatformMoreRoute
   '/platform/payments': typeof PlatformPaymentsRoute
   '/platform/pipeline': typeof PlatformPipelineRoute
@@ -337,6 +346,7 @@ export interface FileRouteTypes {
     | '/platform/campaigns'
     | '/platform/inbox'
     | '/platform/integrations'
+    | '/platform/jobs'
     | '/platform/more'
     | '/platform/payments'
     | '/platform/pipeline'
@@ -372,6 +382,7 @@ export interface FileRouteTypes {
     | '/platform/campaigns'
     | '/platform/inbox'
     | '/platform/integrations'
+    | '/platform/jobs'
     | '/platform/more'
     | '/platform/payments'
     | '/platform/pipeline'
@@ -407,6 +418,7 @@ export interface FileRouteTypes {
     | '/platform/campaigns'
     | '/platform/inbox'
     | '/platform/integrations'
+    | '/platform/jobs'
     | '/platform/more'
     | '/platform/payments'
     | '/platform/pipeline'
@@ -443,6 +455,7 @@ export interface RootRouteChildren {
   PlatformCampaignsRoute: typeof PlatformCampaignsRoute
   PlatformInboxRoute: typeof PlatformInboxRoute
   PlatformIntegrationsRoute: typeof PlatformIntegrationsRoute
+  PlatformJobsRoute: typeof PlatformJobsRoute
   PlatformMoreRoute: typeof PlatformMoreRoute
   PlatformPaymentsRoute: typeof PlatformPaymentsRoute
   PlatformPipelineRoute: typeof PlatformPipelineRoute
@@ -601,6 +614,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformIntegrationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/platform/jobs': {
+      id: '/platform/jobs'
+      path: '/platform/jobs'
+      fullPath: '/platform/jobs'
+      preLoaderRoute: typeof PlatformJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/platform/more': {
       id: '/platform/more'
       path: '/platform/more'
@@ -715,6 +735,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlatformCampaignsRoute: PlatformCampaignsRoute,
   PlatformInboxRoute: PlatformInboxRoute,
   PlatformIntegrationsRoute: PlatformIntegrationsRoute,
+  PlatformJobsRoute: PlatformJobsRoute,
   PlatformMoreRoute: PlatformMoreRoute,
   PlatformPaymentsRoute: PlatformPaymentsRoute,
   PlatformPipelineRoute: PlatformPipelineRoute,

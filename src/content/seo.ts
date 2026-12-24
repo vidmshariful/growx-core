@@ -23,7 +23,7 @@ export const seo: Record<PageId, { title: string; description: string }> = {
   messenger: {
     title: `The Messenger: texts and web chat | ${brand}`,
     description:
-      "The Messenger replies to texts, web chat and email in words you approved. It answers the question, books the visit and passes anything tricky to you.",
+      "The Messenger replies to texts, web chat, email, Instagram and Facebook in words you approved. It answers, books the visit and passes on anything tricky.",
   },
   followUpRep: {
     title: `The Follow-Up Rep: quotes and leads | ${brand}`,
@@ -58,12 +58,17 @@ export const seo: Record<PageId, { title: string; description: string }> = {
   inbox: {
     title: `One inbox for calls, texts and email | ${brand}`,
     description:
-      "Calls, texts, emails, web chats and voicemails land in one list, with the whole customer history beside them. Answer everything from one screen.",
+      "Calls, texts, emails, web chats and messages from Instagram, Facebook and TikTok land in one list, with the customer's whole history beside them.",
   },
   calendar: {
     title: `Online calendar and booking | ${brand}`,
     description:
       "Share one link. Customers see the times you are really free, choose one, and get a text to confirm it. Reminders go out by themselves.",
+  },
+  jobs: {
+    title: `Jobs and crews: every van on one board | ${brand}`,
+    description:
+      "For businesses that go to the customer. Plan the day, give each job to the right person, and send the invoice from the driveway.",
   },
   pipeline: {
     title: `Pipeline and quotes | ${brand}`,
@@ -73,12 +78,12 @@ export const seo: Record<PageId, { title: string; description: string }> = {
   websites: {
     title: `Websites, pages and forms | ${brand}`,
     description:
-      "Pages, forms and chat that feed straight into your inbox and calendar. We can build your website, or work with the one you already have.",
+      "Pages, forms, chat and an online shop that feed straight into your inbox and calendar. We can build your website, or work with the one you already have.",
   },
   campaigns: {
     title: `Email and text campaigns | ${brand}`,
     description:
-      "Write one good offer, then send it as an email, a text and a post to the customers who will be glad to hear from you. Plan the month in one place.",
+      "Write one good offer, then send it as an email, a text and a post. Run your ads from the same place, and see which one brought the jobs.",
   },
   automations: {
     title: `Automations for follow-up | ${brand}`,
@@ -88,7 +93,7 @@ export const seo: Record<PageId, { title: string; description: string }> = {
   reviews: {
     title: `Reviews and reputation | ${brand}`,
     description:
-      "Ask every customer for a review at the right moment, answer each one from a single place, and show the good words where new people look.",
+      "Ask every customer for a review at the right moment, answer each one from a single place, and thank the people who send you their friends.",
   },
   payments: {
     title: `Invoices and payments | ${brand}`,
@@ -108,7 +113,7 @@ export const seo: Record<PageId, { title: string; description: string }> = {
   moreFeatures: {
     title: `More features in the toolbox | ${brand}`,
     description:
-      "Courses, a client portal, quizzes, surveys, memberships and more. Twenty more things that come with the platform, ready for the day you need them.",
+      "Courses, a client portal, quizzes, surveys, memberships and more. Twenty-one more things that come with the platform, ready when you need them.",
   },
   howItWorks: {
     title: `How setup works, step by step | ${brand}`,

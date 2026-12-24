@@ -114,6 +114,20 @@ export function Header() {
                     />
                     <span>{menu.side.text}</span>
                   </SiteLink>
+                  {menu.last && (
+                    <SiteLink
+                      className="cp-m"
+                      to={menu.last.to}
+                      hash={menu.last.hash}
+                      onClick={choose}
+                    >
+                      <Icon name={menu.last.icon} />
+                      <span>
+                        {menu.last.text} <b>{menu.last.label}</b>
+                      </span>
+                      <Icon name="arrow-right-b" />
+                    </SiteLink>
+                  )}
                 </div>
               </div>
             </li>

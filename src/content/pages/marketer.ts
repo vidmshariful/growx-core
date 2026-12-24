@@ -387,7 +387,7 @@ export const marketer = {
       {
         icon: "money",
         question: "Does it run paid ads?",
-        text: "No. It handles posts, emails, texts and offer pages. Ads are a separate talk.",
+        text: "The Marketer looks after your posts, emails and texts. Ads run from the same place, if you want them: Facebook, Instagram, Google and LinkedIn. You set the daily budget and pay the ad company directly.",
       },
       {
         icon: "calendar-x",
