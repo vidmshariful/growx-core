@@ -44,21 +44,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-/** The AI Studio preview opens for anyone who has its link, so search engines are told to skip it. */
-function keepPreviewOutOfSearch(request: Request, response: Response): Response {
-  const host = request.headers.get("host") ?? new URL(request.url).hostname;
-  if (!host.endsWith(".vibepreview.app")) return response;
-  const copy = new Response(response.body, response);
-  copy.headers.set("x-robots-tag", "noindex, nofollow");
-  return copy;
-}
-
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return keepPreviewOutOfSearch(request, await normalizeCatastrophicSsrResponse(response));
+      return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
