@@ -887,9 +887,10 @@
     flex-direction: column;
     align-items: stretch;
   }
+  /* Shorter than the form it follows: it fills the screen so the next section does not slide in. */
   .bd-s3 {
     padding: 34px 18px;
-    min-height: 0;
+    min-height: calc(100svh - 96px);
   }
   .bd-s3 .acts .btn {
     flex: 1 1 100%;

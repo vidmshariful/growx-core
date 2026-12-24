@@ -17,6 +17,7 @@ npx tsc --noEmit && npx eslint src
 | Change                                                 | File                                  |
 | ------------------------------------------------------ | ------------------------------------- |
 | Name, email, phone, prices, social and app store links | `src/content/site.ts`                 |
+| Which calendar and account the site is connected to    | `src/content/site.ts`                 |
 | Words on a page                                        | `src/content/pages/<page>.ts`         |
 | Words that change when a visitor clicks                | `src/content/widgets/<page>.ts`       |
 | Words shared by several pages                          | `src/content/shared.ts`               |
@@ -29,13 +30,22 @@ npx tsc --noEmit && npx eslint src
 
 Pages are in `src/views`, sections used by more than one page in `src/sections`, pictures of the app in `src/screens`. What a page does when clicked is in `src/views/<page>.state.ts`. A line break in a title is written `\n`.
 
+## What is connected
+
+- **Book a demo** reads open times from the account's calendar "growX CRM demo" and books into it (`src/lib/calendar.ts`). Days, hours, length and notice are set on the calendar, not here.
+- **Contact** sends its message to the same account (`src/lib/form.ts`). It is kept on the contact, in the fields "Topic" and "Website message", and listed in AI Studio under More, Form Submissions.
+- The email boxes on other pages only carry the address over to Book a demo. Nothing is kept until the visitor books.
+
+Every booking or message sent from the preview is real, so test with a name you will recognize.
+
 ## Put another brand on it
 
 1. `src/content/site.ts`: name, company, domain, email, phone, prices.
 2. `src/styles/tokens.css`: change the one number `--hue`. 164 is green, 262 is blue, 300 is purple.
 3. `public/brand/` and `public/favicon.png`: swap the files, keep the names.
 4. `src/content/site.ts`, `modules`: set a page to `false` to switch it off. Its menu items and sitemap entry go too, and its address shows "page not found".
-5. Search the build for the old name: `grep -ri "old name" dist/client`.
+5. `src/content/site.ts`, `account`, `booking` and `messages`: the new account, its calendar, its AI Studio project and its two contact fields. Until these change, bookings and messages go to the old account.
+6. Search the build for the old name: `grep -ri "old name" dist/client`.
 
 ## Rules
 

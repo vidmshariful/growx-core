@@ -65,9 +65,15 @@
   gap: 20px;
   align-content: start;
 }
+/* The thank you takes the form's place and keeps its height, so nothing below jumps. */
+.ct-f,
+.ct-ok {
+  grid-area: 1 / 1;
+}
 .ct-f.off0,
 .ct-ok.off0 {
-  display: none;
+  display: grid !important;
+  visibility: hidden;
 }
 .ct-f fieldset {
   border: 0;
