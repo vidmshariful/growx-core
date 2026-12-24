@@ -1,0 +1,702 @@
+.py-hero {
+  padding-bottom: clamp(70px, 8vw, 120px);
+}
+.py-i {
+  filter: drop-shadow(0 26px 40px color-mix(in srgb, var(--brand-32) 24%, transparent));
+  position: relative;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+.py-i .ps {
+  position: relative;
+  background: #fff;
+  border-radius: 30px 30px 0 0;
+  padding: clamp(24px, 4.4vw, 60px) clamp(22px, 5vw, 72px) clamp(40px, 5vw, 64px);
+  padding-right: clamp(300px, 34vw, 430px);
+  display: grid;
+  gap: 22px;
+  -webkit-mask: conic-gradient(
+      from -45deg at bottom,
+      transparent,
+      #000 1deg 89deg,
+      transparent 90deg
+    )
+    50%/28px 100%;
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg)
+    50%/28px 100%;
+}
+.py-i .ps > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.py-i .ps > header > span:last-child {
+  text-align: right;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.py-i .ps > header small {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.py-i .tag {
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.py-i h1 {
+  font-size: clamp(50px, 7vw, 100px);
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+}
+.py-i .lead {
+  font-size: 18px;
+  max-width: 480px;
+  margin: 0;
+}
+.py-i ul {
+  border-top: 2px dashed var(--line-2);
+  margin-top: 8px;
+}
+.py-i li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+}
+.py-i li b {
+  display: block;
+  font-weight: 500;
+  font-size: 17.5px;
+}
+.py-i li small {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.py-i li em {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.py-i footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.py-i footer .acts {
+  margin: 0;
+}
+.py-i footer p {
+  text-align: right;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  margin-left: auto;
+}
+.py-i footer p b {
+  display: block;
+  font-weight: 500;
+  font-size: 38px;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.py-i .stamp {
+  position: absolute;
+  right: clamp(270px, 31vw, 392px);
+  top: 32%;
+  translate: 18% 0;
+  rotate: -14deg;
+  font-weight: 600;
+  font-size: 44px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--brand-51);
+  border: 4px solid var(--brand-51);
+  border-radius: 16px;
+  padding: 12px 22px 13px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+}
+.py-i .stamp small {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 500;
+  margin-top: 4px;
+}
+.py-i .fn {
+  position: absolute;
+  right: clamp(-10px, 2vw, 34px);
+  top: 50%;
+  translate: 0 -50%;
+  rotate: 4deg;
+  width: min(318px, 30vw);
+  border-radius: 48px;
+  padding: 10px;
+  background: var(--brand-27);
+  box-shadow: var(--sh-l);
+}
+.py-i .sc {
+  border-radius: 39px;
+  background: #fff;
+  min-height: 590px;
+  padding: 14px 15px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.py-i .isl {
+  width: 92px;
+  height: 26px;
+  border-radius: 20px;
+  background: var(--brand-27);
+  align-self: center;
+}
+.py-i .sc header {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-size: 14.5px;
+  padding: 8px 0 4px;
+}
+.py-i .sc header b {
+  font-weight: 500;
+}
+.py-i .sc .bub {
+  align-self: flex-start;
+  background: var(--brand-95);
+  font-size: 15.5px;
+  line-height: 1.42;
+  padding: 12px 16px;
+  max-width: 94%;
+}
+.py-i .sc .bub.me {
+  align-self: flex-end;
+  background: var(--brand);
+  color: #fff;
+}
+.py-i .py {
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  padding: 16px;
+  display: grid;
+  gap: 7px;
+}
+.py-i .py small {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.py-i .py > b {
+  font-weight: 500;
+  font-size: 30px;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.py-i .py p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14.5px;
+}
+.py-i .py u,
+.py-w u {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 14px;
+  min-height: 46px;
+  font-weight: 500;
+  font-size: 16px;
+  margin-top: 5px;
+}
+.py-i .py u .i,
+.py-w u .i {
+  width: 18px;
+  height: 18px;
+}
+.py-l .dy {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.py-l .dy button {
+  position: relative;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--brand-97);
+  text-align: left;
+  line-height: 1.35;
+}
+.py-l .dy b {
+  display: block;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.py-l .dy small {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.py-l .dy [aria-pressed="true"] {
+  background: var(--brand);
+  color: #fff;
+}
+.py-l .dy [aria-pressed="true"] small {
+  color: var(--brand-93);
+}
+.py-l .bx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 18px;
+}
+.py-l .bx > div {
+  border-radius: 30px;
+  padding: clamp(22px, 3vw, 42px);
+}
+.py-l .ms {
+  background: linear-gradient(170deg, var(--sky-95), var(--violet-96));
+  display: grid;
+  align-items: center;
+  min-height: 330px;
+}
+.py-l .ms > div {
+  display: grid;
+  gap: 14px;
+}
+.py-l .ms small {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.py-l .ms .bub {
+  background: #fff;
+  font-size: 19px;
+  line-height: 1.5;
+  padding: 20px 24px;
+  box-shadow: var(--sh-m);
+  max-width: none;
+}
+.py-l .nt {
+  display: flex;
+  gap: 16px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--sh-m);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.py-l .nt .i {
+  width: 28px;
+  height: 28px;
+  color: var(--peach-t);
+  flex: none;
+}
+.py-l .gr {
+  background: var(--brand-97);
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+.py-l .gr p {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.py-l .gr b {
+  font-weight: 500;
+  font-size: clamp(50px, 5.4vw, 74px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.py-l .gr span {
+  font-size: 18px;
+}
+.py-l .sl {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 6px;
+}
+.py-l .sl i {
+  aspect-ratio: 3/4;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--brand-86b);
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.py-l .sl .p {
+  background: var(--brand-2);
+  box-shadow: none;
+}
+.py-l .gr small {
+  font-size: 16.5px;
+  color: var(--ink-2);
+}
+.py-w {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+}
+.py-w article {
+  grid-column: span 2;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: var(--sh-m);
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 390px;
+}
+.py-w .mu,
+.py-w :is(.sky, .mint, .butter) > h3,
+.py-w .py-q span {
+  color: var(--ink);
+}
+.py-w article > h3 {
+  margin-top: auto;
+  font-size: 23px;
+  padding-top: 20px;
+}
+.py-w article > p {
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.py-w .w1,
+.py-w .w5 {
+  grid-column: span 3;
+  color: #fff;
+  min-height: 430px;
+}
+.py-w .w1 > img,
+.py-w .w5 > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.py-w .w1::after,
+.py-w .w5::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand-18) 5%, transparent) 30%,
+    color-mix(in srgb, var(--brand-18) 85%, transparent)
+  );
+}
+.py-w .w1 > p,
+.py-w .w5 > p {
+  color: var(--brand-95b);
+}
+.py-w .w1 {
+  order: -2;
+}
+.py-w .w5 {
+  order: -1;
+}
+.py-w .sky {
+  background: var(--sky);
+}
+.py-w .mint {
+  background: var(--brand-94);
+}
+.py-w .butter {
+  background: var(--butter);
+}
+.py-w :is(.sky, .mint, .butter) > p {
+  color: var(--brand-37);
+}
+.py-w .ov {
+  align-self: flex-end;
+  width: 262px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: var(--sh-l);
+  display: grid;
+  gap: 9px;
+}
+.py-w .ov .bub {
+  background: var(--brand-95);
+  font-size: 15.5px;
+  max-width: none;
+}
+.py-w .ov b {
+  font-weight: 500;
+  font-size: 18px;
+}
+.py-w .am {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.py-w .am i {
+  padding: 9px 0;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.py-w .am .on {
+  box-shadow: inset 0 0 0 2px var(--brand-2);
+  font-weight: 500;
+}
+.py-w .mu {
+  width: 100%;
+  max-width: none;
+}
+.py-q .cx-qr {
+  width: 118px;
+}
+.py-q span {
+  font-weight: 500;
+  font-size: 30px;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.py-q b {
+  display: block;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+.py-f {
+  display: grid;
+  gap: clamp(30px, 4vw, 54px);
+}
+.py-f .t {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px 60px;
+  align-items: end;
+}
+.py-f .t p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.py-f ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.py-f li {
+  position: relative;
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 24px;
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  line-height: 1.4;
+}
+.py-f li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -17px;
+  top: 48px;
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  z-index: 1;
+}
+.py-f li > :first-child {
+  height: 52px;
+  margin-bottom: 14px;
+}
+.py-f li > img {
+  width: 52px;
+  height: 52px;
+}
+.py-f .chip {
+  width: 52px;
+  border-radius: 16px;
+}
+.py-f .chip .i {
+  width: 27px;
+  height: 27px;
+}
+.py-f .lgs {
+  display: flex;
+  gap: 10px;
+}
+.py-f .lgs img {
+  width: 52px;
+  height: 52px;
+  padding: 11px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  object-fit: contain;
+}
+.py-f li b {
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.py-f li small {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+@media (max-width: 1000px) {
+  .py-l .bx,
+  .py-f .t {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .py-i .ps {
+    padding-right: clamp(22px, 5vw, 72px);
+  }
+  .py-i .fn {
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: 0;
+    rotate: none;
+    margin: 26px auto 0;
+    width: 318px;
+  }
+  .py-i .stamp {
+    right: 40px;
+    top: 150px;
+    translate: 0;
+  }
+  .py-w {
+    grid-template-columns: 1fr 1fr;
+  }
+  .py-w article,
+  .py-w .w1,
+  .py-w .w5 {
+    grid-column: auto;
+  }
+  .py-w .w4 {
+    grid-column: 1/3;
+    min-height: 0;
+  }
+  .py-f ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .py-f li::after {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .py-i .ps {
+    border-radius: 24px 24px 0 0;
+    padding: 20px 18px 44px;
+    gap: 18px;
+  }
+  .py-i .ps > header {
+    align-items: flex-start;
+  }
+  .py-i .stamp {
+    font-size: 30px;
+    right: 14px;
+    top: 118px;
+    padding: 9px 14px;
+    border-width: 3px;
+  }
+  .py-i .stamp small {
+    font-size: 14px;
+  }
+  .py-i footer .acts {
+    width: 100%;
+  }
+  .py-i footer .btn {
+    width: 100%;
+  }
+  .py-i footer p {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    order: -1;
+  }
+  .py-i li b {
+    font-size: 16.5px;
+  }
+  .py-l .dy {
+    grid-template-columns: 1fr 1fr;
+  }
+  .py-l .dy button {
+    padding: 13px 16px;
+  }
+  .py-l .bx > div {
+    border-radius: 26px;
+    padding: 22px 16px;
+  }
+  .py-l .ms {
+    min-height: 290px;
+  }
+  .py-l .ms .bub,
+  .py-l .nt {
+    font-size: 17px;
+    padding: 16px 18px;
+  }
+  .py-l .sl {
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+  }
+  .py-l .sl i {
+    border-radius: 3px;
+  }
+  .py-w {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .py-w article,
+  .py-w .w4 {
+    grid-column: auto;
+    min-height: 0;
+    padding: 22px;
+    border-radius: 26px;
+  }
+  .py-w .w1,
+  .py-w .w5 {
+    min-height: 440px;
+  }
+  .py-f ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .py-f li {
+    grid-template-columns: auto 1fr;
+    gap: 0 16px;
+    padding: 16px 18px;
+  }
+  .py-f li > :first-child {
+    grid-row: 1/3;
+    margin: 0;
+  }
+  .py-f .lgs {
+    gap: 6px;
+  }
+  .py-f .lgs img {
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+  }
+}

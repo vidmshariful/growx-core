@@ -1,34 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requirePage } from "@/lib/modules";
+import { head, organization } from "@/lib/seo";
+import { HomePage } from "@/views/home";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: () => requirePage("home"),
   head: () => ({
-    meta: [
-      { title: "growX CRM" },
-      {
-        name: "description",
-        content: "The growX CRM website is being built here.",
-      },
-      { property: "og:title", content: "growX CRM" },
-      {
-        property: "og:description",
-        content: "The growX CRM website is being built here.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    ...head("home"),
+    scripts: [{ type: "application/ld+json", children: organization }],
   }),
-  component: Index,
+  component: HomePage,
 });
-
-function Index() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <div className="flex flex-col items-center gap-6">
-        <img src="/brand/growx-crm-logo.svg" alt="growX CRM" width={260} />
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          The website is being built here
-        </h1>
-      </div>
-    </main>
-  );
-}

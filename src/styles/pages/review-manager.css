@@ -1,0 +1,210 @@
+.rvt {
+  display: grid;
+  gap: 12px;
+}
+.rvt .rvc.big {
+  padding: 20px 22px 22px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--sh-m);
+  gap: 8px;
+}
+.callme .rvt .rvc.big p {
+  font-size: 19px;
+  line-height: 1.42;
+  letter-spacing: -0.014em;
+}
+.rvt .rvc.big .stars .i {
+  width: 20px;
+  height: 20px;
+}
+.rvt {
+  min-height: 356px;
+  align-content: start;
+}
+.rp {
+  margin-left: 28px;
+  padding: 18px 22px 20px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--mint);
+  display: grid;
+  gap: 6px;
+}
+.rp small {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mint-t);
+}
+.rp small .i {
+  width: 18px;
+  height: 18px;
+}
+.callme .out .wn {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-self: start;
+  margin-left: 28px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.callme .out .wn.w {
+  background: var(--butter);
+  color: var(--butter-41);
+}
+.wn .i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.ba {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.12fr);
+  gap: 18px;
+  align-items: center;
+  max-width: 1080px;
+  margin: auto;
+}
+.lst2 {
+  position: relative;
+  background: #fff;
+  border-radius: 28px;
+  padding: 22px 24px 26px;
+  display: grid;
+  gap: 18px;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--sh-m);
+}
+.lst2.new {
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--sh-l);
+  padding: 28px 30px 32px;
+}
+.mon {
+  position: absolute;
+  z-index: 1;
+  right: 36px;
+  top: 36px;
+  padding: 6px 15px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ltop {
+  display: grid;
+  gap: 16px;
+}
+.ltop > img {
+  width: 100%;
+  height: 186px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.new .ltop > img {
+  height: 226px;
+}
+.old .ltop > img {
+  filter: grayscale(1) contrast(0.86) brightness(1.08);
+}
+.ltop h3 {
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+.ltop p {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 16px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+.ltop p b {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 18px;
+}
+.ltop .stars .i {
+  width: 19px;
+  height: 19px;
+}
+.new .ltop p b {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+.new .ltop .stars .i {
+  width: 23px;
+  height: 23px;
+}
+.ltop small {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.lst2 ul {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.lst2 li {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.lq {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--brand-97);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.new .lq {
+  background: var(--butter-98);
+}
+@media (max-width: 1060px) {
+  .ba {
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .rvt {
+    min-height: 0;
+  }
+  .rp,
+  .callme .out .wn {
+    margin-left: 14px;
+  }
+  .callme .rvt .rvc.big p {
+    font-size: 17px;
+  }
+  .ba {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .lst2 {
+    width: 100%;
+    padding: 16px 16px 20px;
+  }
+  .lst2.new {
+    padding: 18px 18px 22px;
+  }
+  .mon {
+    right: 26px;
+    top: 26px;
+  }
+  .new .ltop > img {
+    height: 190px;
+  }
+}

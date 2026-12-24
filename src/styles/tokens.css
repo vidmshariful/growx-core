@@ -1,0 +1,273 @@
+/*
+ * Colours, corners and shadows. Rebranding: change --hue and every brand colour on the site follows.
+ * 165 is green, 250 is blue, 300 is purple, 25 is red. Any single colour can still be set by hand.
+ */
+:root {
+  --hue: 164;
+
+  --ink: oklch(0.259 0.04 calc(var(--hue) + 10));
+  --ink-2: oklch(0.467 0.031 calc(var(--hue) + 14));
+  --ink-3: oklch(0.53 0.027 calc(var(--hue) + 12));
+  --brand: oklch(0.393 0.081 calc(var(--hue) + 0));
+  --brand-2: oklch(0.505 0.106 calc(var(--hue) - 1));
+  --accent: oklch(0.696 0.149 calc(var(--hue) - 2));
+  --line: oklch(0.935 0.011 calc(var(--hue) + 4));
+  --line-2: oklch(0.885 0.017 calc(var(--hue) + 4));
+  --mint: oklch(0.952 0.03 calc(var(--hue) + 3));
+  --mint-t: oklch(0.462 0.096 calc(var(--hue) + 0));
+  --sky: oklch(0.94 0.027 241);
+  --sky-t: oklch(0.478 0.098 241);
+  --peach: oklch(0.944 0.031 48);
+  --peach-t: oklch(0.521 0.138 43);
+  --butter: oklch(0.956 0.059 91);
+  --butter-t: oklch(0.486 0.1 81);
+
+  --r: 16px;
+  --r-lg: 24px;
+  --sh-s:
+    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--ink) 8%, transparent);
+  --sh-m:
+    0 2px 4px color-mix(in srgb, var(--ink) 4%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--ink) 22%, transparent);
+  --sh-l:
+    0 4px 10px color-mix(in srgb, var(--ink) 5%, transparent),
+    0 50px 100px -40px color-mix(in srgb, var(--sky-33) 42%, transparent);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Tints and shades of the brand colour. The number is the lightness. */
+:root {
+  --brand-17: oklch(0.174 0.026 calc(var(--hue) + 8));
+  --brand-18: oklch(0.182 0.028 calc(var(--hue) + 6));
+  --brand-20: oklch(0.204 0.035 calc(var(--hue) + 8));
+  --brand-23: oklch(0.226 0.04 calc(var(--hue) + 6));
+  --brand-25: oklch(0.247 0.048 calc(var(--hue) + 3));
+  --brand-27: oklch(0.266 0.043 calc(var(--hue) + 6));
+  --brand-29: oklch(0.289 0.023 calc(var(--hue) + 9));
+  --brand-29c: oklch(0.29 0.056 calc(var(--hue) + 4));
+  --brand-29b: oklch(0.291 0.046 calc(var(--hue) + 8));
+  --brand-31: oklch(0.305 0.056 calc(var(--hue) + 5));
+  --brand-31b: oklch(0.31 0.047 calc(var(--hue) + 9));
+  --brand-32b: oklch(0.319 0.058 calc(var(--hue) + 4));
+  --brand-32: oklch(0.321 0.055 calc(var(--hue) + 12));
+  --brand-33: oklch(0.327 0.066 calc(var(--hue) + 1));
+  --brand-35: oklch(0.348 0.069 calc(var(--hue) + 1));
+  --brand-37: oklch(0.368 0.039 calc(var(--hue) + 8));
+  --brand-37d: oklch(0.372 0.071 calc(var(--hue) + 4));
+  --brand-37b: oklch(0.373 0.077 calc(var(--hue) - 0));
+  --brand-37c: oklch(0.375 0.053 calc(var(--hue) + 9));
+  --brand-38: oklch(0.382 0.04 calc(var(--hue) + 12));
+  --brand-40: oklch(0.4 0.041 calc(var(--hue) + 10));
+  --brand-41b: oklch(0.406 0.084 calc(var(--hue) + 0));
+  --brand-41: oklch(0.413 0.037 calc(var(--hue) + 11));
+  --brand-42b: oklch(0.42 0.083 calc(var(--hue) + 2));
+  --brand-42: oklch(0.421 0.025 calc(var(--hue) + 9));
+  --brand-43: oklch(0.432 0.054 calc(var(--hue) + 8));
+  --brand-44: oklch(0.438 0.088 calc(var(--hue) + 1));
+  --brand-46: oklch(0.461 0.025 calc(var(--hue) + 10));
+  --brand-51b: oklch(0.512 0.023 calc(var(--hue) + 8));
+  --brand-51: oklch(0.513 0.111 calc(var(--hue) - 3));
+  --brand-54: oklch(0.537 0.031 calc(var(--hue) + 9));
+  --brand-55: oklch(0.554 0.115 calc(var(--hue) - 1));
+  --brand-57: oklch(0.567 0.028 calc(var(--hue) + 10));
+  --brand-58: oklch(0.55 0.025 calc(var(--hue) + 7));
+  --brand-60: oklch(0.603 0.023 calc(var(--hue) + 6));
+  --brand-64: oklch(0.644 0.027 calc(var(--hue) + 10));
+  --brand-69: oklch(0.688 0.025 calc(var(--hue) + 8));
+  --brand-70: oklch(0.7 0.11 calc(var(--hue) + 2));
+  --brand-71: oklch(0.706 0.127 calc(var(--hue) + 1));
+  --brand-71b: oklch(0.707 0.03 calc(var(--hue) + 7));
+  --brand-74: oklch(0.744 0.022 calc(var(--hue) + 6));
+  --brand-77b: oklch(0.767 0.116 calc(var(--hue) + 2));
+  --brand-77: oklch(0.775 0.103 calc(var(--hue) + 2));
+  --brand-78: oklch(0.781 0.029 calc(var(--hue) + 7));
+  --brand-78b: oklch(0.784 0.087 calc(var(--hue) + 4));
+  --brand-80d: oklch(0.797 0.034 calc(var(--hue) + 3));
+  --brand-80b: oklch(0.797 0.075 calc(var(--hue) + 4));
+  --brand-80: oklch(0.801 0.018 calc(var(--hue) + 6));
+  --brand-80c: oklch(0.804 0.056 calc(var(--hue) + 5));
+  --brand-81: oklch(0.813 0.08 calc(var(--hue) + 4));
+  --brand-82b: oklch(0.822 0.134 calc(var(--hue) + 2));
+  --brand-82: oklch(0.823 0.045 calc(var(--hue) + 5));
+  --brand-83: oklch(0.829 0.023 calc(var(--hue) + 5));
+  --brand-83b: oklch(0.832 0.065 calc(var(--hue) + 4));
+  --brand-84b: oklch(0.836 0.087 calc(var(--hue) + 4));
+  --brand-84c: oklch(0.838 0.069 calc(var(--hue) + 4));
+  --brand-84d: oklch(0.839 0.053 calc(var(--hue) + 6));
+  --brand-84: oklch(0.844 0.11 calc(var(--hue) + 4));
+  --brand-85b: oklch(0.847 0.028 calc(var(--hue) + 6));
+  --brand-85: oklch(0.852 0.016 calc(var(--hue) + 7));
+  --brand-86: oklch(0.858 0.039 calc(var(--hue) + 6));
+  --brand-86b: oklch(0.861 0.031 calc(var(--hue) + 3));
+  --brand-86c: oklch(0.865 0.016 calc(var(--hue) + 7));
+  --brand-87: oklch(0.865 0.099 calc(var(--hue) + 4));
+  --brand-88: oklch(0.875 0.018 calc(var(--hue) + 6));
+  --brand-89b: oklch(0.886 0.042 calc(var(--hue) + 6));
+  --brand-89: oklch(0.893 0.015 calc(var(--hue) + 5));
+  --brand-89c: oklch(0.894 0.036 calc(var(--hue) + 5));
+  --brand-90b: oklch(0.897 0.049 calc(var(--hue) + 3));
+  --brand-90: oklch(0.899 0.024 calc(var(--hue) + 6));
+  --brand-90d: oklch(0.902 0.055 calc(var(--hue) + 2));
+  --brand-90c: oklch(0.904 0.017 calc(var(--hue) + 4));
+  --brand-91: oklch(0.906 0.031 calc(var(--hue) + 4));
+  --brand-91c: oklch(0.913 0.025 calc(var(--hue) + 7));
+  --brand-91b: oklch(0.914 0.015 calc(var(--hue) + 7));
+  --brand-92d: oklch(0.915 0.071 calc(var(--hue) + 5));
+  --brand-92c: oklch(0.916 0.057 calc(var(--hue) + 4));
+  --brand-92: oklch(0.916 0.034 calc(var(--hue) + 4));
+  --brand-92b: oklch(0.919 0.009 calc(var(--hue) + 5));
+  --brand-93: oklch(0.929 0.024 calc(var(--hue) + 6));
+  --brand-93b: oklch(0.929 0.04 calc(var(--hue) + 7));
+  --brand-94: oklch(0.937 0.035 calc(var(--hue) + 3));
+  --brand-95c: oklch(0.947 0.008 calc(var(--hue) + 1));
+  --brand-95b: oklch(0.947 0.015 calc(var(--hue) + 7));
+  --brand-95: oklch(0.954 0.009 calc(var(--hue) + 8));
+  --brand-96b: oklch(0.958 0.022 calc(var(--hue) + 3));
+  --brand-96: oklch(0.963 0.014 calc(var(--hue) + 5));
+  --brand-97b: oklch(0.966 0.006 calc(var(--hue) + 6));
+  --brand-97: oklch(0.973 0.008 calc(var(--hue) + 5));
+  --brand-98: oklch(0.982 0.005 calc(var(--hue) + 1));
+}
+
+/* Yellow. The number is the lightness. */
+:root {
+  --butter-16: oklch(0.155 0.033 76);
+  --butter-29: oklch(0.295 0.053 74);
+  --butter-35: oklch(0.346 0.071 86);
+  --butter-36: oklch(0.357 0.062 88);
+  --butter-37: oklch(0.368 0.055 91);
+  --butter-37b: oklch(0.368 0.075 87);
+  --butter-39: oklch(0.392 0.081 84);
+  --butter-41b: oklch(0.405 0.03 103);
+  --butter-41: oklch(0.406 0.083 83);
+  --butter-42: oklch(0.417 0.085 89);
+  --butter-42b: oklch(0.421 0.04 72);
+  --butter-43: oklch(0.432 0.034 77);
+  --butter-44b: oklch(0.438 0.072 73);
+  --butter-44: oklch(0.439 0.09 82);
+  --butter-46b: oklch(0.457 0.101 67);
+  --butter-46: oklch(0.46 0.076 87);
+  --butter-47: oklch(0.471 0.081 94);
+  --butter-48: oklch(0.48 0.039 77);
+  --butter-54: oklch(0.541 0.111 88);
+  --butter-76: oklch(0.758 0.147 81);
+  --butter-77: oklch(0.769 0.165 70);
+  --butter-78: oklch(0.778 0.16 75);
+  --butter-80: oklch(0.803 0.071 76);
+  --butter-85: oklch(0.853 0.148 82);
+  --butter-88: oklch(0.878 0.018 68);
+  --butter-89: oklch(0.886 0.066 92);
+  --butter-90: oklch(0.898 0.124 88);
+  --butter-90b: oklch(0.9 0.024 82);
+  --butter-90c: oklch(0.901 0.106 85);
+  --butter-91: oklch(0.915 0.107 89);
+  --butter-92: oklch(0.924 0.087 87);
+  --butter-93b: oklch(0.925 0.054 92);
+  --butter-93: oklch(0.934 0.058 93);
+  --butter-95b: oklch(0.948 0.009 78);
+  --butter-95: oklch(0.948 0.071 92);
+  --butter-96: oklch(0.961 0.009 68);
+  --butter-97: oklch(0.965 0.045 90);
+  --butter-97c: oklch(0.972 0.043 94);
+  --butter-97b: oklch(0.974 0.032 89);
+  --butter-98b: oklch(0.981 0.018 81);
+  --butter-98: oklch(0.982 0.026 92);
+  --butter-99: oklch(0.994 0.009 94);
+}
+
+/* Blue. The number is the lightness. */
+:root {
+  --sky-14: oklch(0.145 0.049 266);
+  --sky-20: oklch(0.205 0.044 250);
+  --sky-21: oklch(0.214 0.059 261);
+  --sky-23: oklch(0.23 0.024 249);
+  --sky-24: oklch(0.242 0.049 250);
+  --sky-29: oklch(0.292 0.045 207);
+  --sky-33: oklch(0.329 0.054 214);
+  --sky-39: oklch(0.386 0.148 261);
+  --sky-40: oklch(0.398 0.087 244);
+  --sky-41: oklch(0.414 0.051 234);
+  --sky-42: oklch(0.423 0.117 252);
+  --sky-44: oklch(0.443 0.045 247);
+  --sky-45: oklch(0.451 0.168 262);
+  --sky-48: oklch(0.48 0.045 249);
+  --sky-62: oklch(0.623 0.112 241);
+  --sky-76: oklch(0.758 0.086 240);
+  --sky-83: oklch(0.828 0.025 242);
+  --sky-87b: oklch(0.872 0.038 258);
+  --sky-87: oklch(0.875 0.024 244);
+  --sky-88: oklch(0.88 0.052 240);
+  --sky-91: oklch(0.908 0.028 256);
+  --sky-92b: oklch(0.923 0.016 245);
+  --sky-92: oklch(0.923 0.034 243);
+  --sky-95: oklch(0.951 0.019 241);
+  --sky-96: oklch(0.962 0.014 238);
+  --sky-97b: oklch(0.967 0.008 197);
+  --sky-97: oklch(0.972 0.012 240);
+}
+
+/* Violet. The number is the lightness. */
+:root {
+  --violet-20: oklch(0.202 0.057 269);
+  --violet-22: oklch(0.224 0.072 277);
+  --violet-27: oklch(0.272 0.066 271);
+  --violet-28: oklch(0.281 0.071 279);
+  --violet-35: oklch(0.351 0.125 276);
+  --violet-42: oklch(0.415 0.058 281);
+  --violet-44: oklch(0.437 0.071 280);
+  --violet-46: oklch(0.461 0.124 278);
+  --violet-50: oklch(0.496 0.064 280);
+  --violet-77: oklch(0.771 0.103 281);
+  --violet-88: oklch(0.881 0.04 282);
+  --violet-90: oklch(0.905 0.035 284);
+  --violet-93: oklch(0.931 0.02 270);
+  --violet-95: oklch(0.947 0.02 286);
+  --violet-96b: oklch(0.955 0.018 331);
+  --violet-96: oklch(0.964 0.014 268);
+}
+
+/* Red. The number is the lightness. */
+:root {
+  --rose-25: oklch(0.255 0.045 9);
+  --rose-32: oklch(0.324 0.053 9);
+  --rose-44: oklch(0.442 0.084 11);
+  --rose-86: oklch(0.864 0.036 14);
+  --rose-94: oklch(0.938 0.017 17);
+  --rose-96: oklch(0.962 0.013 17);
+  --rose-97: oklch(0.972 0.008 27);
+}
+
+/* Orange. The number is the lightness. */
+:root {
+  --peach-28: oklch(0.285 0.046 58);
+  --peach-41: oklch(0.409 0.083 46);
+  --peach-41b: oklch(0.409 0.043 62);
+  --peach-42b: oklch(0.416 0.108 43);
+  --peach-42: oklch(0.417 0.115 41);
+  --peach-42c: oklch(0.423 0.025 48);
+  --peach-43: oklch(0.427 0.102 49);
+  --peach-46: oklch(0.459 0.116 47);
+  --peach-49: oklch(0.488 0.144 39);
+  --peach-52: oklch(0.517 0.123 36);
+  --peach-55: oklch(0.553 0.174 38);
+  --peach-57: oklch(0.575 0.157 42);
+  --peach-77: oklch(0.77 0.093 43);
+  --peach-78: oklch(0.782 0.079 47);
+  --peach-79: oklch(0.785 0.101 47);
+  --peach-84: oklch(0.839 0.095 45);
+  --peach-87: oklch(0.865 0.062 46);
+  --peach-89: oklch(0.886 0.066 47);
+  --peach-93b: oklch(0.926 0.042 48);
+  --peach-93: oklch(0.933 0.038 49);
+  --peach-94: oklch(0.943 0.015 33);
+  --peach-95: oklch(0.953 0.026 48);
+  --peach-96: oklch(0.961 0.019 52);
+  --peach-97: oklch(0.974 0.014 51);
+}
+
+/* Grey. The number is the lightness. */
+:root {
+  --gray-96: oklch(0.965 0.003 174);
+  --gray-98: oklch(0.983 0.002 165);
+}

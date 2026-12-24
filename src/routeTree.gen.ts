@@ -10,12 +10,45 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookADemoRouteImport } from './routes/book-a-demo'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as MessagingPolicyRouteImport } from './routes/messaging-policy'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformAutomationsRouteImport } from './routes/platform/automations'
+import { Route as PlatformCalendarRouteImport } from './routes/platform/calendar'
+import { Route as PlatformCampaignsRouteImport } from './routes/platform/campaigns'
+import { Route as PlatformInboxRouteImport } from './routes/platform/inbox'
+import { Route as PlatformIntegrationsRouteImport } from './routes/platform/integrations'
+import { Route as PlatformMoreRouteImport } from './routes/platform/more'
+import { Route as PlatformPaymentsRouteImport } from './routes/platform/payments'
+import { Route as PlatformPipelineRouteImport } from './routes/platform/pipeline'
+import { Route as PlatformReportsRouteImport } from './routes/platform/reports'
+import { Route as PlatformReviewsRouteImport } from './routes/platform/reviews'
+import { Route as PlatformWebsitesRouteImport } from './routes/platform/websites'
+import { Route as TeamIndexRouteImport } from './routes/team/index'
+import { Route as TeamFollowUpRepRouteImport } from './routes/team/follow-up-rep'
+import { Route as TeamMarketerRouteImport } from './routes/team/marketer'
+import { Route as TeamMessengerRouteImport } from './routes/team/messenger'
+import { Route as TeamOfficeManagerRouteImport } from './routes/team/office-manager'
+import { Route as TeamReceptionistRouteImport } from './routes/team/receptionist'
+import { Route as TeamReviewManagerRouteImport } from './routes/team/review-manager'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BookADemoRoute = BookADemoRouteImport.update({
@@ -23,40 +56,381 @@ const BookADemoRoute = BookADemoRouteImport.update({
   path: '/book-a-demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoRoute = DemoRouteImport.update({
   id: '/demo',
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagingPolicyRoute = MessagingPolicyRouteImport.update({
+  id: '/messaging-policy',
+  path: '/messaging-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformIndexRoute = PlatformIndexRouteImport.update({
+  id: '/platform/',
+  path: '/platform/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformAutomationsRoute = PlatformAutomationsRouteImport.update({
+  id: '/platform/automations',
+  path: '/platform/automations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformCalendarRoute = PlatformCalendarRouteImport.update({
+  id: '/platform/calendar',
+  path: '/platform/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformCampaignsRoute = PlatformCampaignsRouteImport.update({
+  id: '/platform/campaigns',
+  path: '/platform/campaigns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformInboxRoute = PlatformInboxRouteImport.update({
+  id: '/platform/inbox',
+  path: '/platform/inbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformIntegrationsRoute = PlatformIntegrationsRouteImport.update({
+  id: '/platform/integrations',
+  path: '/platform/integrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformMoreRoute = PlatformMoreRouteImport.update({
+  id: '/platform/more',
+  path: '/platform/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformPaymentsRoute = PlatformPaymentsRouteImport.update({
+  id: '/platform/payments',
+  path: '/platform/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformPipelineRoute = PlatformPipelineRouteImport.update({
+  id: '/platform/pipeline',
+  path: '/platform/pipeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformReportsRoute = PlatformReportsRouteImport.update({
+  id: '/platform/reports',
+  path: '/platform/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformReviewsRoute = PlatformReviewsRouteImport.update({
+  id: '/platform/reviews',
+  path: '/platform/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformWebsitesRoute = PlatformWebsitesRouteImport.update({
+  id: '/platform/websites',
+  path: '/platform/websites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamIndexRoute = TeamIndexRouteImport.update({
+  id: '/team/',
+  path: '/team/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamFollowUpRepRoute = TeamFollowUpRepRouteImport.update({
+  id: '/team/follow-up-rep',
+  path: '/team/follow-up-rep',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamMarketerRoute = TeamMarketerRouteImport.update({
+  id: '/team/marketer',
+  path: '/team/marketer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamMessengerRoute = TeamMessengerRouteImport.update({
+  id: '/team/messenger',
+  path: '/team/messenger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamOfficeManagerRoute = TeamOfficeManagerRouteImport.update({
+  id: '/team/office-manager',
+  path: '/team/office-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamReceptionistRoute = TeamReceptionistRouteImport.update({
+  id: '/team/receptionist',
+  path: '/team/receptionist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamReviewManagerRoute = TeamReviewManagerRouteImport.update({
+  id: '/team/review-manager',
+  path: '/team/review-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book-a-demo': typeof BookADemoRoute
+  '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/messaging-policy': typeof MessagingPolicyRoute
+  '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/platform/automations': typeof PlatformAutomationsRoute
+  '/platform/calendar': typeof PlatformCalendarRoute
+  '/platform/campaigns': typeof PlatformCampaignsRoute
+  '/platform/inbox': typeof PlatformInboxRoute
+  '/platform/integrations': typeof PlatformIntegrationsRoute
+  '/platform/more': typeof PlatformMoreRoute
+  '/platform/payments': typeof PlatformPaymentsRoute
+  '/platform/pipeline': typeof PlatformPipelineRoute
+  '/platform/reports': typeof PlatformReportsRoute
+  '/platform/reviews': typeof PlatformReviewsRoute
+  '/platform/websites': typeof PlatformWebsitesRoute
+  '/team/follow-up-rep': typeof TeamFollowUpRepRoute
+  '/team/marketer': typeof TeamMarketerRoute
+  '/team/messenger': typeof TeamMessengerRoute
+  '/team/office-manager': typeof TeamOfficeManagerRoute
+  '/team/receptionist': typeof TeamReceptionistRoute
+  '/team/review-manager': typeof TeamReviewManagerRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/team/': typeof TeamIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book-a-demo': typeof BookADemoRoute
+  '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/messaging-policy': typeof MessagingPolicyRoute
+  '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/platform/automations': typeof PlatformAutomationsRoute
+  '/platform/calendar': typeof PlatformCalendarRoute
+  '/platform/campaigns': typeof PlatformCampaignsRoute
+  '/platform/inbox': typeof PlatformInboxRoute
+  '/platform/integrations': typeof PlatformIntegrationsRoute
+  '/platform/more': typeof PlatformMoreRoute
+  '/platform/payments': typeof PlatformPaymentsRoute
+  '/platform/pipeline': typeof PlatformPipelineRoute
+  '/platform/reports': typeof PlatformReportsRoute
+  '/platform/reviews': typeof PlatformReviewsRoute
+  '/platform/websites': typeof PlatformWebsitesRoute
+  '/team/follow-up-rep': typeof TeamFollowUpRepRoute
+  '/team/marketer': typeof TeamMarketerRoute
+  '/team/messenger': typeof TeamMessengerRoute
+  '/team/office-manager': typeof TeamOfficeManagerRoute
+  '/team/receptionist': typeof TeamReceptionistRoute
+  '/team/review-manager': typeof TeamReviewManagerRoute
+  '/platform': typeof PlatformIndexRoute
+  '/team': typeof TeamIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/book-a-demo': typeof BookADemoRoute
+  '/contact': typeof ContactRoute
   '/demo': typeof DemoRoute
+  '/how-it-works': typeof HowItWorksRoute
+  '/messaging-policy': typeof MessagingPolicyRoute
+  '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/platform/automations': typeof PlatformAutomationsRoute
+  '/platform/calendar': typeof PlatformCalendarRoute
+  '/platform/campaigns': typeof PlatformCampaignsRoute
+  '/platform/inbox': typeof PlatformInboxRoute
+  '/platform/integrations': typeof PlatformIntegrationsRoute
+  '/platform/more': typeof PlatformMoreRoute
+  '/platform/payments': typeof PlatformPaymentsRoute
+  '/platform/pipeline': typeof PlatformPipelineRoute
+  '/platform/reports': typeof PlatformReportsRoute
+  '/platform/reviews': typeof PlatformReviewsRoute
+  '/platform/websites': typeof PlatformWebsitesRoute
+  '/team/follow-up-rep': typeof TeamFollowUpRepRoute
+  '/team/marketer': typeof TeamMarketerRoute
+  '/team/messenger': typeof TeamMessengerRoute
+  '/team/office-manager': typeof TeamOfficeManagerRoute
+  '/team/receptionist': typeof TeamReceptionistRoute
+  '/team/review-manager': typeof TeamReviewManagerRoute
+  '/platform/': typeof PlatformIndexRoute
+  '/team/': typeof TeamIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/book-a-demo' | '/demo'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/book-a-demo'
+    | '/contact'
+    | '/demo'
+    | '/how-it-works'
+    | '/messaging-policy'
+    | '/pricing'
+    | '/privacy'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/platform/automations'
+    | '/platform/calendar'
+    | '/platform/campaigns'
+    | '/platform/inbox'
+    | '/platform/integrations'
+    | '/platform/more'
+    | '/platform/payments'
+    | '/platform/pipeline'
+    | '/platform/reports'
+    | '/platform/reviews'
+    | '/platform/websites'
+    | '/team/follow-up-rep'
+    | '/team/marketer'
+    | '/team/messenger'
+    | '/team/office-manager'
+    | '/team/receptionist'
+    | '/team/review-manager'
+    | '/platform/'
+    | '/team/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/book-a-demo' | '/demo'
-  id: '__root__' | '/' | '/book-a-demo' | '/demo'
+  to:
+    | '/'
+    | '/about'
+    | '/book-a-demo'
+    | '/contact'
+    | '/demo'
+    | '/how-it-works'
+    | '/messaging-policy'
+    | '/pricing'
+    | '/privacy'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/platform/automations'
+    | '/platform/calendar'
+    | '/platform/campaigns'
+    | '/platform/inbox'
+    | '/platform/integrations'
+    | '/platform/more'
+    | '/platform/payments'
+    | '/platform/pipeline'
+    | '/platform/reports'
+    | '/platform/reviews'
+    | '/platform/websites'
+    | '/team/follow-up-rep'
+    | '/team/marketer'
+    | '/team/messenger'
+    | '/team/office-manager'
+    | '/team/receptionist'
+    | '/team/review-manager'
+    | '/platform'
+    | '/team'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/book-a-demo'
+    | '/contact'
+    | '/demo'
+    | '/how-it-works'
+    | '/messaging-policy'
+    | '/pricing'
+    | '/privacy'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/platform/automations'
+    | '/platform/calendar'
+    | '/platform/campaigns'
+    | '/platform/inbox'
+    | '/platform/integrations'
+    | '/platform/more'
+    | '/platform/payments'
+    | '/platform/pipeline'
+    | '/platform/reports'
+    | '/platform/reviews'
+    | '/platform/websites'
+    | '/team/follow-up-rep'
+    | '/team/marketer'
+    | '/team/messenger'
+    | '/team/office-manager'
+    | '/team/receptionist'
+    | '/team/review-manager'
+    | '/platform/'
+    | '/team/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BookADemoRoute: typeof BookADemoRoute
+  ContactRoute: typeof ContactRoute
   DemoRoute: typeof DemoRoute
+  HowItWorksRoute: typeof HowItWorksRoute
+  MessagingPolicyRoute: typeof MessagingPolicyRoute
+  PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
+  PlatformAutomationsRoute: typeof PlatformAutomationsRoute
+  PlatformCalendarRoute: typeof PlatformCalendarRoute
+  PlatformCampaignsRoute: typeof PlatformCampaignsRoute
+  PlatformInboxRoute: typeof PlatformInboxRoute
+  PlatformIntegrationsRoute: typeof PlatformIntegrationsRoute
+  PlatformMoreRoute: typeof PlatformMoreRoute
+  PlatformPaymentsRoute: typeof PlatformPaymentsRoute
+  PlatformPipelineRoute: typeof PlatformPipelineRoute
+  PlatformReportsRoute: typeof PlatformReportsRoute
+  PlatformReviewsRoute: typeof PlatformReviewsRoute
+  PlatformWebsitesRoute: typeof PlatformWebsitesRoute
+  TeamFollowUpRepRoute: typeof TeamFollowUpRepRoute
+  TeamMarketerRoute: typeof TeamMarketerRoute
+  TeamMessengerRoute: typeof TeamMessengerRoute
+  TeamOfficeManagerRoute: typeof TeamOfficeManagerRoute
+  TeamReceptionistRoute: typeof TeamReceptionistRoute
+  TeamReviewManagerRoute: typeof TeamReviewManagerRoute
+  PlatformIndexRoute: typeof PlatformIndexRoute
+  TeamIndexRoute: typeof TeamIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +442,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/book-a-demo': {
       id: '/book-a-demo'
       path: '/book-a-demo'
       fullPath: '/book-a-demo'
       preLoaderRoute: typeof BookADemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -82,13 +470,223 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messaging-policy': {
+      id: '/messaging-policy'
+      path: '/messaging-policy'
+      fullPath: '/messaging-policy'
+      preLoaderRoute: typeof MessagingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/': {
+      id: '/platform/'
+      path: '/platform'
+      fullPath: '/platform/'
+      preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/automations': {
+      id: '/platform/automations'
+      path: '/platform/automations'
+      fullPath: '/platform/automations'
+      preLoaderRoute: typeof PlatformAutomationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/calendar': {
+      id: '/platform/calendar'
+      path: '/platform/calendar'
+      fullPath: '/platform/calendar'
+      preLoaderRoute: typeof PlatformCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/campaigns': {
+      id: '/platform/campaigns'
+      path: '/platform/campaigns'
+      fullPath: '/platform/campaigns'
+      preLoaderRoute: typeof PlatformCampaignsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/inbox': {
+      id: '/platform/inbox'
+      path: '/platform/inbox'
+      fullPath: '/platform/inbox'
+      preLoaderRoute: typeof PlatformInboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/integrations': {
+      id: '/platform/integrations'
+      path: '/platform/integrations'
+      fullPath: '/platform/integrations'
+      preLoaderRoute: typeof PlatformIntegrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/more': {
+      id: '/platform/more'
+      path: '/platform/more'
+      fullPath: '/platform/more'
+      preLoaderRoute: typeof PlatformMoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/payments': {
+      id: '/platform/payments'
+      path: '/platform/payments'
+      fullPath: '/platform/payments'
+      preLoaderRoute: typeof PlatformPaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/pipeline': {
+      id: '/platform/pipeline'
+      path: '/platform/pipeline'
+      fullPath: '/platform/pipeline'
+      preLoaderRoute: typeof PlatformPipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/reports': {
+      id: '/platform/reports'
+      path: '/platform/reports'
+      fullPath: '/platform/reports'
+      preLoaderRoute: typeof PlatformReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/reviews': {
+      id: '/platform/reviews'
+      path: '/platform/reviews'
+      fullPath: '/platform/reviews'
+      preLoaderRoute: typeof PlatformReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/websites': {
+      id: '/platform/websites'
+      path: '/platform/websites'
+      fullPath: '/platform/websites'
+      preLoaderRoute: typeof PlatformWebsitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/': {
+      id: '/team/'
+      path: '/team'
+      fullPath: '/team/'
+      preLoaderRoute: typeof TeamIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/follow-up-rep': {
+      id: '/team/follow-up-rep'
+      path: '/team/follow-up-rep'
+      fullPath: '/team/follow-up-rep'
+      preLoaderRoute: typeof TeamFollowUpRepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/marketer': {
+      id: '/team/marketer'
+      path: '/team/marketer'
+      fullPath: '/team/marketer'
+      preLoaderRoute: typeof TeamMarketerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/messenger': {
+      id: '/team/messenger'
+      path: '/team/messenger'
+      fullPath: '/team/messenger'
+      preLoaderRoute: typeof TeamMessengerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/office-manager': {
+      id: '/team/office-manager'
+      path: '/team/office-manager'
+      fullPath: '/team/office-manager'
+      preLoaderRoute: typeof TeamOfficeManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/receptionist': {
+      id: '/team/receptionist'
+      path: '/team/receptionist'
+      fullPath: '/team/receptionist'
+      preLoaderRoute: typeof TeamReceptionistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/review-manager': {
+      id: '/team/review-manager'
+      path: '/team/review-manager'
+      fullPath: '/team/review-manager'
+      preLoaderRoute: typeof TeamReviewManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BookADemoRoute: BookADemoRoute,
+  ContactRoute: ContactRoute,
   DemoRoute: DemoRoute,
+  HowItWorksRoute: HowItWorksRoute,
+  MessagingPolicyRoute: MessagingPolicyRoute,
+  PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
+  PlatformAutomationsRoute: PlatformAutomationsRoute,
+  PlatformCalendarRoute: PlatformCalendarRoute,
+  PlatformCampaignsRoute: PlatformCampaignsRoute,
+  PlatformInboxRoute: PlatformInboxRoute,
+  PlatformIntegrationsRoute: PlatformIntegrationsRoute,
+  PlatformMoreRoute: PlatformMoreRoute,
+  PlatformPaymentsRoute: PlatformPaymentsRoute,
+  PlatformPipelineRoute: PlatformPipelineRoute,
+  PlatformReportsRoute: PlatformReportsRoute,
+  PlatformReviewsRoute: PlatformReviewsRoute,
+  PlatformWebsitesRoute: PlatformWebsitesRoute,
+  TeamFollowUpRepRoute: TeamFollowUpRepRoute,
+  TeamMarketerRoute: TeamMarketerRoute,
+  TeamMessengerRoute: TeamMessengerRoute,
+  TeamOfficeManagerRoute: TeamOfficeManagerRoute,
+  TeamReceptionistRoute: TeamReceptionistRoute,
+  TeamReviewManagerRoute: TeamReviewManagerRoute,
+  PlatformIndexRoute: PlatformIndexRoute,
+  TeamIndexRoute: TeamIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

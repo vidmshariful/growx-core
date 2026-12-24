@@ -1,0 +1,172 @@
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type RefObject } from "react";
+import { shown } from "./ui";
+
+export const wantsStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** One of several things is chosen: tabs, chips, steps. */
+export function usePick(start = 0) {
+  const [on, set] = useState(start);
+  return {
+    on,
+    is: (i: number) => on === i,
+    show: (i: number) => shown(on === i),
+    pick: (i: number) => () => set(i),
+  };
+}
+export type Pick = ReturnType<typeof usePick>;
+
+/** Any number of things are ticked. */
+export function useTicks(start: (0 | 1)[]) {
+  const [ticks, set] = useState(start.map(Boolean));
+  return {
+    ticks,
+    on: (i: number) => ticks[i],
+    show: (i: number) => shown(ticks[i]),
+    flip: (i: number) => () => set((now) => now.map((tick, k) => (k === i ? !tick : tick))),
+  };
+}
+
+/** Monthly or yearly prices. */
+export function useBilling() {
+  const [yearly, set] = useState(false);
+  return {
+    yearly,
+    className: yearly ? "y" : "",
+    toMonthly: () => set(false),
+    toYearly: () => set(true),
+  };
+}
+export type Billing = ReturnType<typeof useBilling>;
+
+/** True while the element is on screen. */
+export function useSeen<T extends Element>(ref: RefObject<T | null>, share = 0.2) {
+  const [seen, set] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const watch = new IntersectionObserver(([entry]) => set(entry.isIntersecting), {
+      threshold: share,
+    });
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, [ref, share]);
+  return seen;
+}
+
+/** Playing or paused. People who ask for less motion start paused, and can still press play. */
+export function usePlayer() {
+  const [playing, set] = useState(true);
+  useEffect(() => {
+    if (wantsStill()) set(false);
+  }, []);
+  const toggle = useCallback(() => set((now) => !now), []);
+  return { playing, toggle };
+}
+export type Player = ReturnType<typeof usePlayer>;
+
+/** A silent, looping clip that only runs while it is on screen. */
+export function useClip() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const player = usePlayer();
+  const seen = useSeen(ref);
+  const run = player.playing && seen;
+  useEffect(() => {
+    if (ref.current) playOrPause(ref.current, run);
+  }, [run]);
+  return { ref, ...player };
+}
+
+export function playOrPause(video: HTMLVideoElement, run: boolean) {
+  if (run) void video.play().catch(() => {});
+  else video.pause();
+}
+
+/** A row of cards that scrolls sideways, with two arrow buttons. */
+export function useRail<T extends HTMLElement = HTMLDivElement>() {
+  const ref = useRef<T>(null);
+  const step = (side: number) => () =>
+    ref.current?.scrollBy({ left: side * 390, behavior: wantsStill() ? "auto" : "smooth" });
+  return { ref, back: step(-1), next: step(1) };
+}
+
+/**
+ * The short scenes at the top of a role page. Lines appear one by one, then the result, then the next scene.
+ * clock[scene] holds the time shown at each step.
+ */
+export function useScenes(clock: readonly (readonly string[])[]) {
+  const box = useRef<HTMLDivElement>(null);
+  const player = usePlayer();
+  const seen = useSeen(box);
+  const [at, setAt] = useState(0);
+  const [step, setStep] = useState(99);
+  const [done, setDone] = useState(true);
+  const [round, setRound] = useState(0);
+  const run = player.playing && seen;
+
+  useEffect(() => {
+    if (!run) {
+      setStep(99);
+      setDone(true);
+      return;
+    }
+    const lines = clock[at].length - 2;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const later = (go: () => void, ms: number) => timers.push(setTimeout(go, ms));
+    setStep(0);
+    setDone(false);
+    for (let k = 1; k <= lines; k++) later(() => setStep(k), 500 + (k - 1) * 1900);
+    later(() => setDone(true), 500 + lines * 1900);
+    later(() => setAt((at + 1) % clock.length), 5200 + lines * 1900);
+    return () => timers.forEach(clearTimeout);
+  }, [run, at, round, clock]);
+
+  const still = step === 99;
+  return {
+    ...player,
+    box,
+    still: still ? "still" : "",
+    is: (i: number) => at === i,
+    show: (i: number) => shown(at === i),
+    pick: (i: number) => () => {
+      setAt(i);
+      setRound((now) => now + 1);
+    },
+    time: (i: number) => (done ? clock[i][clock[i].length - 1] : clock[i][step]),
+    line: (_scene: number, i: number) => (still ? "" : i < step && i >= step - 3 ? "in" : "off"),
+    finished: (_scene: number) => (done ? "" : "off"),
+  };
+}
+
+type Slider = { min: number; max: number; step: number; start: number };
+
+/** Sliders with an answer under them. read() turns the slider values into the words that are shown. */
+export function useCalc(
+  sliders: Slider[],
+  read: (values: number[]) => { shown: string[]; big: string; line: string },
+) {
+  const [values, set] = useState(sliders.map((slider) => slider.start));
+  const { shown: words, big, line } = read(values);
+  return {
+    values,
+    big,
+    line,
+    row: (i: number) => ({
+      min: sliders[i].min,
+      max: sliders[i].max,
+      step: sliders[i].step,
+      value: values[i],
+      shown: words[i],
+      onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        const next = Number(event.target.value);
+        set((now) => now.map((value, k) => (k === i ? next : value)));
+      },
+    }),
+  };
+}
+export type Calc = Omit<ReturnType<typeof useCalc>, "values">;
+
+export const slider = (min: number, max: number, step: number, start: number): Slider => ({
+  min,
+  max,
+  step,
+  start,
+});

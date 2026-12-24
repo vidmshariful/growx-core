@@ -1,0 +1,38 @@
+.lg-b table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.lg-b th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0 16px 12px 0;
+}
+.lg-b td {
+  border-top: 1px solid var(--line);
+  padding: 13px 16px 13px 0;
+  vertical-align: top;
+}
+.lg-b td:first-child {
+  font-weight: 500;
+  color: var(--ink);
+  width: 29%;
+}
+@media (max-width: 760px) {
+  .lg-b td,
+  .lg-b tr {
+    display: block;
+    width: auto !important;
+    padding: 2px 0;
+    border: 0;
+  }
+  .lg-b tr {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .lg-b thead {
+    display: none;
+  }
+}

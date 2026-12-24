@@ -1,8 +1,9 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { routes } from "@/content/routes";
 
-// Short address for ads and cards. The real page is /book-a-demo.
+/** Short address for ads and cards. Tracking tags in the address are kept. */
 export const Route = createFileRoute("/demo")({
-  beforeLoad: () => {
-    throw redirect({ to: "/book-a-demo", statusCode: 301 });
+  beforeLoad: ({ location }) => {
+    throw redirect({ href: routes.demo + location.searchStr, statusCode: 301 });
   },
 });

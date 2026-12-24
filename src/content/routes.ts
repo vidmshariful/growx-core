@@ -1,0 +1,33 @@
+/** Every page address, by id. Links use the id, so an address is written in one place only. */
+export const routes = {
+  home: "/",
+  team: "/team",
+  receptionist: "/team/receptionist",
+  messenger: "/team/messenger",
+  followUpRep: "/team/follow-up-rep",
+  reviewManager: "/team/review-manager",
+  marketer: "/team/marketer",
+  officeManager: "/team/office-manager",
+  platform: "/platform",
+  inbox: "/platform/inbox",
+  calendar: "/platform/calendar",
+  pipeline: "/platform/pipeline",
+  websites: "/platform/websites",
+  campaigns: "/platform/campaigns",
+  automations: "/platform/automations",
+  reviews: "/platform/reviews",
+  payments: "/platform/payments",
+  reports: "/platform/reports",
+  integrations: "/platform/integrations",
+  moreFeatures: "/platform/more",
+  howItWorks: "/how-it-works",
+  pricing: "/pricing",
+  demo: "/book-a-demo",
+  about: "/about",
+  contact: "/contact",
+  privacy: "/privacy",
+  terms: "/terms",
+  messagingPolicy: "/messaging-policy",
+} as const;
+
+export type PageId = keyof typeof routes;
