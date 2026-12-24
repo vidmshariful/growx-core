@@ -254,6 +254,25 @@ export const footer = {
       { icon: "gplay-f", note: "Get it on", label: "Google Play", href: site.urls.googlePlay },
     ],
   },
+  /** For people who like the website itself and want one of their own. */
+  maker: {
+    title: "Like this website?",
+    text: "We can build one for your brand.",
+    links: [
+      {
+        icon: "envelope-simple",
+        name: "Email",
+        label: site.maker.email,
+        href: site.maker.emailHref,
+      },
+      {
+        icon: "whatsapp-logo",
+        name: "WhatsApp",
+        label: site.maker.whatsapp,
+        href: site.maker.whatsappHref,
+      },
+    ],
+  },
   motion: { pause: "Pause motion", play: "Play motion" },
   notes: [
     `© ${site.brand.name}. A ${site.brand.legalName} company.`,

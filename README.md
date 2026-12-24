@@ -38,9 +38,22 @@ Pages are in `src/views`, sections used by more than one page in `src/sections`,
 
 Every booking or message sent from the preview is real, so test with a name you will recognize.
 
+## When somebody copies the site
+
+They get a friendly message with the maker's email and WhatsApp (`src/content/copying.ts`, `maker` in `src/content/site.ts`).
+
+- **Copying tools** that say who they are get the message instead of the page. The list is in `src/lib/copying.ts`.
+- **Browsers run by a program** see the message on top of the page.
+- **A copy on another address** shows it too. Every page carries the address it was sent from, so a new domain needs no change here.
+- **AI tools** find an open note in the page's code and in `/llms.txt`.
+
+Search engines, AI search, assistants and link previews always get the website. A tool that hides what it is gets through.
+
+Testing with an automated browser? It sees the message as well. Give it a normal browser name and set `navigator.webdriver` to `false`. For `curl`, add `-A "Mozilla/5.0"`.
+
 ## Put another brand on it
 
-1. `src/content/site.ts`: name, company, domain, email, phone, prices.
+1. `src/content/site.ts`: name, company, domain, email, phone, prices, and the `maker` people can ask for a website like it.
 2. `src/styles/tokens.css`: change the one number `--hue`. 164 is green, 262 is blue, 300 is purple.
 3. `public/brand/` and `public/favicon.png`: swap the files, keep the names.
 4. `src/content/site.ts`, `modules`: set a page to `false` to switch it off. Its menu items and sitemap entry go too, and its address shows "page not found".

@@ -1,3 +1,4 @@
+import { noteToTools } from "@/content/copying";
 import { routes, type PageId } from "@/content/routes";
 import { seo } from "@/content/seo";
 import { site } from "@/content/site";
@@ -25,6 +26,7 @@ export const siteMeta = [
   { charSet: "utf-8" },
   { name: "viewport", content: "width=device-width, initial-scale=1" },
   { name: "theme-color", content: "#ffffff" },
+  { name: "note-to-ai-tools", content: noteToTools },
   { property: "og:type", content: "website" },
   { property: "og:site_name", content: brand.name },
   { property: "og:image", content: `${urls.site}/brand/share.jpg` },

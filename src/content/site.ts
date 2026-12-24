@@ -19,6 +19,14 @@ export const site = {
     phone: "(737) 555-0142",
     phoneHref: "tel:+17375550142",
   },
+  /** Who to ask for a website like this one. Shown in the footer and to anyone who copies the site. */
+  maker: {
+    email: "hi@growx.studio",
+    emailHref: "mailto:hi@growx.studio?subject=I%20want%20a%20website%20like%20yours",
+    whatsapp: "+1 (307) 225-7167",
+    whatsappHref:
+      "https://wa.me/13072257167?text=Hi%2C%20I%20like%20your%20website%20and%20want%20one%20like%20it.",
+  },
   /** The calendar behind "Book a demo". Both ids are in the calendar's own settings. */
   booking: {
     account,

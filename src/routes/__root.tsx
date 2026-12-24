@@ -5,12 +5,16 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHost } from "@tanstack/react-start/server";
 import type { ReactNode } from "react";
 import { ErrorPage } from "@/components/ErrorPage";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { header } from "@/content/nav";
+import { site } from "@/content/site";
 import { useLandingFocus } from "@/lib/behaviour";
+import { watch } from "@/lib/copying";
 import { useMotion } from "@/lib/motion";
 import { siteMeta } from "@/lib/seo";
 import { NotFoundPage } from "@/views/not-found";
@@ -38,6 +42,16 @@ export const Route = createRootRoute({
   errorComponent: BrokenPage,
 });
 
+/** Lets a copy of this website on another address say so. Written by the server, so it costs the browser nothing. */
+const copyWatch = createIsomorphicFn()
+  .server(() =>
+    watch(getRequestHost({ xForwardedHost: true }).split(":")[0], [
+      site.brand.domain,
+      `www.${site.brand.domain}`,
+    ]),
+  )
+  .client(() => "");
+
 function Shell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -46,6 +60,7 @@ function Shell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: copyWatch() }} />
         <Scripts />
       </body>
     </html>

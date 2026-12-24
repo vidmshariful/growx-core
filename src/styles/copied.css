@@ -1,0 +1,164 @@
+/*
+ * The "Caught you" message. It has to look right on its own, on somebody else's website,
+ * so it brings everything along. The colors it uses are copied in from tokens.css by src/lib/copying.ts.
+ */
+.caught,
+.caught * {
+  box-sizing: border-box;
+}
+.caught {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 32px 20px;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    url(/photos/sky-hero-1440.webp) 50% 100% / cover no-repeat,
+    linear-gradient(180deg, var(--sky-88), var(--sky-95) 55%, var(--peach-93));
+  color: var(--ink);
+  font:
+    400 18px/1.5 "Inter",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+.caught:is(main, [open]) {
+  display: grid;
+  place-content: safe center;
+  justify-items: center;
+}
+/* Nothing of the page shows behind it, not even in a picture of the whole page. */
+:root:has(> dialog.caught[open]) > body {
+  display: none;
+}
+.caught-keys {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+.caught-keys kbd {
+  display: grid;
+  place-items: end start;
+  min-width: 84px;
+  height: 84px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fff, var(--brand-97));
+  box-shadow:
+    inset 0 -1px 0 #fff,
+    0 7px 0 var(--brand-86c),
+    0 26px 40px -16px color-mix(in srgb, var(--ink) 38%, transparent);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+.caught-keys kbd:first-child {
+  min-width: 124px;
+}
+.caught-keys kbd:last-child {
+  color: #fff;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 7px 0 var(--brand-33),
+    0 26px 40px -16px color-mix(in srgb, var(--brand) 70%, transparent);
+  animation: caught-press 0.5s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes caught-press {
+  40% {
+    transform: translateY(6px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 1px 0 var(--brand-33),
+      0 8px 14px -8px color-mix(in srgb, var(--brand) 70%, transparent);
+  }
+}
+.caught h1 {
+  margin: 0 0 22px;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  white-space: pre-line;
+}
+.caught p {
+  max-width: 540px;
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+.caught-ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 26px;
+}
+.caught-ways a {
+  display: grid;
+  gap: 2px;
+  min-width: 250px;
+  padding: 15px 26px 16px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--sh-m);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+.caught-ways a:hover {
+  transform: translateY(-2px);
+}
+.caught-ways a:first-child {
+  color: #fff;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand));
+}
+.caught-ways small {
+  font-size: 14px;
+  font-weight: 400;
+}
+.caught small.caught-owner {
+  font-size: 14px;
+}
+.caught button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.caught :is(a, button):focus-visible {
+  outline: 3px solid var(--brand-2);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .caught {
+    font-size: 17px;
+  }
+  .caught-keys {
+    margin-bottom: 26px;
+  }
+  .caught-ways,
+  .caught-ways a {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caught-keys kbd:last-child {
+    animation: none;
+  }
+}

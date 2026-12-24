@@ -1,5 +1,6 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
+import { caughtPage, isCopier } from "./lib/copying";
 import { renderErrorPage } from "./lib/error-page";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -17,6 +18,13 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+// Tools that copy websites get a friendly message instead of the page. Files such as
+// robots.txt, and the calls the site makes itself, are left alone.
+const copyingMiddleware = createMiddleware().server(({ next, request, pathname, handlerType }) => {
+  const page = handlerType === "router" && !/\.\w+$/.test(pathname);
+  return page && isCopier(request.headers.get("user-agent")) ? caughtPage() : next();
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -25,5 +33,5 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, copyingMiddleware],
 }));
