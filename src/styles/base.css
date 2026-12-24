@@ -5532,20 +5532,58 @@ dialog::backdrop {
   column-gap: 22px;
   justify-content: start;
 }
+/* The brand gets a row of its own, with the app buttons across from it. */
 @media (max-width: 1260px) {
   .ft .cols {
     grid-template-columns: 1fr 1.7fr 1.1fr 1fr 1fr;
+    row-gap: 48px;
   }
   .ft .cols > :first-child {
     grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 32px;
+  }
+  .ft .apps {
+    grid-area: 1 / 2 / span 3;
+    align-self: end;
+  }
+  .ft .bt {
+    justify-content: flex-start;
+  }
+  .ft .mo0 {
+    margin-left: auto;
+  }
+}
+/* Too narrow for five lists in a row: three, so no name breaks in two. */
+@media (max-width: 900px) {
+  .ft .cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ft .pf {
+    grid-column: span 2;
+  }
+  .ft .pf ul {
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+  }
+  .ft .mk {
+    padding: 20px 24px 24px;
+  }
+  .ft .mk p {
+    flex-basis: 100%;
   }
 }
 @media (max-width: 760px) {
   .ft .cols {
     grid-template-columns: 1fr 1fr;
+    row-gap: 36px;
   }
-  .ft .cols {
-    grid-template-columns: 1fr 1fr;
+  .ft .cols > :first-child {
+    display: block;
+  }
+  .ft .mo0 {
+    margin-left: 0;
   }
   .ft .pf {
     grid-column: 1/-1;
