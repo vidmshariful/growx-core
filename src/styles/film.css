@@ -1,0 +1,228 @@
+/* The film: a play button on the picture at the top of Home, and the popup it opens. */
+
+/* Clip, not hidden: a hidden overflow would stop the button from staying in view. */
+.flm-h {
+  overflow: clip;
+}
+.flm-b {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  cursor: pointer;
+}
+/* It waits at the bottom of the screen while the picture is still low, and settles in the middle of it. */
+.flm-b button {
+  position: sticky;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 0;
+  border-radius: 100px;
+  padding: 10px 30px 10px 10px;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(180deg, var(--brand-29b), var(--brand-18));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 7px rgba(255, 255, 255, 0.62),
+    0 30px 60px -18px color-mix(in srgb, var(--ink) 60%, transparent);
+  transition: scale 0.35s var(--ease);
+}
+.flm-b b,
+.flm-b small {
+  display: block;
+  white-space: nowrap;
+}
+.flm-b b {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.flm-b small {
+  margin-top: 2px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.76);
+}
+.flm-p {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  color: var(--brand-20);
+  background: #fff;
+}
+.flm-p .i {
+  width: 28px;
+  height: 28px;
+  margin-left: 3px;
+}
+.flm-b:hover button {
+  scale: 1.04;
+}
+/* The rings of a phone that rings, as in the film. */
+.flm-b button::before,
+.flm-b button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--accent);
+  opacity: 0;
+}
+
+.flm {
+  overflow: visible;
+  width: min(1180px, 94vw, (100dvh - 210px) * 16 / 9);
+  max-width: none;
+  max-height: none;
+  border-radius: 26px;
+  background: none;
+  overscroll-behavior: contain;
+}
+.flm::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--brand-17) 78%, transparent);
+  backdrop-filter: blur(14px);
+}
+.flm-s {
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fff;
+}
+.flm video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--brand-17);
+}
+.flm-x {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.flm-x:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.flm-n {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 18px 20px 18px 26px;
+}
+.flm-n :is(b, span) {
+  display: block;
+}
+.flm-n b {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.flm-n p span {
+  margin-top: 2px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.flm-n .btn {
+  position: static;
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .flm-b {
+    border-radius: 20px;
+  }
+  .flm-b button {
+    bottom: 20px;
+    gap: 13px;
+    padding: 8px 24px 8px 8px;
+  }
+  .flm-b b {
+    font-size: 17px;
+  }
+  .flm-p {
+    width: 60px;
+    height: 60px;
+  }
+  .flm {
+    border-radius: 20px;
+  }
+  .flm-n {
+    display: grid;
+    padding: 18px;
+  }
+  .flm-n .btn {
+    justify-content: center;
+  }
+}
+
+/* A phone on its side: the film takes the height, and the close button moves next to it. */
+@media (max-height: 480px) {
+  .flm {
+    width: min(100vw - 140px, (100dvh - 32px) * 16 / 9);
+  }
+  .flm-n {
+    display: none;
+  }
+  .flm-x {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flm-b button::before,
+  .flm-b button::after {
+    animation: flm-ring 3.6s var(--ease) 1.6s infinite;
+  }
+  .flm-b button::after {
+    animation-delay: 1.95s;
+  }
+  .flm[open] {
+    animation: flm-in 0.45s var(--ease);
+  }
+  .flm[open]::backdrop {
+    animation: flm-dim 0.3s ease-out;
+  }
+}
+@keyframes flm-ring {
+  0% {
+    scale: 1;
+    opacity: 0.9;
+  }
+  45%,
+  100% {
+    scale: 1.22 1.7;
+    opacity: 0;
+  }
+}
+@keyframes flm-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+@keyframes flm-dim {
+  from {
+    opacity: 0;
+  }
+}

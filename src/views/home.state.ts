@@ -33,8 +33,8 @@ export function useDay() {
   };
 }
 
-/** The customer story opens over the page. Escape or Close brings you back to the button. */
-export function useStory() {
+/** A video that opens over the page. Escape or Close brings you back to the button. */
+export function usePopup() {
   const [isOpen, set] = useState(false);
   const back = useRef<HTMLElement | null>(null);
   return {
@@ -50,4 +50,4 @@ export function useStory() {
     },
   };
 }
-export type Story = ReturnType<typeof useStory>;
+export type Popup = ReturnType<typeof usePopup>;

@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { storyModal as words } from "@/content/widgets/home";
-import type { Story } from "@/views/home.state";
+import type { Popup } from "@/views/home.state";
 
 /** The customer story, over the page. The browser keeps the keyboard inside it until it is closed. */
-export function StoryModal({ story }: { story: Story }) {
+export function StoryModal({ story }: { story: Popup }) {
   const box = useRef<HTMLDialogElement>(null);
   const { isOpen } = story;
   useEffect(() => {

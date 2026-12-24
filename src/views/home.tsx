@@ -13,8 +13,9 @@ import { css, cx, lines, oneLine, times } from "@/lib/ui";
 import { AskAnswers, AskBar } from "@/sections/AskBox";
 import { CallReceptionist } from "@/sections/CallReceptionist";
 import { DemoCta } from "@/sections/DemoCta";
+import { FilmButton, FilmModal } from "@/components/Film";
 import { StoryModal } from "@/components/StoryModal";
-import { useDay, useStory } from "./home.state";
+import { useDay, usePopup } from "./home.state";
 import "@/styles/social.css";
 import "@/styles/pages/home.css";
 
@@ -43,8 +44,9 @@ export function HomePage() {
 }
 
 function Hero() {
+  const film = usePopup();
   return (
-    <section className="hero" id="top">
+    <section className="hero flm-h" id="top">
       <div className="skybg">
         <Photo
           name={c.hero.photo}
@@ -85,6 +87,7 @@ function Hero() {
               <DashboardScreen />
             </div>
           </div>
+          <FilmButton open={film.open} />
           <div className="float f1" aria-hidden="true">
             <span className="chip mint">
               <Icon name="phone-incoming" />
@@ -107,6 +110,7 @@ function Hero() {
           </div>
         </div>
       </div>
+      <FilmModal popup={film} />
     </section>
   );
 }
@@ -962,7 +966,7 @@ function Integrations() {
 }
 
 function Story() {
-  const story = useStory();
+  const story = usePopup();
   return (
     <>
       <section className="sec" id="story" style={{ paddingTop: 40 }}>
