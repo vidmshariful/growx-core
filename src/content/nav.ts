@@ -186,7 +186,9 @@ export const header = {
 /** The footer keeps to links the menu does not have, so nothing is on the page twice. */
 export const footer = {
   label: "Footer",
-  photo: "sky-day4",
+  photo: "sky-night",
+  /** Stars that move, drawn over the photo. Turn them off for a photo without a night sky. */
+  stars: true,
   columns: [
     {
       title: "Company",

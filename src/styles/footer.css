@@ -33,6 +33,16 @@
   object-fit: cover;
   object-position: 50% 0;
 }
+/* src/lib/stars.ts draws the stars, in this color. The photo itself has none. */
+.ft-stars {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 56%;
+  color: #fff;
+  pointer-events: none;
+}
 /* Darker at the bottom, so the small lines are easy to read. */
 .ft-sky::after {
   content: "";

@@ -61,15 +61,28 @@
   font-style: normal;
   font-display: swap;
 }
+/* Stands in while Inter loads, at the same width, so nothing moves when Inter arrives. */
+@font-face {
+  font-family: "Inter Stand-in";
+  src: local("Arial"), local("Roboto");
+  font-weight: 100 900;
+  size-adjust: 104%;
+  ascent-override: 93.15%;
+  descent-override: 23.19%;
+  line-gap-override: 0%;
+}
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 110px;
   -webkit-text-size-adjust: 100%;
+}
+/* Links to a place on the page glide there, once the page is ready and unless the motion is off. */
+[data-glide] {
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
@@ -77,6 +90,7 @@ body {
   color: var(--ink);
   font:
     400 16px/1.6 "Inter",
+    "Inter Stand-in",
     system-ui,
     sans-serif;
   font-optical-sizing: auto;
@@ -1525,9 +1539,6 @@ a.gc:hover .go .i {
   background: var(--brand-84);
 }
 /* "Pause motion" at the bottom of the page. The same as when the device asks for less motion, below. */
-[data-still] {
-  scroll-behavior: auto;
-}
 [data-still] :is(*, *::before, *::after),
 [data-still]::view-transition-group(*),
 [data-still]::view-transition-old(*),
@@ -1539,9 +1550,6 @@ a.gc:hover .go .i {
   transform: scaleY(0.6);
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after,
@@ -5413,9 +5421,4 @@ main :is(section, div, article)[tabindex="-1"]:focus {
 .nav.chosen li > .mega {
   visibility: hidden;
   opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }

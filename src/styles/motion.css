@@ -99,6 +99,10 @@
     view-transition-name: nav;
     animation: none;
   }
+  /* Without this, Firefox lands twice as far down when you go back to a page. */
+  :root:active-view-transition main {
+    overflow-anchor: none;
+  }
 
   /* A panel you open with a tab. */
   :where(.on0) {

@@ -53,7 +53,9 @@ export function useMotion() {
   const page = useMatches({ select: (matches) => matches.at(-1)?.id });
 
   useEffect(() => {
-    document.documentElement.toggleAttribute("data-still", still);
+    const page = document.documentElement;
+    page.toggleAttribute("data-still", still);
+    page.toggleAttribute("data-glide", !still);
   }, [still]);
 
   useEffect(() => {

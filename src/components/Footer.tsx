@@ -6,6 +6,7 @@ import { BigName } from "./BigName";
 import { Icon } from "./Icon";
 import { Photo } from "./Photo";
 import { SiteLink } from "./SiteLink";
+import { Stars } from "./Stars";
 
 /** Stops everything that moves by itself, everywhere on the site. */
 function MotionSwitch() {
@@ -61,9 +62,10 @@ export function Footer() {
     <footer className="ft">
       <div className="ft-sky">
         <Photo name={c.photo} alt="" sizes="(max-width: 620px) 640px, 100vw" />
+        {c.stars && <Stars className="ft-stars" />}
         <div className="ft-in">
           <BigName className="ft-name" />
-          <div className="ft-card">
+          <div className="ft-card" data-ground>
             <div className="ft-main">
               <p className="ft-say">{site.brand.tagline}</p>
               <nav className="ft-links" aria-label={c.label}>
