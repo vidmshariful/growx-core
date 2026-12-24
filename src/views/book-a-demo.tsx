@@ -4,8 +4,9 @@ import { Logo } from "@/components/Logo";
 import { SiteLink } from "@/components/SiteLink";
 import { InboxTextScreen } from "@/screens/inbox-text";
 import { bookADemo as c } from "@/content/pages/book-a-demo";
+import { booking as words } from "@/content/widgets/book-a-demo";
 import { usePick } from "@/lib/behaviour";
-import { cx, lines, noop, times } from "@/lib/ui";
+import { cx, lines, times } from "@/lib/ui";
 import { Faq } from "@/sections/Faq";
 import { OwnerReviews } from "@/sections/OwnerReviews";
 import { useBooking } from "./book-a-demo.state";
@@ -61,7 +62,7 @@ function Hero() {
             ))}
           </ul>
         </div>
-        <div className="bd-card">
+        <div className="bd-card" ref={booking.card}>
           <header>
             <span className="hub">
               <Logo kind="mark" alt="" />
@@ -78,15 +79,25 @@ function Hero() {
               ))}
             </ol>
           </header>
-          <div className={cx("bd-s1", booking.panel(0))}>
+          <div className={cx("bd-s1", booking.panel(0))} data-step={0} tabIndex={-1}>
             <div>
               <p className="bd-mo">
-                <b>{c.hero.label2}</b>
+                <b>{booking.month}</b>
                 <span>
-                  <button type="button" aria-label={c.hero.aria} disabled={true}>
+                  <button
+                    type="button"
+                    aria-label={c.hero.aria}
+                    disabled={!booking.earlier}
+                    onClick={booking.earlier}
+                  >
                     <Icon name="arrow-right-b" />
                   </button>
-                  <button type="button" aria-label={c.hero.aria2} disabled={true}>
+                  <button
+                    type="button"
+                    aria-label={c.hero.aria2}
+                    disabled={!booking.later}
+                    onClick={booking.later}
+                  >
                     <Icon name="arrow-right-b" />
                   </button>
                 </span>
@@ -98,114 +109,27 @@ function Hero() {
                   ))}
                 </div>
                 <div className="bd-gr">
-                  {times(5, (i) => (
+                  {times(booking.blanks, (i) => (
                     <i key={i} />
                   ))}
-                  {c.hero.items2.map((item, i) => (
-                    <span key={i} className="bd-d no">
-                      {item}
-                    </span>
-                  ))}
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(4)}
-                    aria-label={c.hero.aria3}
-                    onClick={booking.pickDay(4)}
-                  >
-                    {c.hero.button}
-                  </button>
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(5)}
-                    aria-label={c.hero.aria4}
-                    onClick={booking.pickDay(5)}
-                  >
-                    {c.hero.button2}
-                  </button>
-                  <span className="bd-d no">{c.hero.text}</span>
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(7)}
-                    aria-label={c.hero.aria5}
-                    onClick={booking.pickDay(7)}
-                  >
-                    {c.hero.button3}
-                  </button>
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(8)}
-                    aria-label={c.hero.aria6}
-                    onClick={booking.pickDay(8)}
-                  >
-                    {c.hero.button4}
-                  </button>
-                  <span className="bd-d no">{c.hero.text2}</span>
-                  <span className="bd-d no">{c.hero.text3}</span>
-                  {c.hero.buttons.map((item, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="bd-d"
-                      aria-pressed={booking.isDay(i + 11)}
-                      aria-label={item.aria}
-                      onClick={booking.pickDay(i + 11)}
-                    >
-                      {item.button}
-                    </button>
-                  ))}
-                  {c.hero.items3.map((item, i) => (
-                    <span key={i} className="bd-d no">
-                      {item}
-                    </span>
-                  ))}
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(19)}
-                    aria-label={c.hero.aria7}
-                    onClick={booking.pickDay(19)}
-                  >
-                    {c.hero.button5}
-                  </button>
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(20)}
-                    aria-label={c.hero.aria8}
-                    onClick={booking.pickDay(20)}
-                  >
-                    {c.hero.button6}
-                  </button>
-                  <span className="bd-d no">{c.hero.text4}</span>
-                  <button
-                    type="button"
-                    className="bd-d"
-                    aria-pressed={booking.isDay(22)}
-                    aria-label={c.hero.aria9}
-                    onClick={booking.pickDay(22)}
-                  >
-                    {c.hero.button7}
-                  </button>
-                  <span className="bd-d no">{c.hero.text5}</span>
-                  <span className="bd-d no">{c.hero.text6}</span>
-                  {c.hero.buttons2.map((item, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className="bd-d"
-                      aria-pressed={booking.isDay(i + 25)}
-                      aria-label={item.aria}
-                      onClick={booking.pickDay(i + 25)}
-                    >
-                      {item.button}
-                    </button>
-                  ))}
-                  <span className="bd-d no">{c.hero.text7}</span>
-                  <span className="bd-d no">{c.hero.text8}</span>
+                  {booking.days.map((day) =>
+                    day.open ? (
+                      <button
+                        key={day.id}
+                        type="button"
+                        className="bd-d"
+                        aria-pressed={day.on}
+                        aria-label={day.name}
+                        onClick={day.pick}
+                      >
+                        {day.number}
+                      </button>
+                    ) : (
+                      <span key={day.id} className="bd-d no">
+                        {day.number}
+                      </span>
+                    ),
+                  )}
                 </div>
               </div>
             </div>
@@ -213,41 +137,66 @@ function Hero() {
               <p>
                 <b>{booking.dayLabel}</b>
               </p>
-              <div className="bd-sl">
-                {times(6, (i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-pressed={booking.isSlot(i)}
-                    onClick={booking.pickSlot(i)}
-                  >
-                    {booking.time(i)}
+              <div className={cx("bd-sl", booking.state === "loading" && "wait")}>
+                {booking.state === "loading" && times(12, (i) => <i key={i} />)}
+                {booking.slots.map((slot) => (
+                  <button key={slot.at} type="button" aria-pressed={slot.on} onClick={slot.pick}>
+                    {slot.time}
                   </button>
                 ))}
+                {booking.state === "none" && (
+                  <p>
+                    {booking.noTimes} {booking.later && words.full}
+                  </p>
+                )}
+                {booking.state === "failed" && (
+                  <p>
+                    {words.failed}
+                    <button type="button" onClick={booking.retry}>
+                      {words.retry}
+                    </button>
+                  </p>
+                )}
               </div>
               <label className="bd-tz">
                 <span className="sr">{c.hero.label3}</span>
                 <Icon name="clock" />
                 <select value={booking.zone} onChange={booking.setZone}>
-                  <option value="0">{c.hero.option}</option>
-                  <option value="1">{c.hero.option2}</option>
-                  <option value="2">{c.hero.option3}</option>
-                  <option value="3">{c.hero.option4}</option>
+                  {words.zones.map((item) => (
+                    <option key={item.zone} value={item.zone}>
+                      {item.label}
+                    </option>
+                  ))}
                 </select>
               </label>
             </div>
             <footer>
-              <span>
+              <span role="status">
                 <Icon name="calendar-check" />
-                <b>{booking.when}</b>
+                <b>
+                  {booking.problem ||
+                    booking.when ||
+                    (booking.state === "loading" ? words.loading : words.pickTime)}
+                </b>
               </span>
-              <button type="button" className="btn b1" onClick={booking.next}>
+              <button
+                type="button"
+                className="btn b1"
+                disabled={!booking.when}
+                onClick={booking.next}
+              >
                 {c.hero.button8}
                 <Icon name="arrow-right-b" />
               </button>
             </footer>
           </div>
-          <form className={cx("bd-s2", booking.panel(1))} onSubmit={booking.submit}>
+          <form
+            className={cx("bd-s2", booking.panel(1))}
+            data-step={1}
+            tabIndex={-1}
+            noValidate
+            onSubmit={booking.submit}
+          >
             <p className="bd-pk">
               <Icon name="calendar-check" />
               <b>{booking.when}</b>
@@ -297,6 +246,7 @@ function Hero() {
                   value={booking.value("phone")}
                   onChange={booking.type("phone")}
                 />
+                <em>{c.hero.mark3}</em>
               </label>
             </div>
             <fieldset>
@@ -322,15 +272,22 @@ function Hero() {
                 <SiteLink to="messagingPolicy">{c.hero.link}</SiteLink>.
               </span>
             </label>
+            {booking.problem && (
+              <p className="bd-no" role="alert">
+                {booking.problem}
+              </p>
+            )}
             <footer>
               <small>
                 {c.hero.note2}
                 <SiteLink to="privacy">{c.hero.link2}</SiteLink>.
               </small>
-              <button className="btn b1">{c.hero.button10}</button>
+              <button className="btn b1" aria-disabled={booking.sending}>
+                {booking.sending ? words.booking : words.book}
+              </button>
             </footer>
           </form>
-          <div className={cx("bd-s3", booking.panel(2))}>
+          <div className={cx("bd-s3", booking.panel(2))} data-step={2} tabIndex={-1}>
             <span className="bd-big">
               <Icon name="check-b" />
             </span>
@@ -363,13 +320,13 @@ function Hero() {
               </li>
             </ul>
             <div className="acts">
-              <button type="button" className="btn b2" onClick={noop}>
+              <button type="button" className="btn b2" onClick={booking.save}>
                 <Icon name="calendar-plus" />
                 {c.hero.button11}
               </button>
-              <button type="button" className="btn b2" onClick={booking.back}>
+              <SiteLink className="btn b2" to="contact">
                 {c.hero.button12}
-              </button>
+              </SiteLink>
             </div>
           </div>
         </div>

@@ -49,7 +49,13 @@ function Hero() {
         </div>
         <div className="ct-c">
           <div className="ct-l">
-            <form className={cx("ct-f", form.panel(0))} onSubmit={form.send}>
+            <form
+              className={cx("ct-f", form.panel(0))}
+              name="contact"
+              noValidate
+              onSubmit={form.send}
+            >
+              <input type="hidden" name="topic" value={form.topic} />
               <fieldset>
                 <legend>{c.hero.legend}</legend>
                 <div className="ct-tp">
@@ -72,6 +78,7 @@ function Hero() {
                   <span>{c.hero.text}</span>
                   <input
                     type="text"
+                    name="name"
                     placeholder={c.hero.placeholder}
                     autoComplete="name"
                     value={form.value("name")}
@@ -83,6 +90,7 @@ function Hero() {
                   <span>{c.hero.text2}</span>
                   <input
                     type="email"
+                    name="email"
                     placeholder={c.hero.placeholder2}
                     autoComplete="email"
                     value={form.value("email")}
@@ -94,6 +102,7 @@ function Hero() {
               <label className={cx("bd-in", form.bad("message"))}>
                 <span>{c.hero.text3}</span>
                 <textarea
+                  name="message"
                   rows={5}
                   placeholder={form.hint}
                   onChange={form.type("message")}

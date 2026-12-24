@@ -27,8 +27,7 @@ export const contact = {
     link: "Privacy",
     button: "Send message",
     title2: "We have it, ",
-    text4:
-      "A person will read it and answer at the email you gave us. A copy is on its way to you.",
+    text4: "A person will read it and answer at the email you gave us.",
     button2: "Write another",
     text5: "Where it goes",
     text6: "Our inbox",
@@ -60,9 +59,9 @@ export const contact = {
     title3: "Book a demo",
     text2: "Thirty minutes on video, about your business.",
     list: [
-      { label: "Tue, Jan 12", text: "10:30 AM" },
-      { label: "Wed, Jan 13", text: "9:00 AM" },
-      { label: "Thu, Jan 14", text: "2:30 PM" },
+      { label: "When", text: "Any weekday" },
+      { label: "How long", text: `${site.booking.minutes} minutes` },
+      { label: "Where", text: "On video" },
     ],
     button: "See all times",
     title4: "Send an email",

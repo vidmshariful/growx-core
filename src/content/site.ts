@@ -16,6 +16,14 @@ export const site = {
     phone: "(737) 555-0142",
     phoneHref: "tel:+17375550142",
   },
+  /** The calendar behind "Book a demo". Both ids are in the calendar's own settings. */
+  booking: {
+    account: "u0mggJlIpOGwOQpJLRcM",
+    calendar: "FEkJEjQjDgJg5IVRTIuO",
+    minutes: 30,
+    /** How far ahead that calendar takes bookings, in days. */
+    daysAhead: 60,
+  },
   urls: {
     site: "https://growxcrm.com",
     app: "https://app.growxcrm.com",

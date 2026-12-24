@@ -32,7 +32,7 @@ export const message = {
   name: "Dana Whitlock",
   email: "dana@yourbusiness.com",
   noName: "thank you",
-  received: "Received. A copy went to ",
+  received: "Received. We will answer at ",
   writing: "Being written now",
   waiting: "An example. Start typing to see yours",
 };

@@ -126,6 +126,20 @@
   padding: 24px 26px 26px;
   min-height: 600px;
 }
+.bd-card [data-step] {
+  outline: 0;
+}
+.bd-s1 > footer .btn:disabled {
+  opacity: 0.45;
+}
+.bd-no {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--peach);
+  color: var(--peach-t);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
 .bd-s1 {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -156,6 +170,15 @@
   background: none;
   color: var(--ink-3);
 }
+.bd-mo button:disabled {
+  opacity: 0.45;
+}
+.bd-mo button:not(:disabled) {
+  color: var(--brand);
+}
+.bd-mo button:not(:disabled):hover {
+  background: var(--brand-96);
+}
 .bd-mo button:first-child .i {
   transform: scaleX(-1);
 }
@@ -170,13 +193,17 @@
   gap: 5px;
   text-align: center;
 }
+.bd-gr {
+  /* Always room for six weeks, so nothing below moves when the month turns. */
+  grid-template-rows: repeat(6, var(--cell, 52px));
+}
 .bd-wk {
   font-size: 13.5px;
   color: var(--ink-2);
   padding-bottom: 8px;
 }
 .bd-d {
-  min-height: 52px;
+  min-height: var(--cell, 52px);
   border: 0;
   border-radius: 15px;
   display: grid;
@@ -217,6 +244,31 @@
 .bd-sl {
   display: grid;
   gap: 8px;
+  align-content: start;
+  /* Five and a half rows: the cut one shows there is more. */
+  height: 312px;
+  margin: 0 -10px 0 -4px;
+  padding: 3px 10px 3px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.bd-sl > i {
+  height: 47px;
+  border-radius: 14px;
+  background: var(--brand-97);
+}
+.bd-sl > p {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.bd-sl p button {
+  padding: 0 18px;
 }
 .bd-sl button {
   min-height: 47px;
@@ -812,8 +864,10 @@
   .bd-s1 {
     grid-template-columns: minmax(0, 1fr);
   }
+  .bd-gr {
+    --cell: 46px;
+  }
   .bd-d {
-    min-height: 46px;
     border-radius: 12px;
     font-size: 16px;
   }
@@ -825,7 +879,16 @@
     gap: 3px;
   }
   .bd-sl {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    height: auto;
+    min-height: 157px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .bd-sl button {
+    padding: 0;
+    font-size: 15.5px;
   }
   .bd-s1 > footer,
   .bd-s2 > footer {
