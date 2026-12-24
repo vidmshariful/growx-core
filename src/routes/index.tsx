@@ -5,9 +5,8 @@ import { HomePage } from "@/views/home";
 
 export const Route = createFileRoute("/")({
   beforeLoad: () => requirePage("home"),
-  head: () => ({
-    ...head("home"),
-    scripts: [{ type: "application/ld+json", children: organization }],
-  }),
+  head: () => head("home"),
+  // At the end of the page, not in <head>: AI Studio adds tags to <head>, and React trips over that.
+  scripts: () => [{ type: "application/ld+json", children: organization }],
   component: HomePage,
 });
