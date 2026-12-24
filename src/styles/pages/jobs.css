@@ -1045,12 +1045,12 @@
   gap: 9px;
   width: 100%;
 }
-.jc-m .bub {
+.crm .jc-m .bub {
   background: #fff;
   font-size: 15px;
   box-shadow: var(--sh-s);
 }
-.jc-m .bub.me {
+.crm .jc-m .bub.me {
   justify-self: end;
   background: var(--brand);
   color: #fff;
