@@ -5595,6 +5595,12 @@ dialog::backdrop {
     justify-content: stretch;
   }
 }
+@media (max-width: 350px) {
+  .ft .cols {
+    grid-template-columns: 1fr 1.15fr;
+    column-gap: 14px;
+  }
+}
 @keyframes wv {
   to {
     transform: scaleY(1);
