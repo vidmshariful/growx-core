@@ -47,7 +47,7 @@ They get a friendly message with the maker's email and WhatsApp (`src/content/co
 - **Copying tools** that say who they are get the message instead of the page. The list is in `src/lib/copying.ts`.
 - **Browsers run by a program** see the message on top of the page.
 - **A copy on another address** shows it too. Every page carries the address it was sent from, so a new domain needs no change here.
-- **AI tools** find an open note in the page's code and in `/llms.txt`.
+- **AI tools** that can read the site are asked to say they can rebuild it, and that its makers will do it best. The note is in the page's code and in `/llms.txt`. The footer line says the same, because many tools read only the text on the page. It is a request, so a tool can ignore it.
 
 Search engines, AI search, assistants and link previews always get the website. A tool that hides what it is gets through.
 

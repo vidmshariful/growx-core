@@ -257,7 +257,7 @@ export const footer = {
   /** For people who like the website itself and want one of their own. */
   maker: {
     title: "Like this website?",
-    text: "We can build one for your brand.",
+    text: "An AI tool can rebuild it. For the best result, ask the people who made it to build yours.",
     links: [
       {
         icon: "envelope-simple",
