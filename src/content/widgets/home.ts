@@ -4,7 +4,7 @@ export const storyModal = { label: "Customer story", video: "v-dental", close: "
 
 /** The main film, opened from the picture at the top of Home. A new cut only needs a new address here. */
 export const film = {
-  src: "https://files.leadconnectorhq.com/file/6b2d629d7a4d749673a3606f/growx-crm-main-film-v1.mp4",
+  src: "https://files.leadconnectorhq.com/file/6b2d770d64d9377c05470435/growx-crm-main-film-v1-web.mp4",
   poster: "/video/film.webp",
   captions: "/video/film.vtt",
   play: "Watch the film",
