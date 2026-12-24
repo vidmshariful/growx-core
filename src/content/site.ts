@@ -21,6 +21,8 @@ export const site = {
   },
   /** Who to ask for a website like this one. Shown in the footer and to anyone who copies the site. */
   maker: {
+    /** false switches all of it off: the footer line, the message for copiers and the note to AI tools. */
+    on: true,
     email: "hi@growx.studio",
     emailHref: "mailto:hi@growx.studio?subject=I%20want%20a%20website%20like%20yours",
     whatsapp: "+1 (307) 225-7167",

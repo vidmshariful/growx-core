@@ -62,17 +62,19 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="mk">
-          <p>
-            <b>{c.maker.title}</b> {c.maker.text}
-          </p>
-          {c.maker.links.map((link) => (
-            <a key={link.label} href={link.href} aria-label={`${link.name} ${link.label}`}>
-              <Icon name={link.icon} />
-              {link.label}
-            </a>
-          ))}
-        </div>
+        {site.maker.on && (
+          <div className="mk">
+            <p>
+              <b>{c.maker.title}</b> {c.maker.text}
+            </p>
+            {c.maker.links.map((link) => (
+              <a key={link.label} href={link.href} aria-label={`${link.name} ${link.label}`}>
+                <Icon name={link.icon} />
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
         <div className="bt">
           {c.notes.map((note) => (
             <span key={note}>{note}</span>

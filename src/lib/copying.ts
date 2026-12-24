@@ -1,4 +1,5 @@
 import { caught, helloInspector } from "@/content/copying";
+import { site } from "@/content/site";
 import css from "@/styles/copied.css?raw";
 import tokens from "@/styles/tokens.css?raw";
 
@@ -29,7 +30,7 @@ const COPIERS = new RegExp(
 );
 
 export function isCopier(agent: string | null) {
-  return !!agent && COPIERS.test(agent) && !new RegExp(WELCOME, "i").test(agent);
+  return site.maker.on && !!agent && COPIERS.test(agent) && !new RegExp(WELCOME, "i").test(agent);
 }
 
 /** The colors the message uses, taken from tokens.css, so it follows the brand. */
@@ -92,6 +93,7 @@ export function caughtPage() {
  * `homes` are always fine, as are services that show a page for someone, such as translators and archives.
  */
 export function watch(sentFrom: string, homes: string[]) {
+  if (!site.maker.on) return "";
   const data = {
     homes: [sentFrom, ...homes],
     welcome: WELCOME,

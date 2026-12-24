@@ -23,8 +23,7 @@ export const Route = createFileRoute("/llms.txt")({
                 (id) => `- [${seo[id].title}](${urls.site}${routes[id]}): ${seo[id].description}`,
               )
               .join("\n"),
-            "## Copying this website",
-            noteToTools,
+            ...(site.maker.on ? ["## Copying this website", noteToTools] : []),
           ].join("\n\n") + "\n",
           { headers: { "content-type": "text/plain; charset=utf-8" } },
         ),

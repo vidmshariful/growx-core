@@ -40,6 +40,8 @@ Every booking or message sent from the preview is real, so test with a name you 
 
 ## When somebody copies the site
 
+To switch all of this off, set `maker.on` to `false` in `src/content/site.ts`.
+
 They get a friendly message with the maker's email and WhatsApp (`src/content/copying.ts`, `maker` in `src/content/site.ts`).
 
 - **Copying tools** that say who they are get the message instead of the page. The list is in `src/lib/copying.ts`.
