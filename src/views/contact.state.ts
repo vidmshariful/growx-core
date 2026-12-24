@@ -1,5 +1,6 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { message as words } from "@/content/widgets/contact";
+import { sendMessage } from "@/lib/form";
 import { isEmail, shown } from "@/lib/ui";
 
 type Field = "name" | "email" | "message";
@@ -9,7 +10,15 @@ export function useMessage() {
   const [picked, setPicked] = useState(0);
   const [sent, setSent] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const done = useRef<HTMLDivElement>(null);
   const [fields, setFields] = useState<Record<Field, string>>({ name: "", email: "", message: "" });
+
+  // The button is gone now, so whoever uses a keyboard or a screen reader starts at the thank you.
+  useEffect(() => {
+    if (sent) done.current?.focus();
+  }, [sent]);
 
   const topic = words.topics[picked];
   const typed = {
@@ -31,12 +40,26 @@ export function useMessage() {
       setFields((now) => ({ ...now, [field]: value }));
     },
     bad: (field: Field) => (checked && wrong[field] ? "bad" : ""),
-    send: (event: FormEvent) => {
+    send: async (event: FormEvent) => {
       event.preventDefault();
+      if (sending) return;
       const ok = !wrong.name && !wrong.email && !wrong.message;
       setChecked(!ok);
-      setSent(ok);
+      setFailed(false);
+      if (!ok) return;
+      setSending(true);
+      try {
+        await sendMessage({ topic: topic.name, ...typed });
+        setSent(true);
+      } catch {
+        setFailed(true);
+      }
+      setSending(false);
     },
+    done,
+    problem: failed && words.failed,
+    button: sending ? words.sending : words.send,
+    sending,
     again: () => {
       setSent(false);
       setFields((now) => ({ ...now, message: "" }));

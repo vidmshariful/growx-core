@@ -1,3 +1,6 @@
+/** The account the site belongs to. */
+const account = "u0mggJlIpOGwOQpJLRcM";
+
 /**
  * Brand settings. Rebranding this site starts here:
  * 1. this file, 2. src/styles/tokens.css, 3. the words in src/content, 4. the logo files in public/brand.
@@ -18,11 +21,20 @@ export const site = {
   },
   /** The calendar behind "Book a demo". Both ids are in the calendar's own settings. */
   booking: {
-    account: "u0mggJlIpOGwOQpJLRcM",
+    account,
     calendar: "FEkJEjQjDgJg5IVRTIuO",
     minutes: 30,
     /** How far ahead that calendar takes bookings, in days. */
     daysAhead: 60,
+  },
+  /** Where the message form on Contact goes. AI Studio gives these ids when you ask it to connect a form. */
+  messages: {
+    account,
+    project: "1798067422823387561",
+    tracking: "tk_6e5ca07866f34783a4864c5b540271f2",
+    /** Automations look for this id. Keep it once the site is live. */
+    form: { id: "contact-form", name: "Contact Form" },
+    topicField: "FTxAQq9v5q8wkd0Fy0rh",
   },
   urls: {
     site: "https://growxcrm.com",

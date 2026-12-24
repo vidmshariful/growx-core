@@ -110,15 +110,22 @@ function Hero() {
                 />
                 <em>{c.hero.mark3}</em>
               </label>
+              {form.problem && (
+                <p className="bd-no" role="alert">
+                  {form.problem}
+                </p>
+              )}
               <footer>
                 <small>
                   {c.hero.note}
                   <SiteLink to="privacy">{c.hero.link}</SiteLink>.
                 </small>
-                <button className="btn b1">{c.hero.button}</button>
+                <button className="btn b1" aria-disabled={form.sending}>
+                  {form.button}
+                </button>
               </footer>
             </form>
-            <div className={cx("ct-ok", form.panel(1))}>
+            <div className={cx("ct-ok", form.panel(1))} ref={form.done} tabIndex={-1}>
               <span className="bd-big">
                 <Icon name="check-b" />
               </span>

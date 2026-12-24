@@ -149,6 +149,7 @@
   text-underline-offset: 3px;
 }
 .ct-ok {
+  outline: 0;
   display: grid;
   gap: 14px;
   justify-items: center;

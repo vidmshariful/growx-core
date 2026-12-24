@@ -132,14 +132,6 @@
 .bd-s1 > footer .btn:disabled {
   opacity: 0.45;
 }
-.bd-no {
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--peach);
-  color: var(--peach-t);
-  font-size: 15.5px;
-  line-height: 1.45;
-}
 .bd-s1 {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);

@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 export const message = {
   topics: [
     {
@@ -32,6 +34,9 @@ export const message = {
   name: "Dana Whitlock",
   email: "dana@yourbusiness.com",
   noName: "thank you",
+  send: "Send message",
+  sending: "Sending",
+  failed: `That did not go through. Please try again, or write to ${site.contact.email}.`,
   received: "Received. We will answer at ",
   writing: "Being written now",
   waiting: "An example. Start typing to see yours",

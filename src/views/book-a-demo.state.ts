@@ -102,12 +102,14 @@ export function useBooking() {
   }, []);
 
   /** The button that was pressed is gone, so whoever uses a keyboard or a screen reader starts at the new step. */
+  const moved = useRef(false);
   const go = (to: number) => {
+    moved.current = true;
     setStep(to);
-    requestAnimationFrame(() =>
-      card.current?.querySelector<HTMLElement>(`[data-step="${to}"]`)?.focus(),
-    );
   };
+  useEffect(() => {
+    if (moved.current) card.current?.querySelector<HTMLElement>(`[data-step="${step}"]`)?.focus();
+  }, [step]);
 
   const digits = fields.phone.replace(/\D/g, "").length;
   const wrong: Record<Field, boolean> = {

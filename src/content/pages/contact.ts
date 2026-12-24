@@ -25,7 +25,6 @@ export const contact = {
     mark3: "Please write a line or two.",
     note: "We only use this to answer you. See ",
     link: "Privacy",
-    button: "Send message",
     title2: "We have it, ",
     text4: "A person will read it and answer at the email you gave us.",
     button2: "Write another",
