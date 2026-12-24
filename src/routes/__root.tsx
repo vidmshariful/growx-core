@@ -21,6 +21,7 @@ import { NotFoundPage } from "@/views/not-found";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/motion.css";
+import "@/styles/footer.css";
 
 export const Route = createRootRoute({
   head: () => ({

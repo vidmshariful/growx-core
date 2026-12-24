@@ -26,6 +26,7 @@ npx tsc --noEmit && npx eslint src
 | Search titles and descriptions                         | `src/content/seo.ts`                  |
 | Colors, corners, shadows                               | `src/styles/tokens.css`               |
 | Logo, icon, share picture                              | `public/brand/`, `public/favicon.png` |
+| Shape of the logo (the big name in the footer uses it) | `src/content/logo.ts`                 |
 | Photos and clips                                       | `public/photos/`, `public/video/`     |
 
 Pages are in `src/views`, sections used by more than one page in `src/sections`, pictures of the app in `src/screens`. What a page does when clicked is in `src/views/<page>.state.ts`. A line break in a title is written `\n`.

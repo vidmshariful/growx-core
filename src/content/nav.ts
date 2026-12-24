@@ -183,52 +183,16 @@ export const header = {
   button: "Book a demo",
 };
 
+/** The footer keeps to links the menu does not have, so nothing is on the page twice. */
 export const footer = {
+  label: "Footer",
+  photo: "sky-day4",
   columns: [
-    {
-      title: "Your team",
-      links: [
-        { to: "receptionist", label: "Receptionist" },
-        { to: "messenger", label: "Messenger" },
-        { to: "followUpRep", label: "Follow-Up Rep" },
-        { to: "reviewManager", label: "Review Manager" },
-        { to: "marketer", label: "Marketer" },
-        { to: "officeManager", label: "Office Manager" },
-      ],
-    },
-    {
-      title: "Platform",
-      wide: true,
-      links: [
-        { to: "inbox", label: "Inbox" },
-        { to: "calendar", label: "Calendar" },
-        { to: "pipeline", label: "Pipeline" },
-        { to: "websites", label: "Websites" },
-        { to: "campaigns", label: "Campaigns" },
-        { to: "automations", label: "Automations" },
-        { to: "reviews", label: "Reviews" },
-        { to: "payments", label: "Payments" },
-        { to: "reports", label: "Reports" },
-        { to: "integrations", label: "Integrations" },
-        { to: "moreFeatures", label: "More features" },
-      ],
-    },
-    {
-      title: "Product",
-      links: [
-        { to: "howItWorks", label: "How it works" },
-        { to: "home", hash: "call", label: "Call the Receptionist" },
-        { to: "platform", label: "The platform" },
-        { to: "home", hash: "compare", label: "Compare" },
-        { to: "pricing", label: "Pricing" },
-      ],
-    },
     {
       title: "Company",
       links: [
         { to: "about", label: "About" },
         { to: "home", hash: "reviews", label: "Customer stories" },
-        { to: "home", hash: "guides", label: "Guides" },
         { to: "contact", label: "Contact" },
       ],
     },
@@ -240,7 +204,8 @@ export const footer = {
         { to: "messagingPolicy", label: "Messaging policy" },
       ],
     },
-  ] as { title: string; wide?: boolean; links: { to: string; hash?: string; label: string }[] }[],
+  ] as { title: string; links: { to: string; hash?: string; label: string }[] }[],
+  call: { to: "home", hash: "call", icon: "phone-call", label: "Call the Receptionist" },
   social: [
     { name: "Facebook", icon: "facebook-logo-f", href: site.urls.facebook },
     { name: "Instagram", icon: "instagram-logo-f", href: site.urls.instagram },
@@ -253,6 +218,16 @@ export const footer = {
       { icon: "apple-f", note: "Download on the", label: "App Store", href: site.urls.appStore },
       { icon: "gplay-f", note: "Get it on", label: "Google Play", href: site.urls.googlePlay },
     ],
+    /** The small picture of the app beside the buttons. Screen readers skip it. */
+    screen: {
+      title: "Today",
+      rows: [
+        { tone: "mint", icon: "phone-incoming", label: "Call answered", note: "9:04 am" },
+        { tone: "sky", icon: "calendar-check", label: "Job booked", note: "Today, 2:30" },
+        { tone: "butter", icon: "star-f", label: "New review", note: "5 stars" },
+        { tone: "peach", icon: "receipt", label: "Invoice paid", note: "$240" },
+      ],
+    },
   },
   /** For people who like the website itself and want one of their own. */
   maker: {

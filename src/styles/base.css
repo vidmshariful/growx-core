@@ -1524,124 +1524,7 @@ a.gc:hover .go .i {
 .phone .wave i {
   background: var(--brand-84);
 }
-.ft {
-  padding: 88px 0 36px;
-}
-.ft .cols {
-  display: grid;
-  grid-template-columns: 1.9fr 1fr 1fr 1fr 1fr;
-  gap: 32px;
-}
-.ft .cols img {
-  height: 30px;
-  width: auto;
-  margin-bottom: 18px;
-}
-.ft h2 {
-  line-height: 1.35;
-  letter-spacing: -0.012em;
-  font-size: 15px;
-  margin-bottom: 10px;
-}
-.ft li a {
-  display: inline-block;
-  padding: 6px 0;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-.ft li a:hover {
-  color: var(--brand-2);
-}
-.soc {
-  display: flex;
-  gap: 9px;
-  margin-top: 22px;
-}
-.soc a {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: var(--brand-97b);
-  color: var(--brand);
-}
-.soc a:hover {
-  background: var(--mint);
-}
-.soc .i {
-  width: 20px;
-  height: 20px;
-}
-/* "Like this website?" */
-.ft .mk {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 60px;
-  padding: 14px 14px 14px 24px;
-  border-radius: 22px;
-  background: var(--brand-97b);
-  font-size: 15px;
-}
-.ft .mk p {
-  flex: 1 1 300px;
-  color: var(--ink-2);
-}
-.ft .mk b {
-  color: var(--ink);
-  font-weight: 500;
-}
-.ft .mk a {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 100px;
-  background: #fff;
-  font-weight: 500;
-  transition: color 0.25s;
-}
-.ft .mk a:hover {
-  color: var(--brand-2);
-}
-.ft .mk .i {
-  width: 18px;
-  height: 18px;
-  color: var(--brand-2);
-}
-.ft .bt {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px 28px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  color: var(--ink-2);
-}
 /* "Pause motion" at the bottom of the page. The same as when the device asks for less motion, below. */
-.ft .mo0 {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-}
-.ft .mo0:hover {
-  color: var(--ink);
-}
-.ft .mo0 .i {
-  width: 14px;
-  height: 14px;
-}
 [data-still] {
   scroll-behavior: auto;
 }
@@ -1673,9 +1556,6 @@ a.gc:hover .go .i {
   }
   .wave i {
     transform: scaleY(0.6);
-  }
-  .ft .mo0 {
-    display: none;
   }
 }
 @media (max-width: 1360px) {
@@ -1758,12 +1638,6 @@ a.gc:hover .go .i {
     grid-template-columns: 1fr;
     max-width: 520px;
     margin-inline: auto;
-  }
-  .ft .cols {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .ft .cols > :first-child {
-    grid-column: 1/-1;
   }
   .tbl {
     min-width: 700px;
@@ -5517,90 +5391,6 @@ dialog::backdrop {
     color: var(--brand-2);
   }
 }
-.ft .cols {
-  grid-template-columns: 314px 1fr 1.5fr 1.08fr 1fr 1fr;
-  gap: 22px;
-}
-.ft .pf a {
-  white-space: nowrap;
-}
-.ft .pf ul {
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-rows: repeat(6, auto);
-  grid-auto-flow: column;
-  column-gap: 22px;
-  justify-content: start;
-}
-/* The brand gets a row of its own, with the app buttons across from it. */
-@media (max-width: 1260px) {
-  .ft .cols {
-    grid-template-columns: 1fr 1.7fr 1.1fr 1fr 1fr;
-    row-gap: 48px;
-  }
-  .ft .cols > :first-child {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: 32px;
-  }
-  .ft .apps {
-    grid-area: 1 / 2 / span 3;
-    align-self: end;
-  }
-  .ft .bt {
-    justify-content: flex-start;
-  }
-  .ft .mo0 {
-    margin-left: auto;
-  }
-}
-/* Too narrow for five lists in a row: three, so no name breaks in two. */
-@media (max-width: 900px) {
-  .ft .cols {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .ft .pf {
-    grid-column: span 2;
-  }
-  .ft .pf ul {
-    grid-template-columns: 1fr 1fr;
-    justify-content: stretch;
-  }
-  .ft .mk {
-    padding: 20px 24px 24px;
-  }
-  .ft .mk p {
-    flex-basis: 100%;
-  }
-}
-@media (max-width: 760px) {
-  .ft .cols {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 36px;
-  }
-  .ft .cols > :first-child {
-    display: block;
-  }
-  .ft .mo0 {
-    margin-left: 0;
-  }
-  .ft .pf {
-    grid-column: 1/-1;
-    grid-row: 3;
-  }
-  .ft .pf ul {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 28px;
-    justify-content: stretch;
-  }
-}
-@media (max-width: 350px) {
-  .ft .cols {
-    grid-template-columns: 1fr 1.15fr;
-    column-gap: 14px;
-  }
-}
 @keyframes wv {
   to {
     transform: scaleY(1);
@@ -5615,9 +5405,6 @@ dialog::backdrop {
 
 .tail {
   padding-bottom: clamp(20px, 3vw, 40px);
-}
-.ft .mut {
-  max-width: 270px;
 }
 #content:focus,
 main :is(section, div, article)[tabindex="-1"]:focus {
