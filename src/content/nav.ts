@@ -11,6 +11,8 @@ type MenuLink = {
 type Menu = {
   label: string;
   wide?: boolean;
+  /** One link over the whole width, above the others. */
+  first?: MenuLink & { example: string };
   links: MenuLink[];
   side: { to: string; photo: string; pos: string; text: string };
 };
@@ -72,6 +74,14 @@ export const menus: Menu[] = [
   {
     label: "Platform",
     wide: true,
+    first: {
+      to: "askAi",
+      tone: "mint",
+      icon: "sparkle",
+      label: "Ask AI",
+      note: "Ask about your business, or tell it what to do",
+      example: "Who still owes me money?",
+    },
     links: [
       {
         to: "inbox",

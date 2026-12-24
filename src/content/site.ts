@@ -75,6 +75,7 @@ export const site = {
     reviewManager: true,
     marketer: true,
     officeManager: true,
+    askAi: true,
     inbox: true,
     calendar: true,
     pipeline: true,

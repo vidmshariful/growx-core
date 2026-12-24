@@ -11,7 +11,7 @@ const GROUPS = [
   ".head, .rowh, .two, .l, .cta > .t",
   ".bento, .how, .story, .wall, .plans, .acc, .gd, .q3, .fx, .twop, .duo",
   ".miss, .pile, .onep, .r6, .tln, .cx-3, .cx-near, .ix-nu, .ca-wy, .ws-an, .py-w, .rp-q",
-  ".mf-b, .mf-x, .ct-w, .ct-q, .ab-ru, .ab-fa, .nf-d",
+  ".mf-b, .mf-x, .ct-w, .ct-q, .ab-ru, .ab-fa, .nf-d, .ak-w, .ak-r, .ak-g",
 ].join();
 
 /** Moved by the scroll itself, or by the start of the page. */
@@ -37,6 +37,8 @@ const PLAY = [
   ".dots, .cg-r ol, .cg-r .end, .cg-m .rw, .au-n ol, .au-r, .rv-l ul, .rv-b ol",
   ".py-l .sl, .py-f ol, .rp-f ol, .hm1, .rp-q .sb, .rp-q .mb",
   ".ig-d .old, .ig-d dl, .ig-t ul, .ig-st, .mf-c ol, .mf-p .gr, .mf-m .sc ul",
+  // Ask AI
+  ".ak-w .tk, .ak-card ul, .ak-v .cd ul, .ak-wk ol, .ak-me, .ak-at ul",
   // First screens that start below the edge of a phone
   ".hero :is(.rg0, .prc.plans, .pi-bd, .cg-3, .rp-b, .ig-w, .mf-i, .ab-day)",
 ].join();

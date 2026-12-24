@@ -362,6 +362,7 @@ export const platform = {
         icon: "chart-line-up",
         title: "Run the business",
         list: [
+          { to: "askAi", icon: "sparkle", text: "Ask AI" },
           { to: "reports", icon: "gauge", text: "Dashboards" },
           { to: "reports", icon: "chart-bar", text: "Reports" },
           { to: "reports", icon: "phone-call", text: "Call reports" },

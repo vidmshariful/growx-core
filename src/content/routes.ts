@@ -9,6 +9,7 @@ export const routes = {
   marketer: "/team/marketer",
   officeManager: "/team/office-manager",
   platform: "/platform",
+  askAi: "/platform/ask-ai",
   inbox: "/platform/inbox",
   calendar: "/platform/calendar",
   pipeline: "/platform/pipeline",

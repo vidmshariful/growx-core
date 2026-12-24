@@ -5399,6 +5399,70 @@ dialog::backdrop {
     color: var(--brand-2);
   }
 }
+/* One link over the whole width of a menu. */
+.mega .ak-m {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: linear-gradient(100deg, var(--brand-96b), var(--sky-95));
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+.mega .ak-m small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-2);
+  margin-top: 1px;
+}
+.mega .ak-m .chip {
+  background: #fff;
+}
+.mega .ak-m .ex {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 18px 10px 13px;
+  border-radius: 100px;
+  background: #fff;
+  box-shadow: var(--sh-s);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.mega .ak-m .ex .i {
+  color: var(--accent);
+  width: 17px;
+  height: 17px;
+}
+.mega .ak-m:hover {
+  background: linear-gradient(100deg, var(--brand-94), var(--sky-92));
+}
+@media (max-width: 1060px) {
+  .mega .ak-m {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: -12px;
+    background: none;
+    padding: 12px;
+    font-size: 15px;
+  }
+  .mega .ak-m .ex {
+    display: none;
+  }
+  .mega .ak-m .chip {
+    background: var(--mint);
+  }
+  .mega .ak-m small {
+    font-size: 13px;
+    text-wrap: balance;
+  }
+}
 @keyframes wv {
   to {
     transform: scaleY(1);

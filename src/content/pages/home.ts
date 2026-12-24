@@ -153,6 +153,13 @@ export const home = {
       { tone: "butter", icon: "chart-line-up", label: "Monthly report", note: "In your inbox" },
     ],
   },
+  ask: {
+    photo: "sky-soft",
+    tag: "Ask AI",
+    title: "Your team helps customers.\nThis one helps you.",
+    lead: "Ask about the business, or say what you need done. It gets it ready and waits for your yes.",
+    link: "See what you can ask",
+  },
   call: { title: "Call the Receptionist yourself" },
   how: {
     tag: "How it works",

@@ -199,6 +199,71 @@ export function useScenes(clock: readonly (readonly string[])[]) {
   };
 }
 
+/** How long one question takes, in milliseconds: it is typed, then looked up, then there is time to read. */
+const ASK = { type: 1350, look: 900, read: 6350, first: 3500 };
+
+/**
+ * The Ask AI box. Questions are typed and answered one after the other while it is on screen. A click on a
+ * question starts there, a yes to an answer ends the round. Paused, or without motion, the answer is simply there.
+ */
+export function useAsk<T extends HTMLElement = HTMLDivElement>(count: number, start: number) {
+  const box = useRef<T>(null);
+  const player = usePlayer();
+  const still = useStill();
+  const seen = useSeen(box, 0.35);
+  const [turn, setTurn] = useState<{ at: number; by: "page" | "clock" | "hand" }>({
+    at: start,
+    by: "page",
+  });
+  const [step, setStep] = useState<"type" | "look" | "new" | "answer">("answer");
+  const [said, setSaid] = useState(false);
+  const { playing } = player;
+
+  useEffect(() => {
+    const { at, by } = turn;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const later = (go: () => void, ms: number) => timers.push(setTimeout(go, ms));
+    const next = () => setTurn({ at: (at + 1) % count, by: "clock" });
+    const asks = playing || (by === "hand" && !still);
+    if (!seen || said || !asks || by === "page") {
+      setStep("answer");
+      if (seen && playing && !said) later(next, ASK.first);
+    } else {
+      setStep("type");
+      later(() => setStep("look"), ASK.type);
+      later(() => setStep("new"), ASK.type + ASK.look);
+      if (playing) later(next, ASK.type + ASK.look + ASK.read);
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [turn, said, seen, playing, still, count]);
+
+  const ask = (at: number, by: "clock" | "hand") => {
+    setSaid(false);
+    setTurn({ at, by });
+  };
+  const is = (i: number) => turn.at === i;
+  return {
+    box,
+    is,
+    playing,
+    toggle: () => {
+      ask(playing ? turn.at : (turn.at + 1) % count, "clock");
+      player.toggle();
+    },
+    pick: (i: number) => () => ask(i, "hand"),
+    line: (i: number) => (is(i) ? (step === "type" ? "on ty" : "on") : ""),
+    answer: (i: number) =>
+      is(i) && step === "new" ? "on ak-go" : is(i) && step === "answer" ? "on" : "",
+    looking: step === "look" ? "on" : "",
+    said: (i: number) => is(i) && said,
+    say: () => setSaid(true),
+  };
+}
+export type Ask = Omit<ReturnType<typeof useAsk>, "box">;
+
+/** For the line that takes the place of a button: whoever pressed it goes on from there. */
+export const focusHere = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
+
 type Slider = { min: number; max: number; step: number; start: number };
 
 /** Sliders with an answer under them. read() turns the slider values into the words that are shown. */

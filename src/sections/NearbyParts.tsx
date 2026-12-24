@@ -5,6 +5,8 @@ import { cx, lines } from "@/lib/ui";
 
 type Content = {
   title: string;
+  /** Only when the usual line does not fit. */
+  lead?: string;
   list: {
     to: string;
     tone: string;
@@ -22,7 +24,7 @@ export function NearbyParts({ c }: { c: Content }) {
       <div className="wrap">
         <div className="two cx-nh">
           <h2>{lines(c.title)}</h2>
-          <p className="lead">{s.lead}</p>
+          <p className="lead">{c.lead ?? s.lead}</p>
         </div>
         <ul className="cx-near">
           {c.list.map((item, i) => (

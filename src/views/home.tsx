@@ -5,9 +5,12 @@ import { SiteLink } from "@/components/SiteLink";
 import { Clip, MailForm, PlayToggle } from "@/components/Controls";
 import { DashboardScreen } from "@/screens/dashboard";
 import { home as c } from "@/content/pages/home";
+import { askBox } from "@/content/shared";
 import { site } from "@/content/site";
-import { useBilling } from "@/lib/behaviour";
+import { useAsk, useBilling } from "@/lib/behaviour";
+import { isOn } from "@/lib/modules";
 import { css, cx, lines, oneLine, times } from "@/lib/ui";
+import { AskAnswers, AskBar } from "@/sections/AskBox";
 import { CallReceptionist } from "@/sections/CallReceptionist";
 import { DemoCta } from "@/sections/DemoCta";
 import { StoryModal } from "@/components/StoryModal";
@@ -21,6 +24,7 @@ export function HomePage() {
       <Logos />
       <Day />
       <Team />
+      {isOn("askAi") && <Ask />}
       <CallReceptionist c={c.call} />
       <How />
       <Compare />
@@ -599,6 +603,54 @@ function Team() {
               </div>
             </div>
           </SiteLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Ask() {
+  const { box, ...ask } = useAsk(askBox.items.length, askBox.start);
+  return (
+    <section className="sec" id="ask-ai">
+      <div className="wrap">
+        <div className="ak-hw" ref={box}>
+          <div className="skybg">
+            <Photo
+              name={c.ask.photo}
+              alt=""
+              sizes="(max-width: 640px) 100vw, (max-width: 1060px) 160vw, 1240px"
+            />
+          </div>
+          <div className="l">
+            <span className="tag">
+              <span className="chip mint">
+                <Icon name="sparkle" />
+              </span>
+              {c.ask.tag}
+            </span>
+            <h2>{lines(c.ask.title)}</h2>
+            <p className="lead">{c.ask.lead}</p>
+            <div className="ak-hq">
+              {askBox.items.map((item, i) => (
+                <button key={i} type="button" aria-pressed={ask.is(i)} onClick={ask.pick(i)}>
+                  <span>{item.question}</span>
+                  <Icon name="arrow-right-b" />
+                </button>
+              ))}
+            </div>
+            <div className="acts">
+              <SiteLink className="btn b2" to="askAi">
+                {c.ask.link}
+                <Icon name="arrow-right-b" />
+              </SiteLink>
+              <PlayToggle className="ak-pz" player={ask} play={askBox.play} pause={askBox.pause} />
+            </div>
+          </div>
+          <div className="ak-rr">
+            <AskBar ask={ask} small />
+            <AskAnswers ask={ask} />
+          </div>
         </div>
       </div>
     </section>

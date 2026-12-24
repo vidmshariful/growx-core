@@ -75,6 +75,21 @@ export function Header() {
               </button>
               <div className={cx("mega", menu.wide && "big")} id={`menu-${i}`}>
                 <div className="in">
+                  {menu.first && isOn(menu.first.to) && (
+                    <SiteLink className="ak-m" to={menu.first.to} onClick={choose}>
+                      <span className={cx("chip", menu.first.tone)}>
+                        <Icon name={menu.first.icon} />
+                      </span>
+                      <span>
+                        {menu.first.label}
+                        <small>{menu.first.note}</small>
+                      </span>
+                      <span className="ex" aria-hidden="true">
+                        <Icon name="sparkle-f" />
+                        {menu.first.example}
+                      </span>
+                    </SiteLink>
+                  )}
                   <div className="grid">
                     {menu.links
                       .filter((link) => isOn(link.to))

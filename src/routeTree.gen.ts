@@ -23,6 +23,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PlatformIndexRouteImport } from './routes/platform/index'
+import { Route as PlatformAskAiRouteImport } from './routes/platform/ask-ai'
 import { Route as PlatformAutomationsRouteImport } from './routes/platform/automations'
 import { Route as PlatformCalendarRouteImport } from './routes/platform/calendar'
 import { Route as PlatformCampaignsRouteImport } from './routes/platform/campaigns'
@@ -110,6 +111,11 @@ const TermsRoute = TermsRouteImport.update({
 const PlatformIndexRoute = PlatformIndexRouteImport.update({
   id: '/platform/',
   path: '/platform/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformAskAiRoute = PlatformAskAiRouteImport.update({
+  id: '/platform/ask-ai',
+  path: '/platform/ask-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlatformAutomationsRoute = PlatformAutomationsRouteImport.update({
@@ -217,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/platform/ask-ai': typeof PlatformAskAiRoute
   '/platform/automations': typeof PlatformAutomationsRoute
   '/platform/calendar': typeof PlatformCalendarRoute
   '/platform/campaigns': typeof PlatformCampaignsRoute
@@ -251,6 +258,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/platform/ask-ai': typeof PlatformAskAiRoute
   '/platform/automations': typeof PlatformAutomationsRoute
   '/platform/calendar': typeof PlatformCalendarRoute
   '/platform/campaigns': typeof PlatformCampaignsRoute
@@ -286,6 +294,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/platform/ask-ai': typeof PlatformAskAiRoute
   '/platform/automations': typeof PlatformAutomationsRoute
   '/platform/calendar': typeof PlatformCalendarRoute
   '/platform/campaigns': typeof PlatformCampaignsRoute
@@ -322,6 +331,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/terms'
+    | '/platform/ask-ai'
     | '/platform/automations'
     | '/platform/calendar'
     | '/platform/campaigns'
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/terms'
+    | '/platform/ask-ai'
     | '/platform/automations'
     | '/platform/calendar'
     | '/platform/campaigns'
@@ -390,6 +401,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/terms'
+    | '/platform/ask-ai'
     | '/platform/automations'
     | '/platform/calendar'
     | '/platform/campaigns'
@@ -425,6 +437,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  PlatformAskAiRoute: typeof PlatformAskAiRoute
   PlatformAutomationsRoute: typeof PlatformAutomationsRoute
   PlatformCalendarRoute: typeof PlatformCalendarRoute
   PlatformCampaignsRoute: typeof PlatformCampaignsRoute
@@ -544,6 +557,13 @@ declare module '@tanstack/react-router' {
       path: '/platform'
       fullPath: '/platform/'
       preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/platform/ask-ai': {
+      id: '/platform/ask-ai'
+      path: '/platform/ask-ai'
+      fullPath: '/platform/ask-ai'
+      preLoaderRoute: typeof PlatformAskAiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/platform/automations': {
@@ -689,6 +709,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  PlatformAskAiRoute: PlatformAskAiRoute,
   PlatformAutomationsRoute: PlatformAutomationsRoute,
   PlatformCalendarRoute: PlatformCalendarRoute,
   PlatformCampaignsRoute: PlatformCampaignsRoute,

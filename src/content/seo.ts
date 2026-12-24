@@ -50,6 +50,11 @@ export const seo: Record<PageId, { title: string; description: string }> = {
     description:
       "Calls, messages, bookings, quotes, invoices and marketing in one place. One customer list sits behind all of it, and your six roles work from it.",
   },
+  askAi: {
+    title: `Ask AI: ask about your own business | ${brand}`,
+    description:
+      "Ask about your customers, your calendar and your money in plain words, or say what you need done. Ask AI gets it ready and waits for your yes.",
+  },
   inbox: {
     title: `One inbox for calls, texts and email | ${brand}`,
     description:
