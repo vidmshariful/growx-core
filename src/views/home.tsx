@@ -470,7 +470,7 @@ function Team() {
                       <small style={{ display: "block" }}>{c.team.note3}</small>
                     </span>
                   </div>
-                  <div style={{ display: "grid", gap: 7, marginTop: 14 }}>
+                  <div className="bars" style={{ display: "grid", gap: 7, marginTop: 14 }}>
                     {c.team.items.map((item, i) => (
                       <div key={i} className="r" style={{ gap: 9, fontSize: 13 }}>
                         {item.text}
@@ -483,6 +483,7 @@ function Team() {
                           }}
                         >
                           <i
+                            className="fill"
                             style={{
                               display: "block",
                               height: "100%",
@@ -926,7 +927,9 @@ function Story() {
               <Icon name="tooth-f" />
               {c.story.brandm}
             </span>
-            <blockquote>{c.story.quote}</blockquote>
+            <blockquote>
+              <span>{c.story.quote}</span>
+            </blockquote>
             <div className="r">
               <Photo name={c.story.photo2} alt="" sizes="40px" className="face" />
               <span>

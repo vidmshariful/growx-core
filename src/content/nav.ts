@@ -254,6 +254,7 @@ export const footer = {
       { icon: "gplay-f", note: "Get it on", label: "Google Play", href: site.urls.googlePlay },
     ],
   },
+  motion: { pause: "Pause motion", play: "Play motion" },
   notes: [
     `© ${site.brand.name}. A ${site.brand.legalName} company.`,
     "Reviews, businesses and numbers on this site are samples.",

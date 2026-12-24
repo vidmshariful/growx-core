@@ -1,9 +1,21 @@
 import { footer as c } from "@/content/nav";
 import { site } from "@/content/site";
+import { setMotion, useStill } from "@/lib/behaviour";
 import { isOn } from "@/lib/modules";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 import { SiteLink } from "./SiteLink";
+
+/** Stops everything that moves by itself, everywhere on the site. */
+function MotionSwitch() {
+  const still = useStill();
+  return (
+    <button type="button" className="mo0" onClick={() => setMotion(still)}>
+      <Icon name={still ? "play-f" : "pause"} />
+      {still ? c.motion.play : c.motion.pause}
+    </button>
+  );
+}
 
 export function Footer() {
   return (
@@ -54,6 +66,7 @@ export function Footer() {
           {c.notes.map((note) => (
             <span key={note}>{note}</span>
           ))}
+          <MotionSwitch />
         </div>
       </div>
     </footer>

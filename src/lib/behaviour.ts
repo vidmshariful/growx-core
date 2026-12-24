@@ -1,7 +1,53 @@
-import { useCallback, useEffect, useRef, useState, type ChangeEvent, type RefObject } from "react";
+import { useRouter } from "@tanstack/react-router";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ChangeEvent,
+  type RefObject,
+} from "react";
 import { shown } from "./ui";
 
-export const wantsStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lessMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
+const KEY = "motion";
+const CHANGED = "motion-changed";
+
+const stopped = () => {
+  try {
+    return localStorage.getItem(KEY) === "off";
+  } catch {
+    return false;
+  }
+};
+
+/** No motion: the device asks for it, or the visitor paused it at the bottom of the page. */
+export const wantsStill = () => lessMotion().matches || stopped();
+
+/** Pauses or plays everything that moves, on every page and on the next visit. */
+export function setMotion(on: boolean) {
+  try {
+    if (on) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, "off");
+  } catch {
+    // Without storage the choice cannot be kept.
+  }
+  window.dispatchEvent(new Event(CHANGED));
+}
+
+const onMotionChange = (tell: () => void) => {
+  const device = lessMotion();
+  device.addEventListener("change", tell);
+  window.addEventListener(CHANGED, tell);
+  return () => {
+    device.removeEventListener("change", tell);
+    window.removeEventListener(CHANGED, tell);
+  };
+};
+
+/** The same, and the page follows when it changes. */
+export const useStill = () => useSyncExternalStore(onMotionChange, wantsStill, () => false);
 
 /** One of several things is chosen: tabs, chips, steps. */
 export function usePick(start = 0) {
@@ -52,12 +98,27 @@ export function useSeen<T extends Element>(ref: RefObject<T | null>, share = 0.2
   return seen;
 }
 
+/** After a link, the keyboard and screen readers go on from where the page landed. */
+export function useLandingFocus() {
+  const router = useRouter();
+  useEffect(
+    () =>
+      router.subscribe("onRendered", ({ pathChanged, hashChanged, toLocation }) => {
+        if (!pathChanged && !hashChanged) return;
+        const place = toLocation.hash && document.getElementById(toLocation.hash);
+        const target = place || document.getElementById("content");
+        if (target && target.tabIndex < 0) target.tabIndex = -1;
+        target?.focus({ preventScroll: true });
+      }),
+    [router],
+  );
+}
+
 /** Playing or paused. People who ask for less motion start paused, and can still press play. */
 export function usePlayer() {
+  const still = useStill();
   const [playing, set] = useState(true);
-  useEffect(() => {
-    if (wantsStill()) set(false);
-  }, []);
+  useEffect(() => set(!still), [still]);
   const toggle = useCallback(() => set((now) => !now), []);
   return { playing, toggle };
 }
@@ -100,14 +161,16 @@ export function useScenes(clock: readonly (readonly string[])[]) {
   const [step, setStep] = useState(99);
   const [done, setDone] = useState(true);
   const [round, setRound] = useState(0);
-  const run = player.playing && seen;
+  const { playing } = player;
 
   useEffect(() => {
-    if (!run) {
+    if (!playing) {
       setStep(99);
       setDone(true);
       return;
     }
+    // Out of sight it waits as it is. Its size must not change while you read further down.
+    if (!seen) return;
     const lines = clock[at].length - 2;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const later = (go: () => void, ms: number) => timers.push(setTimeout(go, ms));
@@ -117,7 +180,7 @@ export function useScenes(clock: readonly (readonly string[])[]) {
     later(() => setDone(true), 500 + lines * 1900);
     later(() => setAt((at + 1) % clock.length), 5200 + lines * 1900);
     return () => timers.forEach(clearTimeout);
-  }, [run, at, round, clock]);
+  }, [playing, seen, at, round, clock]);
 
   const still = step === 99;
   return {

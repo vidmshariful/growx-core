@@ -10,10 +10,13 @@ import { ErrorPage } from "@/components/ErrorPage";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { header } from "@/content/nav";
+import { useLandingFocus } from "@/lib/behaviour";
+import { useMotion } from "@/lib/motion";
 import { siteMeta } from "@/lib/seo";
 import { NotFoundPage } from "@/views/not-found";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
+import "@/styles/motion.css";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -50,6 +53,8 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 function Frame({ children }: { children: ReactNode }) {
+  useMotion();
+  useLandingFocus();
   return (
     <>
       <a className="skip" href="#content">

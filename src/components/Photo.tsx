@@ -10,9 +10,11 @@ type Props = {
   style?: CSSProperties;
   /** For pictures at the top of a page. */
   eager?: boolean;
+  /** "high" for the one people see first, "low" for those waiting behind it. */
+  priority?: "high" | "low";
 };
 
-export function Photo({ name, alt, sizes = "100vw", className, style, eager }: Props) {
+export function Photo({ name, alt, sizes = "100vw", className, style, eager, priority }: Props) {
   const photo = photos[name];
   if (!photo) throw new Error(`No photo called ${name}`);
   const [width, height, widths] = photo;
@@ -28,6 +30,7 @@ export function Photo({ name, alt, sizes = "100vw", className, style, eager }: P
       className={className}
       style={style}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={priority}
       decoding="async"
     />
   );

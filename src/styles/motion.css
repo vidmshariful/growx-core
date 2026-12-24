@@ -1,0 +1,511 @@
+/*
+ * All motion that comes with scrolling or loading. Quick, soft and once.
+ * "wait" and "go" are set by src/lib/motion.ts, on every page. Print, "reduce motion" and "Pause motion"
+ * get the finished page. --k is a part's place in its row, --of how many there are.
+ */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 34px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes open {
+  from {
+    scale: var(--from, 0.9);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes grow-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dasharray: 0 367.6;
+  }
+}
+@keyframes nudge {
+  25% {
+    rotate: -14deg;
+  }
+  60% {
+    rotate: 10deg;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: -50% -90px;
+  }
+}
+@keyframes flatten {
+  from {
+    transform: rotateX(var(--tilt-from)) scale(0.95);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes shift {
+  from {
+    translate: 0 var(--a, 0);
+  }
+  to {
+    translate: 0 var(--b, 0);
+  }
+}
+@keyframes read {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* From page to page. The menu stays where it is. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.3s;
+  }
+  :root:active-view-transition .nav {
+    view-transition-name: nav;
+    animation: none;
+  }
+
+  /* A panel you open with a tab. */
+  :where(.on0) {
+    transition:
+      opacity 0.45s var(--ease),
+      translate 0.45s var(--ease);
+  }
+  @starting-style {
+    :where(.on0) {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+
+  /* Arriving. */
+  [data-rise="go"] {
+    animation: arrive 0.8s var(--ease) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  /* Small scenes: one thing after the other. */
+  /* The longest a whole row may take. Shorter on a phone, where people scroll faster. */
+  [data-play] {
+    --all: 1.1s;
+  }
+  @media (max-width: 700px) {
+    [data-play] {
+      --all: 0.65s;
+    }
+  }
+  [data-play="go"]:not(tbody) > * {
+    --rise: 16px;
+    --at: calc(0.05s + var(--k) * var(--step, min(0.14s, var(--all) / var(--of))));
+    animation: arrive 0.6s var(--ease) var(--at) backwards;
+  }
+  /* A call comes in, and then the visit is booked. */
+  .recep .viz {
+    --step: 0.8s;
+  }
+  [data-play="go"] > .ui .ok {
+    animation: pop 0.5s var(--ease) calc(var(--at) + 0.45s) backwards;
+  }
+  /* Messages come from the side of the person who writes. */
+  .msgs,
+  .phone .tr {
+    --step: 0.55s;
+  }
+  [data-play="go"] > .bub {
+    animation-name: pop;
+    transform-origin: 0 100%;
+  }
+  [data-play="go"] > .bub.me {
+    transform-origin: 100% 100%;
+  }
+  .steps3 {
+    --step: 0.3s;
+  }
+  /* The note on the photo comes first, then its lines. */
+  :is(.ov, .ov1, .ntf, .mc) {
+    --step: 0.26s;
+  }
+  :is(.ov, .ov1, .ntf, .mc)[data-play="go"] {
+    --rise: 24px;
+    animation: arrive 0.6s var(--ease) backwards;
+  }
+  :is(.ov, .ov1, .ntf, .mc)[data-play="go"] > * {
+    --at: calc(0.3s + var(--k) * var(--step));
+  }
+  .steps3[data-play="wait"]::before {
+    scale: 1 0;
+  }
+  .steps3[data-play="go"]::before {
+    transform-origin: 50% 0;
+    animation: grow-y 1.1s var(--ease) 0.15s backwards;
+  }
+  .wk {
+    --step: 0.07s;
+  }
+  [data-play="go"] :is(.fill, .pg8 > i, .sb i > u, .ln3 i),
+  [data-play="go"] > span > i,
+  .rp-f [data-play="go"] u,
+  .cg-r [data-play="go"] > li > i::after,
+  .bd-ru[data-play="go"] > button > i,
+  .gx .vals[data-play="go"] em i,
+  .gx [data-play="go"] > .fn > i {
+    transform-origin: 0 50%;
+    animation: grow-x 0.9s var(--ease) calc(var(--at) + 0.1s) backwards;
+  }
+  /* Bars that stand up. */
+  .dayc [data-play="go"] i,
+  .mb[data-play="go"] > span > i,
+  .ab-six[data-play="go"] i,
+  .dbr > span > i {
+    transform-origin: 50% 100%;
+    animation: grow-y 0.8s var(--ease) calc(var(--at, 0.7s) + 0.1s) backwards;
+  }
+  .dayc .bars {
+    --step: 45ms;
+  }
+  .ab-six {
+    --step: 0.16s;
+  }
+  .ov[data-play="go"] rect {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: grow-y 0.7s var(--ease) calc(0.4s + var(--k) * 70ms) backwards;
+  }
+  .gx .dn svg[data-play="go"] > circle {
+    animation: draw 1.1s var(--ease) calc(0.1s + var(--k) * 0.25s) backwards;
+  }
+  tbody[data-play="go"] :is(.y, .n, em) {
+    animation: pop 0.45s var(--ease) calc(0.1s + var(--k) * 0.12s) backwards;
+  }
+  .dome[data-rise="go"] {
+    animation-name: arrive, open;
+  }
+  .dome[data-rise="go"] .hub {
+    animation: pop 0.7s var(--ease) 0.45s backwards;
+  }
+
+  /* Things that land in their place, not from below. */
+  :is(.dots, .sl, .hm1, .lg12, .cl, .ig-d .old)[data-play="go"] > * {
+    animation-name: pop;
+  }
+  .ca-tl .cl {
+    --step: 0.05s;
+  }
+  /* The winner first. */
+  .rp-f [data-play="go"] > li {
+    --at: calc(0.05s + var(--r) * 0.14s);
+  }
+  /* A bar with words in it opens from the left. */
+  :is(.pi-sb, .cg-m .rw)[data-play="go"] > :is(span, i) {
+    animation: wipe 0.8s var(--ease) var(--at) backwards;
+  }
+  /* Before, then after. */
+  .ba,
+  .sw9 {
+    --step: 0.45s;
+  }
+  :is(.oldp, .newp) [data-play] {
+    --step: 0.07s;
+  }
+  .newp [data-play="go"] > * {
+    animation-name: pop;
+  }
+  /* A story told day by day. */
+  .nine,
+  .path,
+  .outs,
+  .rv-b ol,
+  .ca-rm ol {
+    --step: 0.22s;
+  }
+  .ph3s {
+    --step: 0.16s;
+  }
+  .ph3s[data-play="go"] > * {
+    --rise: 110px;
+    animation-duration: 0.9s;
+  }
+
+  /* The first screen, while it loads. */
+  .nav {
+    animation: drop 0.8s var(--ease) backwards;
+  }
+  :is(.hero, .nf) :nth-child(1) {
+    --k: 0;
+  }
+  :is(.hero, .nf) :nth-child(2) {
+    --k: 1;
+  }
+  :is(.hero, .nf) :nth-child(3) {
+    --k: 2;
+  }
+  :is(.hero, .nf) :nth-child(4) {
+    --k: 3;
+  }
+  :is(.hero, .nf) :nth-child(5) {
+    --k: 4;
+  }
+  :is(.hero, .nf) :nth-child(6) {
+    --k: 5;
+  }
+  :is(.hero, .nf) :nth-child(n + 7) {
+    --k: 6;
+  }
+  :is(.hero, .nf) :is(.copy, .mh, .ct-t, .ca-top) > * {
+    --rise: 22px;
+    animation: arrive 0.75s var(--ease) calc(var(--k) * 75ms) backwards;
+  }
+  /* What stands next to the words, or under them. */
+  :is(.hero, .nf) .wrap > :not(.copy, .mh, .ct-t, .ca-top, .rtabs, .plans, .pi-bd, .cg-3, article) {
+    --rise: 60px;
+    animation: arrive 0.95s var(--ease) 0.18s backwards;
+  }
+  .hero
+    :is(.rg0, .prc.plans, .pi-bd, .cg-3, .rp-b, .ig-w, .mf-i, .ab-day, .rv-h .col, .lg-c):not(
+      [data-play="wait"]
+    )
+    > :not(.copy) {
+    --rise: 34px;
+    animation: arrive 0.75s var(--ease) calc(0.22s + var(--k) * 80ms) backwards;
+  }
+  /* The apps come in like a wave, from left to right. */
+  .ig-w > :nth-child(7n + 1) {
+    --k: 0;
+  }
+  .ig-w > :nth-child(7n + 2) {
+    --k: 1;
+  }
+  .ig-w > :nth-child(7n + 3) {
+    --k: 2;
+  }
+  .ig-w > :nth-child(7n + 4) {
+    --k: 3;
+  }
+  .ig-w > :nth-child(7n + 5) {
+    --k: 4;
+  }
+  .ig-w > :nth-child(7n + 6) {
+    --k: 5;
+  }
+  .ig-w > :nth-child(7n + 7) {
+    --k: 6;
+  }
+  .hero :is(.rtabs, .wkb, .ix-in, .au-c, .ca-msg) > :not(.ln) {
+    animation: pop 0.5s var(--ease) calc(0.6s + var(--k) * 0.13s) backwards;
+  }
+  .hero .stamp {
+    animation: stamp 0.45s var(--ease) 1.25s backwards;
+  }
+  .rp-b .t1 svg {
+    animation: wipe 1.3s var(--ease) 0.6s backwards;
+  }
+  .hero .stagewrap {
+    --rise: 90px;
+    animation: arrive 1s var(--ease) 0.2s backwards;
+  }
+  .hero .float {
+    animation: pop 0.6s var(--ease) 0.9s backwards;
+  }
+  .hero .f1 {
+    animation-delay: 1.15s;
+  }
+
+  /* Things you touch. */
+  main .chip .i {
+    transform-origin: 50% 60%;
+  }
+  main :is(a, button):hover .chip .i {
+    animation: nudge 0.6s var(--ease);
+  }
+  /* Rest the pointer on the tools and they stand still. */
+  .dome:hover :is(.ring, .ring > span, .ring > span > b) {
+    animation-play-state: paused;
+  }
+  .swi button {
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  :is(.plans, .prc):not(.y) .amt > .mo,
+  :is(.plans, .prc).y .amt > .yr {
+    --rise: 0.4em;
+    display: inline-block;
+    animation: arrive 0.45s var(--ease);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .acc {
+      interpolate-size: allow-keywords;
+    }
+    .acc details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 0.35s var(--ease),
+        opacity 0.3s,
+        content-visibility 0.35s allow-discrete;
+    }
+    .acc details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  /* Still below the screen. */
+  [data-rise="wait"],
+  :is(.ov, .ov1, .ntf, .mc)[data-play="wait"],
+  [data-play="wait"]:not(tbody) > :nth-child(n),
+  tbody[data-play="wait"] :is(.y, .n, em) {
+    opacity: 0;
+    animation: none;
+  }
+
+  /*
+   * Tied to the scroll itself. Decoration only, so an older browser just leaves it out.
+   * A frame with hidden overflow counts as a scroller, so the frame carries the timeline, not the picture in it.
+   */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .hero .bezel {
+      --tilt-from: 11deg;
+      animation: flatten linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 460px;
+    }
+    .hero .skybg {
+      overflow: hidden;
+    }
+    .hero .skybg img {
+      --b: 130px;
+      animation: shift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1000px;
+    }
+    .hero .float {
+      animation:
+        pop 0.6s var(--ease) 0.9s backwards,
+        shift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 900px;
+    }
+    .hero .f1 {
+      --b: -90px;
+      animation-delay: 1.15s, 0s;
+    }
+    .hero .f2 {
+      --b: 46px;
+    }
+    .rooms {
+      perspective: 1800px;
+    }
+    .rooms .bezel {
+      --tilt-from: 9deg;
+    }
+    .day .screen {
+      --from: 0.88;
+      animation: open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    :is(.st .im, .story .pic, .gd .im, .pcx, .bpic, .miss figure, .src, .ix-nu figure),
+    :is(.cx-case, .pc5, .mnw, .bd-pn, .ct-ph, .py-w .w1, .py-w .w5, .rp-m, .mf-p, .mf-m) {
+      view-timeline: --frame;
+    }
+    :is(.st .im, .story .pic, .gd .im, .pcx, .bpic, .miss figure, .src, .ix-nu figure) > img,
+    :is(.cx-case, .pc5, .mnw, .bd-pi, .ct-ph, .py-w .w1, .py-w .w5, .rp-m, .mf-p, .mf-m) > img {
+      --from: 1.16;
+      animation: open linear both;
+      animation-timeline: --frame;
+      animation-range: entry 0% cover 60%;
+    }
+    .how {
+      view-timeline: --how;
+    }
+    .st > .w::after {
+      transform-origin: 0 50%;
+      animation: grow-x linear both;
+      animation-timeline: --how;
+      animation-range: cover 34% cover 46%;
+    }
+    .st:nth-child(2) > .w::after {
+      animation-range: cover 46% cover 58%;
+    }
+    .story blockquote {
+      view-timeline: --quote;
+    }
+    /* The quote darkens word by word as you read down. Even the light part passes contrast. */
+    .story blockquote > span {
+      color: transparent;
+      background: linear-gradient(90deg, var(--ink) 50%, var(--brand-54) 54%) 0 0 / 200% 100%;
+      background-clip: text;
+      animation: read linear both;
+      animation-timeline: --quote;
+      animation-range: cover 10% cover 36%;
+    }
+    .cta {
+      view-timeline: --cta;
+    }
+    .cta .phone {
+      --a: 190px;
+      animation: shift linear both;
+      animation-timeline: --cta;
+      animation-range: entry 10% cover 48%;
+    }
+    @media (min-width: 761px) {
+      .team {
+        view-timeline: --team;
+      }
+      .team .skybg {
+        overflow: hidden;
+      }
+      .team .skybg img {
+        --a: -5%;
+        --b: 5%;
+        scale: 1.12;
+        animation: shift linear both;
+        animation-timeline: --team;
+      }
+    }
+    @media (max-width: 760px) {
+      .hero .bezel {
+        --tilt-from: 8deg;
+        animation-range: 0 320px;
+      }
+    }
+  }
+}

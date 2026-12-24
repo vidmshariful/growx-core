@@ -97,6 +97,7 @@ function Hero() {
               className="ph0"
               style={{ objectPosition: "72% 50%" }}
               eager
+              priority="high"
             />
             <span className="busy">
               <Icon name="hammer" />
@@ -143,6 +144,7 @@ function Hero() {
               className="ph0"
               style={{ objectPosition: "58% 50%" }}
               eager
+              priority="low"
             />
             <span className="busy">
               <Icon name="wrench" />
@@ -195,6 +197,7 @@ function Hero() {
               className="ph0"
               style={{ objectPosition: "45% 50%" }}
               eager
+              priority="low"
             />
             <span className="busy">
               <Icon name="palette" />

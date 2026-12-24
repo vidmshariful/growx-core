@@ -98,6 +98,7 @@ function Hero() {
                 className="ph0"
                 style={{ objectPosition: item.pos }}
                 eager
+                priority={i ? "low" : "high"}
               />
               <span className="busy">
                 <Icon name="check-circle" />
@@ -141,6 +142,7 @@ function Hero() {
               className="ph0"
               style={{ objectPosition: "70% 50%" }}
               eager
+              priority="low"
             />
             <span className="busy">
               <Icon name="check-circle" />

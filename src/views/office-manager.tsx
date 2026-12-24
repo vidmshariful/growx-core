@@ -97,6 +97,7 @@ function Hero() {
                 className="ph0"
                 style={{ objectPosition: item.pos }}
                 eager
+                priority={i ? "low" : "high"}
               />
               <span className="busy">
                 <Icon name={item.icon} />

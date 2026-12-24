@@ -9,8 +9,8 @@ export const css = (style: Record<string, string | number | undefined>) => style
 export const times = <T>(count: number, make: (index: number) => T) =>
   Array.from({ length: count }, (_, i) => make(i));
 
-/** Class for a panel that is on the page but not shown. */
-export const shown = (on: boolean) => (on ? "" : "off0");
+/** Class for a panel that can be hidden. It stays on the page, and fades in when it is shown. */
+export const shown = (on: boolean) => (on ? "on0" : "off0");
 
 export const usd = (value: number) => "$" + Math.round(value).toLocaleString("en-US");
 
