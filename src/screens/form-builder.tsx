@@ -13,7 +13,7 @@ const items = [
 const items2 = [
   { text: "Your name" },
   { text: "Phone number" },
-  { boxShado: "0 0 0 2px var(--g)", color: "#1F2F2A", text: "Water heater" },
+  { boxShado: "0 0 0 2px var(--g)", color: "var(--brand-29)", text: "Water heater" },
   { text: "Add a photo" },
   { text: "When suits you?" },
 ];

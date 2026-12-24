@@ -10,10 +10,10 @@ const items = [
   { note: "Order", text: "Newest first" },
 ];
 const items2 = [
-  { fill: "#fff", boxShado: "inset 0 0 0 1px #CFDDD7", kind: "on" },
-  { fill: "#07533A" },
-  { fill: "#DCEEFC" },
-  { fill: "#FFF0C4" },
+  { fill: "#fff", boxShado: "inset 0 0 0 1px var(--line-2)", kind: "on" },
+  { fill: "var(--brand)" },
+  { fill: "var(--sky)" },
+  { fill: "var(--butter)" },
 ];
 const items3 = [
   {

@@ -6,7 +6,7 @@ const items2 = [
   { fill: "#7A3B12", kind: "on" },
   { fill: "#F3E3CF" },
   { fill: "#2F4A36" },
-  { fill: "#fff", boxShado: "inset 0 0 0 1px #CFDDD7" },
+  { fill: "#fff", boxShado: "inset 0 0 0 1px var(--line-2)" },
 ];
 
 export function EmailBuilderScreen() {

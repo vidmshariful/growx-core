@@ -1,11 +1,12 @@
 import { AppIcon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 import { AppFrame } from "@/components/AppFrame";
+import { site } from "@/content/site";
 
 const list = [
-  { fill: "#0B7753", text: "Open 50" },
-  { fill: "#3FB98C", text: "Won 7" },
-  { fill: "#BFE8D6", text: "Lost 3" },
+  { fill: "var(--brand-2)", text: "Open 50" },
+  { fill: "var(--brand-71)", text: "Won 7" },
+  { fill: "var(--brand-90b)", text: "Lost 3" },
 ];
 const vals = [
   { text: "Open", width: "88%", note: "$74.4K" },
@@ -23,7 +24,7 @@ const items = [
 export function DashboardScreen() {
   return (
     <AppFrame
-      label="The growX CRM dashboard for a dental office: 60 opportunities, $94.45K in total value and today's appointments"
+      label={`The ${site.brand.name} dashboard for a dental office: 60 opportunities, $94.45K in total value and today's appointments`}
       business="Brightfern Dental"
       on="Dashboard"
       recent={["Conversations", "Opportunities", "Calendars"]}
@@ -72,7 +73,7 @@ export function DashboardScreen() {
                     cy="66.0"
                     r="58.5"
                     fill="none"
-                    stroke="#0B7753"
+                    stroke="var(--brand-2)"
                     strokeWidth="15"
                     strokeDasharray="304.3 367.6"
                     strokeDashoffset="0.0"
@@ -82,7 +83,7 @@ export function DashboardScreen() {
                     cy="66.0"
                     r="58.5"
                     fill="none"
-                    stroke="#3FB98C"
+                    stroke="var(--brand-71)"
                     strokeWidth="15"
                     strokeDasharray="40.9 367.6"
                     strokeDashoffset="-306.3"
@@ -92,7 +93,7 @@ export function DashboardScreen() {
                     cy="66.0"
                     r="58.5"
                     fill="none"
-                    stroke="#BFE8D6"
+                    stroke="var(--brand-90b)"
                     strokeWidth="15"
                     strokeDasharray="16.4 367.6"
                     strokeDashoffset="-349.2"
@@ -162,7 +163,7 @@ export function DashboardScreen() {
                     cy="66.0"
                     r="58.5"
                     fill="none"
-                    stroke="#0B7753"
+                    stroke="var(--brand-2)"
                     strokeWidth="15"
                     strokeDasharray="41.0 367.6"
                     strokeDashoffset="0.0"
@@ -172,7 +173,7 @@ export function DashboardScreen() {
                     cy="66.0"
                     r="58.5"
                     fill="none"
-                    stroke="#E6EFEB"
+                    stroke="var(--brand-95c)"
                     strokeWidth="15"
                     strokeDasharray="322.6 367.6"
                     strokeDashoffset="-43.0"

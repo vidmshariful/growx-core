@@ -475,7 +475,12 @@ function Team() {
                       <div key={i} className="r" style={{ gap: 9, fontSize: 13 }}>
                         {item.text}
                         <span
-                          style={{ flex: 1, height: 7, borderRadius: 9, background: "#EEF4F1" }}
+                          style={{
+                            flex: 1,
+                            height: 7,
+                            borderRadius: 9,
+                            background: "var(--brand-97b)",
+                          }}
                         >
                           <i
                             style={{
@@ -483,7 +488,7 @@ function Team() {
                               height: "100%",
                               width: item.width,
                               borderRadius: 9,
-                              background: "#F2A516",
+                              background: "var(--butter-78)",
                             }}
                           />
                         </span>
@@ -1044,7 +1049,9 @@ function Pricing() {
     <section
       className="sec"
       id="pricing"
-      style={{ background: "linear-gradient(180deg,#fff,#F3F9F7 30%,#F3F9F7 70%,#fff)" }}
+      style={{
+        background: "linear-gradient(180deg,#fff,var(--brand-97) 30%,var(--brand-97) 70%,#fff)",
+      }}
     >
       <div className="wrap">
         <div className="head">

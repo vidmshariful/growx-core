@@ -17,7 +17,12 @@ type Props = {
 
 /** A link to a page by its id. If that page is switched off, the words stay and the link goes. */
 export function SiteLink({ to, hash, children, ...rest }: Props) {
-  if (!isOn(to)) return <span className={rest.className}>{children}</span>;
+  if (!isOn(to))
+    return (
+      <a className={rest.className} style={rest.style}>
+        {children}
+      </a>
+    );
   return (
     <Link
       to={pagePath(to)}

@@ -3,10 +3,10 @@ import { AppFrame } from "@/components/AppFrame";
 import { times } from "@/lib/ui";
 
 const items = [
-  { fill: "#07533A" },
+  { fill: "var(--brand)" },
   { fill: "#7A3E48", kind: "on" },
-  { fill: "#1B638F" },
-  { fill: "#7C5800" },
+  { fill: "var(--sky-t)" },
+  { fill: "var(--butter-t)" },
 ];
 const items2 = [
   { note: "Ask for", text: "Name, phone, notes" },
