@@ -34,7 +34,8 @@ export const site = {
     tracking: "tk_6e5ca07866f34783a4864c5b540271f2",
     /** Automations look for this id. Keep it once the site is live. */
     form: { id: "contact-form", name: "Contact Form" },
-    topicField: "FTxAQq9v5q8wkd0Fy0rh",
+    /** The contact fields "Topic" and "Website message", under Settings, Custom fields. */
+    fields: { topic: "FTxAQq9v5q8wkd0Fy0rh", message: "559aGWD5QrETyrsUWW3Q" },
   },
   urls: {
     site: "https://growxcrm.com",

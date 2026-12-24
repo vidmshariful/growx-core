@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 
 /** The message form. It lands in the account's contacts and form submissions. It needs no key. */
 const api = "https://backend.leadconnectorhq.com/external-tracking/events";
-const { account, project, tracking, form, topicField } = site.messages;
+const { account, project, tracking, form, fields } = site.messages;
 
 export type Message = { topic: string; name: string; email: string; message: string };
 
@@ -17,15 +17,15 @@ export async function sendMessage({ topic, name, email, message }: Message) {
       first_name: firstName,
       last_name: rest.join(" "),
       email: email.trim(),
-      calendar_notes: message.trim(),
-      [topicField]: topic,
+      [fields.topic]: topic,
+      [fields.message]: message.trim(),
     },
     formLabels: {
       first_name: "First name",
       last_name: "Last name",
       email: "Email",
-      calendar_notes: "Message",
-      [topicField]: "Topic",
+      [fields.topic]: "Topic",
+      [fields.message]: "Message",
     },
     url: location.href,
     title: document.title,

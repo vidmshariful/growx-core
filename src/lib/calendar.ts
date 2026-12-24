@@ -55,7 +55,8 @@ export async function book({ slot, zone, name, email, phone, business, notes }: 
       sessionId: crypto.randomUUID(),
     }),
   });
-  if (!answer.ok) throw new Error(`Booking: ${answer.status}`);
+  const { appointmentId } = answer.ok ? await answer.json() : {};
+  if (!appointmentId) throw new Error(`Booking: ${answer.status}`);
 }
 
 /** "(737) 555-0142" is "+17375550142". */
